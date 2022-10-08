@@ -1,0 +1,7 @@
+﻿SDK взята здесь: https://www.7-zip.org/sdk.html
+
+Это версия 2019-02-21	19.00
+
+C# код из неё помещён в эту библиотеку.
+Весь, за исключением файлов проекта Visual Studio из папки .\lzma1900.7z\CS\7zip\Compress\LzmaAlone\
+В LzmaAlone.cs закомментирована Main()

@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Криптография", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Формы", "Формы\Формы.csproj", "{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LZMA", "LZMA\LZMA.csproj", "{137B0C4D-3EE9-4104-98AA-35E86B28A422}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
