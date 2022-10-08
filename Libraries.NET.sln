@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Утилиты", "Утил�
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Потоки", "Потоки\Потоки.csproj", "{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Сеть", "Сеть\Сеть.csproj", "{E31726B2-FF06-4487-B72E-3655D4ECF8C8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
