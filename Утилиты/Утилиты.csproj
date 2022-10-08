@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Утилиты</RootNamespace>
+    <AssemblyName>Утилиты</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;РАЗРАБОТКА</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;ПРОИЗВОДСТВО</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Отладка\Исключение.cs" />
+    <Compile Include="Отладка\Файл.cs" />
+    <Compile Include="Отладка\Мьютекс.cs" />
+    <Compile Include="Отладка\Запись.cs" />
+    <Compile Include="Отладка\Сообщение.cs" />
+    <Compile Include="Процесс\Текущий.cs" />
+    <Compile Include="Расширение_ByteArray\Подмассив.cs" />
+    <Compile Include="Расширение_ByteArray\В_Строку.cs" />
+    <Compile Include="Расширение_String\Количество_Вхождений.cs" />
+    <Compile Include="Файл.cs" />
+    <Compile Include="Расширение_Version.cs" />
+    <Compile Include="Расширение_DateTime.cs" />
+    <Compile Include="Расширение_Guid.cs" />
+    <Compile Include="Расширение_FileStream.cs" />
+    <Compile Include="Расширение_String\Обрезать.cs" />
+    <Compile Include="Расширение_String\Только_Шестнадцатеричные.cs" />
+    <Compile Include="Трассировка\Префикс.cs" />
+    <Compile Include="Трассировка\Трассировка.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
