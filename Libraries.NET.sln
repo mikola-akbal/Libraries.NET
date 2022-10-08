@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Сеть", "Сеть\Сет
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Криптография", "Криптография\Криптография.csproj", "{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Формы", "Формы\Формы.csproj", "{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
