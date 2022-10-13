@@ -1,13 +1,17 @@
-﻿#if РАЗРАБОТКА
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	public static partial class Отладка
 	{
 		/// <summary>
 		/// Папка, в которой сохраняем все Файлы Отладки - без слэша на конце
 		/// </summary>
-		private const string Папка = "C:\\Users\\acbaile\\Desktop";
+		private static string Папка
+		{
+			get
+			{
+				return Процесс.Текущий.Папка_Исполнимого_Файла;
+			}
+		}
 
 
 
@@ -17,9 +21,7 @@ namespace Утилиты
 		/// </summary>
 		private static string Файл(string Сборка)
 		{
-			return $"{Папка}\\{Сборка}.txt";
+			return $"{Папка}\\{Сборка}.Отладка.txt";
 		}
 	}
 }
-
-#endif

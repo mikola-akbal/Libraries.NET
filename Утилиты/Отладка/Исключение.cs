@@ -1,7 +1,6 @@
-﻿#if РАЗРАБОТКА
-
-using System;
+﻿using System;
 using System.Diagnostics;
+using System.Net.Sockets;
 using System.Text;
 
 namespace Утилиты
@@ -36,6 +35,16 @@ namespace Утилиты
 			Строитель_Строки.Append("\r\n");
 
 			Строитель_Строки.Append($"Тип исключения = {Исключение.GetType().Name}\r\n");
+
+			if (Исключение is SocketException)
+			{
+				var SocketException = Исключение as SocketException;
+
+				Строитель_Строки.Append($"SocketException.SocketErrorCode = {SocketException.SocketErrorCode}\r\n");
+				Строитель_Строки.Append($"SocketException.ErrorCode = {SocketException.ErrorCode}\r\n");
+				Строитель_Строки.Append($"SocketException.NativeErrorCode = {SocketException.NativeErrorCode}\r\n");
+			}
+
 			Строитель_Строки.Append($"Сообщение = {Исключение.Message}\r\n");
 			Строитель_Строки.Append($"Источник = {Исключение.Source}\r\n");
 			Строитель_Строки.Append($"Метод, создавший исключение = {Исключение.TargetSite}\r\n");
@@ -80,5 +89,3 @@ namespace Утилиты
 		}
 	}
 }
-
-#endif

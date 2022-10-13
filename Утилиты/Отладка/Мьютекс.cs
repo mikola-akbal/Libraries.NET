@@ -1,6 +1,4 @@
-﻿#if РАЗРАБОТКА
-
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Threading;
 
@@ -57,5 +55,3 @@ namespace Утилиты
 		private static ConcurrentDictionary<string, Mutex> Мьютексы = new ConcurrentDictionary<string, Mutex>();
 	}
 }
-
-#endif
