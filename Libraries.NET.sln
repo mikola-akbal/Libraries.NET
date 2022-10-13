@@ -3,17 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.32126.317
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Утилиты", "Утилиты\Утилиты.csproj", "{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Потоки", "Потоки\Потоки.csproj", "{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Сеть", "Сеть\Сеть.csproj", "{E31726B2-FF06-4487-B72E-3655D4ECF8C8}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Криптография", "Криптография\Криптография.csproj", "{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Формы", "Формы\Формы.csproj", "{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LZMA", "LZMA\LZMA.csproj", "{137B0C4D-3EE9-4104-98AA-35E86B28A422}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libraries.NET", "Libraries.NET\Libraries.NET.csproj", "{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,30 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{57D0E9C4-B7A7-481F-A400-58EF0CABEF85}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D5132A6C-7AF4-4B11-8D1A-B87132AAAB82}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E31726B2-FF06-4487-B72E-3655D4ECF8C8}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4CBEEE31-C252-4FBE-A2D7-0F22E2819012}.Release|Any CPU.Build.0 = Release|Any CPU
-		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{04C1FF40-D9C8-4536-BE2F-41B239EE88F4}.Release|Any CPU.Build.0 = Release|Any CPU
-		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{137B0C4D-3EE9-4104-98AA-35E86B28A422}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

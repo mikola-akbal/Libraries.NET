@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Libraries.NET</RootNamespace>
+    <AssemblyName>Libraries.NET</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="LZMA\LZMA.cs" />
+    <Compile Include="LZMA\Lzma1900\Common\CommandLineParser.cs" />
+    <Compile Include="LZMA\Lzma1900\Common\CRC.cs" />
+    <Compile Include="LZMA\Lzma1900\Common\InBuffer.cs" />
+    <Compile Include="LZMA\Lzma1900\Common\OutBuffer.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LzmaAlone\LzmaAlone.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LzmaAlone\LzmaBench.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaBase.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaDecoder.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaEncoder.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZ\IMatchFinder.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzBinTree.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzInWindow.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzOutWindow.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoder.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBit.cs" />
+    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBitTree.cs" />
+    <Compile Include="LZMA\Lzma1900\ICoder.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\AES256_Random_Delta.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Дешифратор.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Ключ.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Тени_И_Дельты.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Шифратор.cs" />
+    <Compile Include="Криптография\RSA.cs" />
+    <Compile Include="Криптография\SHA256\SHA256.cs" />
+    <Compile Include="Криптография\SHA256\Пул.cs" />
+    <Compile Include="Криптография\SHA256\Хэш.cs" />
+    <Compile Include="Криптография\SHA256\Хэши_Равны.cs" />
+    <Compile Include="Криптография\SHA512.cs" />
+    <Compile Include="Криптография\Генератор_Криптографически_Сильных_Случайных_Паролей.cs" />
+    <Compile Include="Криптография\Генератор_Криптографически_Сильных_Случайных_Чисел.cs" />
+    <Compile Include="Криптография\Дополнение_До_16.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Зашифрованный_Канал.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Отправить_Async.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Принять_Async.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Пул_AES256_Random_Delta.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Отправить_Тени_И_Дельты_Async.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Принять_Тени_И_Дельты_Async.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Сгенерировать_Тени_И_Дельты.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Тени_И_Дельты.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Bool\Отправить_Bool.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Bool\Принять_Bool.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Bool_Null\Отправить_Bool_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Bool_Null\Принять_Bool_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\ByteArray\Отправить_ByteArray.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\ByteArray\Принять_ByteArray.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\ByteArray_Null\Отправить_ByteArray_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\ByteArray_Null\Принять_ByteArray_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Byte\Отправить_Byte.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Byte\Принять_Byte.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Byte_Null\Отправить_Byte_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Byte_Null\Принять_Byte_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Double\Отправить_Double.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Double\Принять_Double.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Double_Null\Отправить_Double_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Double_Null\Принять_Double_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Float\Отправить_Float.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Float\Принять_Float.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Float_Null\Отправить_Float_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Float_Null\Принять_Float_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Guid\Отправить_Guid.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Guid\Принять_Guid.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Guid_Null\Отправить_Guid_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Guid_Null\Принять_Guid_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int16\Отправить_Int16.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int16\Принять_Int16.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int16_Null\Отправить_Int16_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int16_Null\Принять_Int16_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int32\Отправить_Int32.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int32\Принять_Int32.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int32_Null\Отправить_Int32_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int32_Null\Принять_Int32_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int64\Отправить_Int64.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int64\Принять_Int64.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int64_Null\Отправить_Int64_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Int64_Null\Принять_Int64_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\SHA256\Отправить_SHA256.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\SHA256\Принять_SHA256.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\String\Отправить_String.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\String\Принять_String.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\String_Null\Отправить_String_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\String_Null\Принять_String_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\UTC\Отправить_UTC.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\UTC\Принять_UTC.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\UTC_Null\Отправить_UTC_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\UTC_Null\Принять_UTC_Null.cs" />
+    <Compile Include="Криптография\Зашифрованный_Канал\Типы\Пустой_Пакет.cs" />
+    <Compile Include="Криптография\Зашифрованный_Пакет\Дешифровать.cs" />
+    <Compile Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.cs" />
+    <Compile Include="Криптография\Зашифрованный_Пакет\Зашифровать.cs" />
+    <Compile Include="Криптография\Зашифрованный_Пакет\Пул_AES256_Random_Delta.cs" />
+    <Compile Include="Криптография\Зашифрованный_Пакет\Хэш.cs" />
+    <Compile Include="Криптография\Секрет_В_Зашифрованном_Пакете.cs" />
+    <Compile Include="Потоки\Interlocked.cs" />
+    <Compile Include="Потоки\Задача.cs" />
+    <Compile Include="Потоки\Конкурентное_Множество.cs" />
+    <Compile Include="Потоки\Конкурентный_Пул.cs" />
+    <Compile Include="Потоки\Однопутный_Семафор.cs" />
+    <Compile Include="Сеть\Http_Клиент.cs" />
+    <Compile Include="Сеть\Высокопроизводительный_Tcp_Сокет.cs" />
+    <Compile Include="Сеть\Высокопроизводительный_Udp_Сокет.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Канал_Сообщений.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Отправить_Async.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Принять_Async.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Отправить_Bool.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Отправить_Guid.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Отправить_Int32.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Bool.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Guid.cs" />
+    <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Int32.cs" />
+    <Compile Include="Сеть\Корректное_Закрытие_Соединения_Prev.cs" />
+    <Compile Include="Сеть\Любой.cs" />
+    <Compile Include="Сеть\Расширение_HttpClient.cs" />
+    <Compile Include="Сеть\Расширение_IPAddress.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Receive_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Receive_Block_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Send_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Send_Block_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Конечная_Точка.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Корректное_Закрытие_Соединения.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />
+    <Compile Include="Сеть\Сокет\Accept.cs" />
+    <Compile Include="Сеть\Сокет\Receive_From.cs" />
+    <Compile Include="Сеть\Сокет\Send_To.cs" />
+    <Compile Include="Сеть\Сокет\Конечная_Точка.cs" />
+    <Compile Include="Сеть\Сокет\Отправить.cs" />
+    <Compile Include="Сеть\Сокет\Отсоединить.cs" />
+    <Compile Include="Сеть\Сокет\Привязать.cs" />
+    <Compile Include="Сеть\Сокет\Принять.cs" />
+    <Compile Include="Сеть\Сокет\Пул_SocketAsyncEventArgs.cs" />
+    <Compile Include="Сеть\Сокет\Соединить.cs" />
+    <Compile Include="Сеть\Сокет\Сокет.cs" />
+    <Compile Include="Утилиты\Отладка\Запись.cs" />
+    <Compile Include="Утилиты\Отладка\Исключение.cs" />
+    <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
+    <Compile Include="Утилиты\Отладка\Сообщение.cs" />
+    <Compile Include="Утилиты\Отладка\Файл.cs" />
+    <Compile Include="Утилиты\Процесс\Текущий.cs" />
+    <Compile Include="Утилиты\Расширение_ByteArray\В_Строку.cs" />
+    <Compile Include="Утилиты\Расширение_ByteArray\Подмассив.cs" />
+    <Compile Include="Утилиты\Расширение_ByteArray\Численно_Равен.cs" />
+    <Compile Include="Утилиты\Расширение_DateTime.cs" />
+    <Compile Include="Утилиты\Расширение_FileStream.cs" />
+    <Compile Include="Утилиты\Расширение_Guid.cs" />
+    <Compile Include="Утилиты\Расширение_String\Количество_Вхождений.cs" />
+    <Compile Include="Утилиты\Расширение_String\Обрезать.cs" />
+    <Compile Include="Утилиты\Расширение_String\Только_Шестнадцатеричные.cs" />
+    <Compile Include="Утилиты\Расширение_Version.cs" />
+    <Compile Include="Утилиты\Трассировка\Префикс.cs" />
+    <Compile Include="Утилиты\Трассировка\Трассировка.cs" />
+    <Compile Include="Утилиты\Файл.cs" />
+    <Compile Include="Формы\Панель.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Формы\Расширение_CheckBox.cs" />
+    <Compile Include="Формы\Расширение_ComboBox.cs" />
+    <Compile Include="Формы\Расширение_Control.cs" />
+    <Compile Include="Формы\Расширение_DateTimePicker.cs" />
+    <Compile Include="Формы\Расширение_Form.cs" />
+    <Compile Include="Формы\Расширение_RadioButton.cs" />
+    <Compile Include="Формы\Расширение_TabControl.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="LZMA\Lzma1900\Описание.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Криптография\Зашифрованный_Канал\Зашифрованный_Канал.txt" />
+    <Content Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.txt" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

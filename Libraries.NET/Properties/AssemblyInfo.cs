@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // Общие сведения об этой сборке предоставляются следующим набором
 // набора атрибутов. Измените значения этих атрибутов для изменения сведений,
 // связанные со сборкой.
-[assembly: AssemblyTitle("Утилиты")]
-[assembly: AssemblyDescription("Утилиты")]
+[assembly: AssemblyTitle("Libraries.NET")]
+[assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Утилиты")]
-[assembly: AssemblyCopyright("Copyright © acbaile 2022")]
+[assembly: AssemblyProduct("Libraries.NET")]
+[assembly: AssemblyCopyright("Copyright ©  2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // Следующий GUID служит для идентификации библиотеки типов, если этот проект будет видимым для COM
-[assembly: Guid("57d0e9c4-b7a7-481f-a400-58ef0cabef85")]
+[assembly: Guid("a9d1464b-315f-4c89-b3b5-79abf6a529bd")]
 
 // Сведения о версии сборки состоят из указанных ниже четырех значений:
 //
@@ -31,8 +31,6 @@ using System.Runtime.InteropServices;
 //
 // Можно задать все значения или принять номера сборки и редакции по умолчанию 
 // используя "*", как показано ниже:
-// 1.0.*
-
-[assembly: AssemblyVersion("1.1.0.0")]
-
-//[assembly: AssemblyFileVersion("1.0.0.0")]
+// [assembly: AssemblyVersion("1.0.*")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
