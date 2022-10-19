@@ -10,9 +10,18 @@ namespace Утилиты
 		/// <summary>
 		/// Возвращает Guid в виде строки в формате N - только шестнадцатеричные цифры в нижнем регистре
 		/// </summary>
-		public static string В_Строку(this Guid Guid)
+		/// 
+		/// <param name="Регистр">Регистр шестнадцатеричных цифр: true - большие, false - маленькие</param>
+		public static string В_Строку(this Guid Guid, bool Регистр = false)
 		{
-			return Guid.ToString("N");
+			string Строка = Guid.ToString("N"); // N - это в нижнем регистре
+
+			if (Регистр)
+			{
+				Строка = Строка.ToUpper();
+			}
+
+			return Строка;
 		}
 	}
 }
