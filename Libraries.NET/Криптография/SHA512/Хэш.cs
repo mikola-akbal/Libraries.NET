@@ -1,55 +1,10 @@
 ﻿using System;
 using System.Text;
-using Потоки;
 
 namespace Криптография
 {
-	/// <summary>
-	/// Хэш SHA2-512.
-	/// Длина хэша - 64 байта.
-	/// </summary>
-	/// 
-	/// <remarks>
-	/// Использует пул System.Security.Cryptography.SHA512, ускоряющий получение хэшей
-	/// </remarks>
-	public class SHA512 : IDisposable
+	public partial class SHA512
 	{
-		/// <summary>
-		/// Длина хэша SHA512 в байтах
-		/// </summary>
-		public const int Длина_Хэша = 64;
-
-
-
-
-		/// <summary>
-		/// Пул вычислителей SHA512
-		/// </summary>
-		private readonly Конкурентный_Пул<System.Security.Cryptography.SHA512> Пул = new Конкурентный_Пул<System.Security.Cryptography.SHA512>();
-
-
-
-
-		/// <summary>
-		/// Выдаёт вычислитель SHA512 - берёт из пула или создаёт новый
-		/// </summary>
-		private System.Security.Cryptography.SHA512 Выдать_SHA512()
-		{
-			/* Берём SHA512 из пула, если пул пустой - создаём */
-
-			System.Security.Cryptography.SHA512 SHA512;
-
-			if (!Пул.Выдать(out SHA512))
-			{
-				SHA512 = System.Security.Cryptography.SHA512.Create();
-			}
-
-			return SHA512;
-		}
-
-
-
-
 		/// <summary>
 		/// Вычисляет и возвращает 64-байтовый хэш SHA512
 		/// </summary>
@@ -116,50 +71,6 @@ namespace Криптография
 			Пул.Вернуть(SHA512);
 
 			return Хэш;
-		}
-
-
-
-
-		/// <summary>
-		/// Освобождает управляемые и неуправляемые ресурсы
-		/// </summary>
-		public void Dispose()
-		{
-			// Освобождаем управляемые и неуправляемые ресурсы
-			Dispose(true);
-
-			// Подавляем вызов финализатора сборщиком мусора для этого объекта
-			// Если финализатора нет, вызов не имеет эффекта
-			GC.SuppressFinalize(this);
-		}
-
-		private bool Disposed = false;
-
-		// Если Disposing равно true, вызов произведён из Dispose()
-		// Если Disposing равно false, вызов произведён из финализатора
-		protected virtual void Dispose(bool Disposing)
-		{
-			if (Disposed)
-			{
-				return;
-			}
-
-			if (Disposing)
-			{
-				/* Освобождаем управляемые ресурсы */
-
-				System.Security.Cryptography.SHA512 SHA512;
-
-				while (Пул.Выдать(out SHA512))
-				{
-					SHA512.Dispose();
-				}
-			}
-
-			/* Освобождаем неуправляемые ресурсы */
-
-			Disposed = true;
 		}
 	}
 }

@@ -80,7 +80,11 @@
     <Compile Include="Криптография\SHA256\Строку_В_Хэш.cs" />
     <Compile Include="Криптография\SHA256\Хэш.cs" />
     <Compile Include="Криптография\SHA256\Хэши_Равны.cs" />
-    <Compile Include="Криптография\SHA512.cs" />
+    <Compile Include="Криптография\SHA512\SHA512.cs" />
+    <Compile Include="Криптография\SHA512\Пул.cs" />
+    <Compile Include="Криптография\SHA512\Строку_В_Хэш.cs" />
+    <Compile Include="Криптография\SHA512\Хэш.cs" />
+    <Compile Include="Криптография\SHA512\Хэши_Равны.cs" />
     <Compile Include="Криптография\Генератор_Криптографически_Сильных_Случайных_Паролей.cs" />
     <Compile Include="Криптография\Генератор_Криптографически_Сильных_Случайных_Чисел.cs" />
     <Compile Include="Криптография\Дополнение_До_16.cs" />
