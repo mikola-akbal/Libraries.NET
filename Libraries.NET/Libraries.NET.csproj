@@ -192,6 +192,7 @@
     <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
     <Compile Include="Утилиты\Отладка\Сообщение.cs" />
     <Compile Include="Утилиты\Отладка\Файл.cs" />
+    <Compile Include="Утилиты\Преобразователь_Битов.cs" />
     <Compile Include="Утилиты\Процесс\Текущий.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\В_Строку.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\Подмассив.cs" />
