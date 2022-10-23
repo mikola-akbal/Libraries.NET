@@ -1,4 +1,5 @@
 ﻿using System;
+using Утилиты;
 
 namespace Криптография
 {
@@ -11,22 +12,22 @@ namespace Криптография
 		{
 			if (Первый_Хэш == null)
 			{
-				throw new ArgumentNullException("Хэш не может быть равен null");
+				throw new ArgumentNullException($"Первый_Хэш == null");
 			}
 
 			if (Первый_Хэш.Length != Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Первого Хэша ({Первый_Хэш.Length}) не равна {Длина} байтам");
+				throw new ArgumentOutOfRangeException($"Первый_Хэш.Length ({Первый_Хэш.Length}) != Длина ({Длина})");
 			}
 
 			if (Второй_Хэш == null)
 			{
-				throw new ArgumentNullException("Хэш не может быть равен null");
+				throw new ArgumentNullException($"Второй_Хэш == null");
 			}
 
 			if (Второй_Хэш.Length != Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Второго Хэша ({Второй_Хэш.Length}) не равна {Длина} байтам");
+				throw new ArgumentOutOfRangeException($"Второй_Хэш.Length ({Второй_Хэш.Length}) != Длина ({Длина})");
 			}
 
 
@@ -37,38 +38,13 @@ namespace Криптография
 				fixed (byte * Указатель_На_Первый_Хэш = Первый_Хэш,
 							  Указатель_На_Второй_Хэш = Второй_Хэш)
 				{
-					int Количество_UInt64 = Длина / sizeof(UInt64);
-
-					int Остаток_Byte = Длина % sizeof(UInt64);
-
-
-
-
-					for (int Индекс = 0; Индекс < Количество_UInt64; Индекс++)
-					{
-						if (*((UInt64 *)Указатель_На_Первый_Хэш + Индекс) != *((UInt64 *)Указатель_На_Второй_Хэш + Индекс))
-						{
-							return false;
-						}
-					}
-
-
-
-
-					for (int Индекс = 0; Индекс < Остаток_Byte; Индекс++)
-					{
-						if (*(Указатель_На_Первый_Хэш + Количество_UInt64 * sizeof(UInt64) + Индекс) != *(Указатель_На_Второй_Хэш + Количество_UInt64 * sizeof(UInt64) + Индекс))
-						{
-							return false;
-						}
-					}
+					return Память.Одинакова(
+												Первая_Область: Указатель_На_Первый_Хэш,
+												Вторая_Область: Указатель_На_Второй_Хэш,
+												Длина: Длина
+											);
 				}
 			}
-
-
-
-
-			return true;
 		}
 	}
 }

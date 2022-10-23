@@ -205,7 +205,7 @@
     <Compile Include="Утилиты\Процесс\Текущий.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\В_Строку.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\Подмассив.cs" />
-    <Compile Include="Утилиты\Расширение_ByteArray\Численно_Равен.cs" />
+    <Compile Include="Утилиты\Расширение_ByteArray\Равен_Численно.cs" />
     <Compile Include="Утилиты\Расширение_DateTime.cs" />
     <Compile Include="Утилиты\Расширение_FileStream.cs" />
     <Compile Include="Утилиты\Расширение_Guid.cs" />
