@@ -1,9 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="dllmain.cpp" />
+    <Filter Include="Libraries.amd64">
+      <UniqueIdentifier>{520c249f-5a77-4966-ba51-fdaa7097ad88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Библиотеки">
+      <UniqueIdentifier>{a3d4de23-7baf-4757-a931-df3d77e8214c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h" />
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Libraries.amd64</Filter>
+    </ClCompile>
+    <ClCompile Include="Библиотеки.cpp">
+      <Filter>Библиотеки</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>Libraries.amd64</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
