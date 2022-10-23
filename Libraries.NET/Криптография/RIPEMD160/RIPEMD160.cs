@@ -13,14 +13,6 @@ namespace Криптография
 	public partial class RIPEMD160 : IDisposable
 	{
 		/// <summary>
-		/// Длина хэша RIPEMD160 в байтах
-		/// </summary>
-		public const int Длина_Хэша = 20;
-
-
-
-
-		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
 		public void Dispose()

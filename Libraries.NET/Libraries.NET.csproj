@@ -69,6 +69,7 @@
     <Compile Include="Криптография\AES256_Random_Delta\Ключ.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Тени_И_Дельты.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Шифратор.cs" />
+    <Compile Include="Криптография\RIPEMD160\Длина.cs" />
     <Compile Include="Криптография\RIPEMD160\RIPEMD160.cs" />
     <Compile Include="Криптография\RIPEMD160\Вычислить_Хэш.cs" />
     <Compile Include="Криптография\RIPEMD160\Пул.cs" />
