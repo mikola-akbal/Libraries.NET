@@ -28,7 +28,7 @@ namespace Криптография
 															 AES256_Random_Delta.Длина_Дельты +
 															 AES256_Random_Delta.Длина_Тени +
 															 AES256_Random_Delta.Длина_Дельты +
-															 SHA256.Длина_Хэша;
+															 SHA256.Длина;
 
 
 

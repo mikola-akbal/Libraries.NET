@@ -21,9 +21,9 @@ namespace Криптография
 				throw new ArgumentNullException("SHA256 не может быть равен null");
 			}
 
-			if (SHA256.Length != Криптография.SHA256.Длина_Хэша)
+			if (SHA256.Length != Криптография.SHA256.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина переданного массива ({SHA256.Length}) не равна ({Криптография.SHA256.Длина_Хэша}) байтам");
+				throw new ArgumentOutOfRangeException($"Длина переданного массива ({SHA256.Length}) не равна ({Криптография.SHA256.Длина}) байтам");
 			}
 
 

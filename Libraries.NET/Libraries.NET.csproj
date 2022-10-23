@@ -75,6 +75,7 @@
     <Compile Include="Криптография\RIPEMD160\Строку_В_Хэш.cs" />
     <Compile Include="Криптография\RIPEMD160\Хэши_Равны.cs" />
     <Compile Include="Криптография\RSA.cs" />
+    <Compile Include="Криптография\SHA256\Длина.cs" />
     <Compile Include="Криптография\SHA256\SHA256.cs" />
     <Compile Include="Криптография\SHA256\Вычислить_Хэш.cs" />
     <Compile Include="Криптография\SHA256\Пул.cs" />

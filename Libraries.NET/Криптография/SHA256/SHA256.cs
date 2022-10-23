@@ -13,14 +13,6 @@ namespace Криптография
 	public partial class SHA256 : IDisposable
 	{
 		/// <summary>
-		/// Длина хэша SHA256 в байтах
-		/// </summary>
-		public const int Длина_Хэша = 32;
-
-
-
-
-		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
 		public void Dispose()

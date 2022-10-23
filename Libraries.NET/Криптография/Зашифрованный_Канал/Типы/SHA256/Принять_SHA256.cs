@@ -18,13 +18,13 @@ namespace Криптография
 		/// </param>
 		public async Task<byte[]> Принять_SHA256_Async(int Таймаут)
 		{
-			byte[] Буфер = new byte[SHA256.Длина_Хэша];
+			byte[] Буфер = new byte[SHA256.Длина];
 
 			int Длина = await Принять_Async(Буфер, Таймаут);
 
-			if (Длина != SHA256.Длина_Хэша)
+			if (Длина != SHA256.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"При приёме SHA256, длина принятого массива ({Длина}) не равна ({SHA256.Длина_Хэша}) байтам");
+				throw new ArgumentOutOfRangeException($"При приёме SHA256, длина принятого массива ({Длина}) не равна ({SHA256.Длина}) байтам");
 			}
 
 			return Буфер;
