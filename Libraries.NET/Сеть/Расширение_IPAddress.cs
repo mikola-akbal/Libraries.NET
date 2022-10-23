@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Net;
 using System.Net.Sockets;
+using Утилиты;
 
 namespace Сеть
 {
@@ -18,18 +19,18 @@ namespace Сеть
 		/// Метод реализован только для IPv4 и IPv6.
 		/// Для других семейств адресов выбрасывает ArgumentException.
 		/// </remarks>
-		public static bool Численно_Равен(this IPAddress Текущий, IPAddress Сравниваемый)
+		public static bool Равен_Численно(this IPAddress Текущий, IPAddress Сравниваемый)
 		{
 			if (Текущий.AddressFamily != AddressFamily.InterNetwork &&
 				Текущий.AddressFamily != AddressFamily.InterNetworkV6)
 			{
-				throw new ArgumentException($"Расширение_IPAddress.Численно_Равен() - предусмотрены адреса только IPv4 и IPv6. Встречен {Текущий.AddressFamily}.");
+				throw new ArgumentException($"Предусмотрены адреса только IPv4 и IPv6. Встречен {Текущий.AddressFamily}.");
 			}
 
 			if (Сравниваемый.AddressFamily != AddressFamily.InterNetwork &&
 				Сравниваемый.AddressFamily != AddressFamily.InterNetworkV6)
 			{
-				throw new ArgumentException($"Расширение_IPAddress.Численно_Равен() - предусмотрены адреса только IPv4 и IPv6. Встречен {Сравниваемый.AddressFamily}.");
+				throw new ArgumentException($"Предусмотрены адреса только IPv4 и IPv6. Встречен {Сравниваемый.AddressFamily}.");
 			}
 
 
@@ -57,7 +58,7 @@ namespace Сеть
 				if (Байты_Текущего_Адреса.Length != 4 ||
 					Байты_Сравниваемого_Адреса.Length != 4)
 				{
-					throw new ArgumentException($"Расширение_IPAddress.Численно_Равен() - Байты_Текущего_Адреса.Length != 4 || Байты_Сравниваемого_Адреса.Length != 4.");
+					throw new ArgumentException($"Байты_Текущего_Адреса.Length != 4 || Байты_Сравниваемого_Адреса.Length != 4.");
 				}
 			}
 			// InterNetworkV6
@@ -66,7 +67,7 @@ namespace Сеть
 				if (Байты_Текущего_Адреса.Length != 16 ||
 					Байты_Сравниваемого_Адреса.Length != 16)
 				{
-					throw new ArgumentException($"Расширение_IPAddress.Численно_Равен() - Байты_Текущего_Адреса.Length != 16 || Байты_Сравниваемого_Адреса.Length != 16.");
+					throw new ArgumentException($"Байты_Текущего_Адреса.Length != 16 || Байты_Сравниваемого_Адреса.Length != 16.");
 				}
 			}
 
@@ -80,7 +81,12 @@ namespace Сеть
 					fixed (byte * Указатель_На_Байты_Текущего_Адреса = Байты_Текущего_Адреса,
 								  Указатель_На_Байты_Сравниваемого_Адреса = Байты_Сравниваемого_Адреса)
 					{
-						return (*(UInt32 *)Указатель_На_Байты_Текущего_Адреса == *(UInt32 *)Указатель_На_Байты_Сравниваемого_Адреса);
+						return Память.Одинакова
+										(
+											Первая_Область: Указатель_На_Байты_Текущего_Адреса,
+											Вторая_Область: Указатель_На_Байты_Сравниваемого_Адреса,
+											Длина: sizeof(UInt32)
+										);
 					}
 				}
 			}
@@ -92,15 +98,12 @@ namespace Сеть
 					fixed (byte * Указатель_На_Байты_Текущего_Адреса = Байты_Текущего_Адреса,
 								  Указатель_На_Байты_Сравниваемого_Адреса = Байты_Сравниваемого_Адреса)
 					{
-						for (int Индекс = 0; Индекс <= 1; Индекс++)
-						{
-							if (*((UInt64 *)Указатель_На_Байты_Текущего_Адреса + Индекс) != *((UInt64 *)Указатель_На_Байты_Сравниваемого_Адреса + Индекс))
-							{
-								return false;
-							}
-						}
-
-						return true;
+						return Память.Одинакова
+										(
+											Первая_Область: Указатель_На_Байты_Текущего_Адреса,
+											Вторая_Область: Указатель_На_Байты_Сравниваемого_Адреса,
+											Длина: 16
+										);
 					}
 				}
 			}
