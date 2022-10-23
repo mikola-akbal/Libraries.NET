@@ -5,9 +5,9 @@ namespace Криптография
 	public partial class RIPEMD160
 	{
 		/// <summary>
-		/// Равен ли Первый Хэш Второму
+		/// Равен ли Первый Хэш Второму численно
 		/// </summary>
-		public static bool Хэши_Равны_Численно(byte[] Первый_Хэш, byte[] Второй_Хэш)
+		public static bool Равны_Численно(byte[] Первый_Хэш, byte[] Второй_Хэш)
 		{
 			if (Первый_Хэш == null)
 			{
