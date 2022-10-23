@@ -13,14 +13,6 @@ namespace Криптография
 	public partial class SHA512 : IDisposable
 	{
 		/// <summary>
-		/// Длина хэша SHA512 в байтах
-		/// </summary>
-		public const int Длина_Хэша = 64;
-
-
-
-
-		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
 		public void Dispose()
