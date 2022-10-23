@@ -195,6 +195,12 @@
     <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
     <Compile Include="Утилиты\Отладка\Сообщение.cs" />
     <Compile Include="Утилиты\Отладка\Файл.cs" />
+    <Compile Include="Утилиты\Память\Переместить.cs" />
+    <Compile Include="Утилиты\Память\Одинакова.cs" />
+    <Compile Include="Утилиты\Память\Сравнить.cs" />
+    <Compile Include="Утилиты\Память\Копировать.cs" />
+    <Compile Include="Утилиты\Память\Обнулить.cs" />
+    <Compile Include="Утилиты\Память\Установить.cs" />
     <Compile Include="Утилиты\Преобразователь_Битов.cs" />
     <Compile Include="Утилиты\Процесс\Текущий.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\В_Строку.cs" />
@@ -209,6 +215,7 @@
     <Compile Include="Утилиты\Расширение_Version.cs" />
     <Compile Include="Утилиты\Трассировка\Префикс.cs" />
     <Compile Include="Утилиты\Трассировка\Трассировка.cs" />
+    <Compile Include="Утилиты\Память\Память.cs" />
     <Compile Include="Утилиты\Файл.cs" />
     <Compile Include="Формы\Панель.cs">
       <SubType>Component</SubType>
