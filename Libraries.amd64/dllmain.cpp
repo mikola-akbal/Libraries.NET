@@ -1,4 +1,4 @@
-﻿// dllmain.cpp : Определяет точку входа для приложения DLL.
+﻿// dllmain.cpp : Определяет точку входа для приложения DLL
 #include "framework.h"
 
 BOOL APIENTRY DllMain( HMODULE hModule,
