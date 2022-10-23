@@ -58,7 +58,7 @@ namespace Сеть
 			// Очищаем поле UserToken перед возвратом SocketAsyncEventArgs в общий пул
 			SocketAsyncEventArgs.UserToken = null;
 
-			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливаецца результат завершения задачи
+			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливается результат завершения задачи
 			Пул_SocketAsyncEventArgs.Вернуть(SocketAsyncEventArgs);
 
 			// Если операция успешна

@@ -12,7 +12,7 @@ namespace Сеть
 		/// </summary>
 		/// 
 		/// <param name="Буфер">Буфер, в который сохранить полученные данные</param>
-		/// <param name="Смещение">Смещение в буфере, с которого начинаецца область для сохранения</param>
+		/// <param name="Смещение">Смещение в буфере, с которого начинается область для сохранения</param>
 		/// <param name="Длина">Длина области для сохранения в байтах</param>
 		/// 
 		/// <exception cref="SocketException">В случае ошибки, а также корректного или некорректного закрытия соединения</exception>
@@ -93,11 +93,11 @@ namespace Сеть
 		/// </summary>
 		/// 
 		/// <param name="Буфер">Буфер, в который сохранить полученные данные</param>
-		/// <param name="Смещение">Смещение в буфере, с которого начинаецца область для сохранения</param>
+		/// <param name="Смещение">Смещение в буфере, с которого начинается область для сохранения</param>
 		/// <param name="Длина">Длина области для сохранения в байтах</param>
 		/// 
 		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого выбрасываецца исключение SocketException - в случае,
+		/// Таймаут в миллисекундах, после которого выбрасывается исключение SocketException - в случае,
 		/// если за указанное время данные не были получены.
 		/// Может быть Timeout.Infinite.
 		/// </param>
@@ -139,7 +139,7 @@ namespace Сеть
 
 			/* Таймаут */
 
-			await Task.Factory.StartNew(Позаботицца_О_Заброшенной_Задаче_Task_Int, TaskCompletionSource.Task);
+			await Task.Factory.StartNew(Позаботиться_О_Заброшенной_Задаче_Task_Int, TaskCompletionSource.Task);
 
 			throw new SocketException((int)SocketError.SocketError);
 		}
@@ -156,7 +156,7 @@ namespace Сеть
 		/// <param name="Буфер">Буфер, в который сохранить полученные данные</param>
 		/// 
 		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого выбрасываецца исключение SocketException - в случае,
+		/// Таймаут в миллисекундах, после которого выбрасывается исключение SocketException - в случае,
 		/// если за указанное время данные не были получены.
 		/// Может быть Timeout.Infinite.
 		/// </param>
@@ -199,7 +199,7 @@ namespace Сеть
 			/* Таймаут */
 
 			// Поручаем отследить исключения в забрасываемой задаче
-			await Task.Factory.StartNew(Позаботицца_О_Заброшенной_Задаче_Task_Int, TaskCompletionSource.Task);
+			await Task.Factory.StartNew(Позаботиться_О_Заброшенной_Задаче_Task_Int, TaskCompletionSource.Task);
 
 			throw new SocketException((int)SocketError.SocketError);
 		}
@@ -220,7 +220,7 @@ namespace Сеть
 			SocketAsyncEventArgs.SetBuffer(null, 0, 0);
 			SocketAsyncEventArgs.UserToken = null;
 
-			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливаецца результат завершения задачи
+			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливается результат завершения задачи
 			// Иначе возобновлённое исполнение может создать второй объект SocketAsyncEventArgs
 			// при последующих вызовах ReceiveAsync(), SendAsync() или DisconnectAsync() или других методов
 			Пул_SocketAsyncEventArgs.Вернуть(SocketAsyncEventArgs);
@@ -255,12 +255,12 @@ namespace Сеть
 
 
 		/// <summary>
-		/// Позаботицца о заброшенной задаче Task<int>,
+		/// Позаботиться о заброшенной задаче Task<int>,
 		/// в смысле сделать так, чтобы исключение в задаче было отслежено
 		/// </summary>
 		/// 
-		/// <param name="Parameter">Задача Task<int>, о которой нужно позаботицца</param>
-		private static async Task Позаботицца_О_Заброшенной_Задаче_Task_Int(object Parameter)
+		/// <param name="Parameter">Задача Task<int>, о которой нужно позаботиться</param>
+		private static async Task Позаботиться_О_Заброшенной_Задаче_Task_Int(object Parameter)
 		{
 			try
 			{

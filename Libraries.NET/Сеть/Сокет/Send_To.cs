@@ -13,8 +13,8 @@ namespace Сеть
 		/// 
 		/// <param name="RemoteEndPoint">Получатель данных</param>
 		/// 
-		/// <param name="Буфер">Буфер, в котором находицца тело данных</param>
-		/// <param name="Смещение">Смещение в буфере, с которого начинаецца тело данных</param>
+		/// <param name="Буфер">Буфер, в котором находится тело данных</param>
+		/// <param name="Смещение">Смещение в буфере, с которого начинается тело данных</param>
 		/// <param name="Длина">Длина тела данных в байтах</param>
 		/// 
 		/// <exception cref="SocketException">В случае ошибки</exception>
@@ -115,7 +115,7 @@ namespace Сеть
 			// Очищаем поле UserToken перед возвратом SocketAsyncEventArgs в общий пул
 			SocketAsyncEventArgs.UserToken = null;
 
-			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливаецца результат завершения задачи
+			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливается результат завершения задачи
 			// Иначе возобновлённое исполнение может создать второй объект SocketAsyncEventArgs при последующем вызове SendToAsync()
 			Пул_SocketAsyncEventArgs.Вернуть(SocketAsyncEventArgs);
 

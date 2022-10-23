@@ -10,8 +10,8 @@ namespace Сеть
 		/// Возвращает количество отправленных байт.
 		/// </summary>
 		/// 
-		/// <param name="Буфер">Буфер, в котором находяцца данные</param>
-		/// <param name="Смещение">Смещение в буфере, с которого начинаюцца данные</param>
+		/// <param name="Буфер">Буфер, в котором находятся данные</param>
+		/// <param name="Смещение">Смещение в буфере, с которого начинаются данные</param>
 		/// <param name="Длина">Длина данных в байтах</param>
 		/// 
 		/// <exception cref="SocketException">В случае ошибки или закрытия соединения</exception>
@@ -104,7 +104,7 @@ namespace Сеть
 			// Очищаем поле UserToken перед возвратом SocketAsyncEventArgs в общий пул
 			SocketAsyncEventArgs.UserToken = null;
 
-			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливаецца результат завершения задачи
+			// Возвращаем SocketAsyncEventArgs в пул - ДО ТОГО как устанавливается результат завершения задачи
 			// Иначе возобновлённое исполнение может создать второй объект SocketAsyncEventArgs при последующем вызове SendAsync()
 			Пул_SocketAsyncEventArgs.Вернуть(SocketAsyncEventArgs);
 
