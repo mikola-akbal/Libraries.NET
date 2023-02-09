@@ -197,6 +197,10 @@
     <Compile Include="Утилиты\Байтовый_Массив\Заполнить.cs" />
     <Compile Include="Утилиты\Байтовый_Массив\Подмассив.cs" />
     <Compile Include="Утилиты\Байтовый_Массив\Одинаковы.cs" />
+    <Compile Include="Утилиты\Дерево_Массивов_Байтов\Дерево_Массивов_Байтов.cs" />
+    <Compile Include="Утилиты\Дерево_Массивов_Байтов\Длина_Массива_Байтов.cs" />
+    <Compile Include="Утилиты\Дерево_Массивов_Байтов\Добавить_В_Конец.cs" />
+    <Compile Include="Утилиты\Дерево_Массивов_Байтов\Сформировать_Массив_Байтов.cs" />
     <Compile Include="Утилиты\Отладка\Запись.cs" />
     <Compile Include="Утилиты\Отладка\Исключение.cs" />
     <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
@@ -223,6 +227,8 @@
     <Compile Include="Утилиты\Расширение_Guid.cs" />
     <Compile Include="Утилиты\Расширение_String\Количество_Вхождений.cs" />
     <Compile Include="Утилиты\Расширение_String\Обрезать.cs" />
+    <Compile Include="Утилиты\Расширение_String\Расширение_String.cs" />
+    <Compile Include="Утилиты\Расширение_String\Содержит.cs" />
     <Compile Include="Утилиты\Расширение_String\Только_Шестнадцатеричные.cs" />
     <Compile Include="Утилиты\Расширение_Version.cs" />
     <Compile Include="Утилиты\Трассировка\Префикс.cs" />
