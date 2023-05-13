@@ -530,7 +530,7 @@ namespace Сеть
 			 * в отличие от ReceiveFromCompleted(), где его видно явно
 			 * 
 			 * Оставляем - возможно, это произойдёт при более интенсивной нагрузке,
-			 * в этом случае отсуцтвие возвращений SocketAsyncEventArgs в пул ускорит закрытие Сервера
+			 * в этом случае отсутствие возвращений SocketAsyncEventArgs в пул ускорит закрытие Сервера
 			*/
 			if (SocketAsyncEventArgs.SocketError == SocketError.OperationAborted)
 			{

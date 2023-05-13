@@ -54,7 +54,7 @@ namespace Криптография
 
 				if (Initial_Дельта_Сообщение.Length < AES256_Random_Delta.Длина_Initial + AES256_Random_Delta.Длина_Дельты)
 				{
-					throw new ArgumentOutOfRangeException("В Initial_Дельта_Сообщение должны присуцтвовать как минимум Initial и Дельта");
+					throw new ArgumentOutOfRangeException("В Initial_Дельта_Сообщение должны присутствовать как минимум Initial и Дельта");
 				}
 
 

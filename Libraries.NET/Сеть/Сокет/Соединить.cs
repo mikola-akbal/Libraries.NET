@@ -15,7 +15,7 @@ namespace Сеть
 		public async Task Соединить_Async(IPEndPoint Конечная_Точка)
 		{
 			// Создаём источник завершения задачи
-			// int присуцтвует потому, что это требует TaskCompletionSource
+			// int присутствует потому, что это требует TaskCompletionSource
 			var TaskCompletionSource = new TaskCompletionSource<int>();
 
 			var SocketAsyncEventArgs = Выдать_SocketAsyncEventArgs();

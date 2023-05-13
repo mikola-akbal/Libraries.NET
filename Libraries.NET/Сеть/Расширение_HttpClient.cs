@@ -14,7 +14,7 @@ namespace Сеть
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// В случае отсуцтвия заголовка User-Agent, добавляет его со значением .NET Framework HttpClient
+		/// В случае отсутствия заголовка User-Agent, добавляет его со значением .NET Framework HttpClient
 		/// </remarks>
 		/// 
 		/// <param name="Http_Запрос">HTTP Запрос</param>
