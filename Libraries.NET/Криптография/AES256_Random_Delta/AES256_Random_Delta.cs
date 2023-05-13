@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 namespace Криптография
 {
 	/// <summary>
-	/// Шифрование AES256_Random_Delta.
+	/// Шифрование AES256 Random Delta.
 	/// Длина ключа - 32 байта.
 	/// Сцепление блоков - Random Delta.
 	/// Длина шифруемых и дешифруемых данных должна быть кратна 16 байтам.
@@ -15,7 +15,7 @@ namespace Криптография
 	///	{
 	///		// Устанавливаем ключ шифрования
 	///		AES256_Random_Delta.Ключ = Ключ;
-	/// 
+	///		
 	///		using (var Шифратор = AES256_Random_Delta.Создать_Шифратор())
 	///		{
 	///			Шифратор.Encrypt(Initial_Дельта_Сообщение);
@@ -34,20 +34,32 @@ namespace Криптография
 		/// </summary>
 		public const int Длина_Initial = 16;
 
+
+
+
 		/// <summary>
 		/// Длина тени в байтах
 		/// </summary>
 		public const int Длина_Тени = 16;
+
+
+
 
 		/// <summary>
 		/// Длина дельты в байтах
 		/// </summary>
 		public const int Длина_Дельты = 16;
 
+
+
+
 		/// <summary>
 		/// Длина ключа шифрования в байтах
 		/// </summary>
 		public const int Длина_Ключа = 32;
+
+
+
 
 		/// <summary>
 		/// Длина блока шифрования AES в байтах
@@ -63,10 +75,10 @@ namespace Криптография
 		/// 
 		/// <remarks>
 		/// Провайдер криптографического сервиса (CSP) должен использовать
-		/// криптопроцессор (HSM - Harware Security Module), если он присуцтвует в системе
-		/// На Сервере Azure он, скорее всего, присуцтвует, и вычисления будут быстрыми
+		/// криптопроцессор (HSM - Harware Security Module), если он присутствует в системе.
+		/// На Сервере Azure он, скорее всего, присутствует, и вычисления будут быстрыми.
 		/// </remarks>
-		private readonly Aes Aes;
+		private readonly System.Security.Cryptography.Aes Aes;
 
 
 
@@ -102,7 +114,7 @@ namespace Криптография
 		public Шифратор Создать_Шифратор()
 		{
 			// Создаём шифратор ICryptoTransform - на основании Aes,
-			// в нём всегда режим ECB и отсуцтвие дополнения, а ключ может меняться
+			// в нём всегда режим ECB и отсутствие дополнения, а ключ может меняться
 			ICryptoTransform Encryptor = Aes.CreateEncryptor();
 
 			var Шифратор = new Шифратор(Encryptor);
@@ -119,7 +131,7 @@ namespace Криптография
 		public Дешифратор Создать_Дешифратор()
 		{
 			// Создаём дешифратор ICryptoTransform - на основании Aes,
-			// в нём всегда режим ECB и отсуцтвие дополнения, а ключ может менятся
+			// в нём всегда режим ECB и отсутствие дополнения, а ключ может менятся
 			ICryptoTransform Decryptor = Aes.CreateDecryptor();
 
 			var Дешифратор = new Дешифратор(Decryptor);
