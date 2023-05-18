@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Security.Cryptography;
 
+
+
+
 namespace Криптография
 {
 	/// <summary>
@@ -27,7 +30,10 @@ namespace Криптография
 	///		}
 	///	}
 	/// </example>
-	public partial class AES256_Random_Delta : IDisposable
+	public
+	partial
+	class
+	AES256_Random_Delta : IDisposable
 	{
 		/// <summary>
 		/// Длина вектора инициализации в байтах
@@ -91,15 +97,24 @@ namespace Криптография
 			// Создаём системный AES
 			Aes = Aes.Create();
 
-			// Используем режим сцепления Random Delta, который реализуем на основе ECB - Electronic Code Book
+
+
+
+			// Используем режим сцепления Random Delta, который реализуем на основе ECB - Electronic Code Book.
 			// 
-			// ECB сам по себе криптографически очень слаб - он шифрует каждый блок независимо от других
-			// Но он даёт нам возможность реализовать на его основе криптографически сильный Random Delta
+			// ECB сам по себе криптографически очень слаб - он шифрует каждый блок независимо от других.
+			// Но он даёт нам возможность реализовать на его основе криптографически сильный Random Delta.
 			Aes.Mode = CipherMode.ECB;
+
+
+
 
 			// Дополнение не используем
 			// Шифруются только целые блоки
 			Aes.Padding = PaddingMode.None;
+
+
+
 
 			// Ключ шифрования устанавливается в конкретных приложениях -
 			// может переустанавливаться, объект AES256_Random_Delta может быть Reusable

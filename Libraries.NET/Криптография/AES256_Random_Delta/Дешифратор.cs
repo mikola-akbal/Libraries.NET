@@ -1,9 +1,15 @@
 ﻿using System;
 using System.Security.Cryptography;
 
+
+
+
 namespace Криптография
 {
-	public partial class AES256_Random_Delta
+	public
+	partial
+	class
+	AES256_Random_Delta
 	{
 		/// <summary>
 		/// Дешифратор AES256 Random Delta

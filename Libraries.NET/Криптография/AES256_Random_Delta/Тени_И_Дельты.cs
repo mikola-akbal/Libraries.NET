@@ -1,8 +1,14 @@
 ﻿using System;
 
+
+
+
 namespace Криптография
 {
-	public partial class AES256_Random_Delta
+	public
+	partial
+	class
+	AES256_Random_Delta
 	{
 		/// <summary>
 		/// 16-байтовая структура для использования Теней и Дельт без выделения памяти
