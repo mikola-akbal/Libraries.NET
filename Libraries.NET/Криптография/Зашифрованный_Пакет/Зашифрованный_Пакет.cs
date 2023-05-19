@@ -32,14 +32,12 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Шифратор AES256 Random Delta
+		/// AES256 Random Delta
 		/// </summary>
-		private readonly AES256_Random_Delta.Шифратор Шифратор;
-
-		/// <summary>
-		/// Дешифратор AES256 Random Delta
-		/// </summary>
-		private readonly AES256_Random_Delta.Дешифратор Дешифратор;
+		private
+		readonly
+		AES256_Random_Delta
+		AES256_Random_Delta;
 
 
 
@@ -47,7 +45,10 @@ namespace Криптография
 		/// <summary>
 		/// Используемый Хэш - SHA256 или SHA512
 		/// </summary>
-		private readonly Хэш Хэш_;
+		private
+		readonly
+		Хэш
+		Хэш_;
 
 
 
@@ -76,23 +77,9 @@ namespace Криптография
 
 			Хэш_ = Хэш;
 
-			// Берём из пула AES256_Random_Delta
-			var AES256_Random_Delta = Выдать_AES256_Random_Delta();
+			AES256_Random_Delta = new AES256_Random_Delta();
 
-			// Устанавливаем ключ шифрования - это нужно делать ДО создания шифратора и дешифратора
 			AES256_Random_Delta.Ключ = Ключ;
-
-			// Создаём шифратор AES256_Random_Delta
-			Шифратор = AES256_Random_Delta.Создать_Шифратор();
-
-			// Создаём дешифратор AES256_Random_Delta
-			Дешифратор = AES256_Random_Delta.Создать_Дешифратор();
-
-			// Сбрасываем ключ шифрования
-			AES256_Random_Delta.Ключ = null;
-
-			// Возвращаем AES256_Random_Delta обратно в пул
-			Пул_AES256_Random_Delta.Вернуть(AES256_Random_Delta);
 		}
 
 
@@ -116,25 +103,60 @@ namespace Криптография
 
 			Хэш_ = Хэш;
 
-			byte[] Ключ = Криптография.AES256_Random_Delta.Создать_Ключ(Пароль);
+			byte[] Ключ = Создать_Ключ(Пароль);
 
-			// Берём из пула AES256_Random_Delta
-			var AES256_Random_Delta = Выдать_AES256_Random_Delta();
+			AES256_Random_Delta = new AES256_Random_Delta();
 
-			// Устанавливаем ключ шифрования - это нужно делать ДО создания шифратора и дешифратора
 			AES256_Random_Delta.Ключ = Ключ;
+		}
 
-			// Создаём шифратор AES256_Random_Delta
-			Шифратор = AES256_Random_Delta.Создать_Шифратор();
 
-			// Создаём дешифратор AES256_Random_Delta
-			Дешифратор = AES256_Random_Delta.Создать_Дешифратор();
 
-			// Сбрасываем ключ шифрования
-			AES256_Random_Delta.Ключ = null;
 
-			// Возвращаем AES256_Random_Delta обратно в пул
-			Пул_AES256_Random_Delta.Вернуть(AES256_Random_Delta);
+		/// <summary>
+		/// Создаёт из Пароля Ключ шифрования длиной 32 байта
+		/// </summary>
+		/// 
+		/// <remarks>
+		/// 1) Берёт байты Пароля в кодировке Unicode;
+		/// 2) Вычисляет 64-байтный хэш SHA512 этого массива;
+		/// 3) При-XOR-ивает вторую половину хэша к первой;
+		/// 4) Возвращает первую половину хэша.
+		/// </remarks>
+		public static byte[] Создать_Ключ(string Пароль)
+		{
+			if (Пароль == null)
+			{
+				throw new ArgumentNullException("Пароль не может быть равен null");
+			}
+
+
+
+
+			/* Генерируем из Пароля Ключ шифрования */
+
+			// Берём 64-байтный хэш SHA512
+			byte[] Хэш_SHA512 = SHA512.Вычислить_Хэш(Пароль);
+
+			// Вторую половину хэша при-XOR-иваем к первой
+			unsafe
+			{
+				fixed (byte * Указатель_На_Хэш_SHA512 = Хэш_SHA512)
+				{
+					for (int Индекс = 0; Индекс < 4; Индекс++)
+					{
+						*((UInt64 *)Указатель_На_Хэш_SHA512 + Индекс) ^= *((UInt64 *)Указатель_На_Хэш_SHA512 + Индекс + 4);
+					}
+				}
+			}
+
+			// Первую половину хэша считаем ключом шифрования AES256
+
+			byte[] Ключ = new byte[Криптография.AES256_Random_Delta.Длина_Ключа];
+
+			Array.Copy(Хэш_SHA512, 0, Ключ, 0, Криптография.AES256_Random_Delta.Длина_Ключа);
+
+			return Ключ;
 		}
 
 
@@ -168,8 +190,7 @@ namespace Криптография
 			{
 				/* Освобождаем управляемые ресурсы */
 
-				Шифратор.Dispose();
-				Дешифратор.Dispose();
+				AES256_Random_Delta.Dispose();
 			}
 
 			/* Освобождаем неуправляемые ресурсы */

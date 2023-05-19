@@ -65,10 +65,10 @@
     <Compile Include="LZMA\Lzma1900\ICoder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\AES256_Random_Delta.cs" />
-    <Compile Include="Криптография\AES256_Random_Delta\Дешифратор.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Дешифровать.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Ключ.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Тени_И_Дельты.cs" />
-    <Compile Include="Криптография\AES256_Random_Delta\Шифратор.cs" />
+    <Compile Include="Криптография\AES256_Random_Delta\Зашифровать.cs" />
     <Compile Include="Криптография\RIPEMD160\Длина.cs" />
     <Compile Include="Криптография\RIPEMD160\RIPEMD160.cs" />
     <Compile Include="Криптография\RIPEMD160\Вычислить_Хэш.cs" />
@@ -94,7 +94,6 @@
     <Compile Include="Криптография\Зашифрованный_Канал\Зашифрованный_Канал.cs" />
     <Compile Include="Криптография\Зашифрованный_Канал\Отправить_Async.cs" />
     <Compile Include="Криптография\Зашифрованный_Канал\Принять_Async.cs" />
-    <Compile Include="Криптография\Зашифрованный_Канал\Пул_AES256_Random_Delta.cs" />
     <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Отправить_Тени_И_Дельты_Async.cs" />
     <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Принять_Тени_И_Дельты_Async.cs" />
     <Compile Include="Криптография\Зашифрованный_Канал\Тени_И_Дельты\Сгенерировать_Тени_И_Дельты.cs" />
@@ -149,7 +148,6 @@
     <Compile Include="Криптография\Зашифрованный_Пакет\Дешифровать.cs" />
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.cs" />
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифровать.cs" />
-    <Compile Include="Криптография\Зашифрованный_Пакет\Пул_AES256_Random_Delta.cs" />
     <Compile Include="Криптография\Зашифрованный_Пакет\Хэш.cs" />
     <Compile Include="Криптография\Секрет_В_Зашифрованном_Пакете.cs" />
     <Compile Include="Потоки\Interlocked.cs" />

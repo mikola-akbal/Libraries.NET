@@ -11,7 +11,12 @@ namespace Криптография
 		/// <summary>
 		/// Генератор криптографически сильных случайных чисел
 		/// </summary>
-		private static readonly Генератор_Криптографически_Сильных_Случайных_Чисел Генератор_Криптографически_Сильных_Случайных_Чисел = new Генератор_Криптографически_Сильных_Случайных_Чисел();
+		private
+		static
+		readonly
+		Генератор_Криптографически_Сильных_Случайных_Чисел
+		Генератор_Криптографически_Сильных_Случайных_Чисел =
+		new Генератор_Криптографически_Сильных_Случайных_Чисел();
 
 
 
@@ -19,7 +24,12 @@ namespace Криптография
 		/// <summary>
 		/// Вычислитель хэшей SHA256
 		/// </summary>
-		private static readonly SHA256 SHA256 = new SHA256();
+		private
+		static
+		readonly
+		SHA256
+		SHA256 =
+		new SHA256();
 
 
 
@@ -27,17 +37,21 @@ namespace Криптография
 		/// <summary>
 		/// Канал Сообщений, через который отправляются зашифрованные Сообщения
 		/// </summary>
-		private readonly Канал_Сообщений Канал_Сообщений;
+		private
+		readonly
+		Канал_Сообщений
+		Канал_Сообщений;
+
+
+
 
 		/// <summary>
-		/// Шифратор AES256 Random Delta
+		/// AES256 Random Delta
 		/// </summary>
-		private readonly AES256_Random_Delta.Шифратор Шифратор;
-
-		/// <summary>
-		/// Дешифратор AES256 Random Delta
-		/// </summary>
-		private readonly AES256_Random_Delta.Дешифратор Дешифратор;
+		private
+		readonly
+		AES256_Random_Delta
+		AES256_Random_Delta;
 
 
 
@@ -53,23 +67,9 @@ namespace Криптография
 			// Устанавливаем канал сообщений
 			this.Канал_Сообщений = Канал_Сообщений;
 
-			// Берём из пула AES256_Random_Delta
-			var AES256_Random_Delta = Выдать_AES256_Random_Delta();
+			AES256_Random_Delta = new AES256_Random_Delta();
 
-			// Устанавливаем ключ шифрования - это нужно делать ДО создания шифратора и дешифратора
 			AES256_Random_Delta.Ключ = Ключ;
-
-			// Создаём шифратор AES256_Random_Delta
-			Шифратор = AES256_Random_Delta.Создать_Шифратор();
-
-			// Создаём дешифратор AES256_Random_Delta
-			Дешифратор = AES256_Random_Delta.Создать_Дешифратор();
-
-			// Сбрасываем ключ шифрования
-			AES256_Random_Delta.Ключ = null;
-
-			// Возвращаем AES256_Random_Delta обратно в пул
-			Пул_AES256_Random_Delta.Вернуть(AES256_Random_Delta);
 		}
 
 
@@ -117,8 +117,7 @@ namespace Криптография
 			{
 				/* Освобождаем управляемые ресурсы */
 
-				Шифратор.Dispose();
-				Дешифратор.Dispose();
+				AES256_Random_Delta.Dispose();
 			}
 
 			/* Освобождаем неуправляемые ресурсы */
