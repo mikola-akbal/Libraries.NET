@@ -29,41 +29,92 @@ namespace Криптография
 	AES256_Random_Delta : IDisposable
 	{
 		/// <summary>
-		/// Длина начала в байтах
+		/// Начало
 		/// </summary>
-		public const int Длина_Начала = 16;
+		public
+		static
+		class
+		Начало
+		{
+			/// <summary>
+			/// Длина Начала в байтах
+			/// </summary>
+			public
+			const
+			int
+			Длина = 16;
+		}
 
 
 
 
 		/// <summary>
-		/// Длина тени в байтах
+		/// Тень
 		/// </summary>
-		public const int Длина_Тени = 16;
+		public
+		static
+		class
+		Тень
+		{
+			/// <summary>
+			/// Длина Тени в байтах
+			/// </summary>
+			public
+			const
+			int
+			Длина = 16;
+		}
 
 
 
 
 		/// <summary>
-		/// Длина дельты в байтах
+		/// Дельта
 		/// </summary>
-		public const int Длина_Дельты = 16;
+		public
+		static
+		class
+		Дельта
+		{
+			/// <summary>
+			/// Длина Дельты в байтах
+			/// </summary>
+			public
+			const
+			int
+			Длина = 16;
+		}
 
 
 
 
 		/// <summary>
-		/// Длина ключа шифрования в байтах
+		/// Длина Ключа шифрования AES256 Random Delta в байтах
 		/// </summary>
-		public const int Длина_Ключа = 32;
+		public
+		const
+		int
+		Длина_Ключа = 32;
 
 
 
 
 		/// <summary>
-		/// Длина блока шифрования AES в байтах
+		/// Блок шифрования AES256 Random Delta
 		/// </summary>
-		public const int Длина_Блока = 16;
+		public
+		static
+		class
+		Блок
+		{
+			/// <summary>
+			/// Длина Блока шифрования AES256 Random Delta в байтах
+			/// </summary>
+			public
+			const
+			int
+			Длина = 16;
+		}
 
 
 

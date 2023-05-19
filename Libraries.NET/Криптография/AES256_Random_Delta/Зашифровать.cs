@@ -35,12 +35,12 @@ namespace Криптография
 		void
 		Зашифровать_Без_Дополнения(byte[] Начало_Дельта_Сообщение)
 		{
-			if (Начало_Дельта_Сообщение.Length % AES256_Random_Delta.Длина_Блока != 0)
+			if (Начало_Дельта_Сообщение.Length % AES256_Random_Delta.Блок.Длина != 0)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Начало_Дельта_Сообщение должна быть кратна {AES256_Random_Delta.Длина_Блока} байтам");
+				throw new ArgumentOutOfRangeException($"Длина Начало_Дельта_Сообщение должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
 			}
 
-			if (Начало_Дельта_Сообщение.Length < AES256_Random_Delta.Длина_Начала + AES256_Random_Delta.Длина_Дельты)
+			if (Начало_Дельта_Сообщение.Length < AES256_Random_Delta.Начало.Длина + AES256_Random_Delta.Дельта.Длина)
 			{
 				throw new ArgumentOutOfRangeException("В Начало_Дельта_Сообщение должны присутствовать как минимум Начало и Дельта");
 			}
@@ -72,7 +72,7 @@ namespace Криптография
 
 
 			// Набрасываем на Сообщение Тень
-			for (int Смещение_Блока = AES256_Random_Delta.Длина_Начала + AES256_Random_Delta.Длина_Дельты; Смещение_Блока < Начало_Дельта_Сообщение.Length; Смещение_Блока += AES256_Random_Delta.Длина_Блока)
+			for (int Смещение_Блока = AES256_Random_Delta.Начало.Длина + AES256_Random_Delta.Дельта.Длина; Смещение_Блока < Начало_Дельта_Сообщение.Length; Смещение_Блока += AES256_Random_Delta.Блок.Длина)
 			{
 				// Добавляем к Тени Дельту
 				Добавить_К_Тени_Дельту(ref Тень, ref Дельта);
@@ -134,19 +134,19 @@ namespace Криптография
 			byte[] Дельта
 		)
 		{
-			if (Сообщение.Length % AES256_Random_Delta.Длина_Блока != 0)
+			if (Сообщение.Length % AES256_Random_Delta.Блок.Длина != 0)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Сообщения должна быть кратна {AES256_Random_Delta.Длина_Блока} байтам");
+				throw new ArgumentOutOfRangeException($"Длина Сообщения должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
 			}
 
-			if (Тень.Length != AES256_Random_Delta.Длина_Тени)
+			if (Тень.Length != AES256_Random_Delta.Тень.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Тени должна быть равна {AES256_Random_Delta.Длина_Тени} байтам");
+				throw new ArgumentOutOfRangeException($"Длина Тени должна быть равна {AES256_Random_Delta.Тень.Длина} байтам");
 			}
 
-			if (Дельта.Length != AES256_Random_Delta.Длина_Дельты)
+			if (Дельта.Length != AES256_Random_Delta.Дельта.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Дельты должна быть равна {AES256_Random_Delta.Длина_Дельты} байтам");
+				throw new ArgumentOutOfRangeException($"Длина Дельты должна быть равна {AES256_Random_Delta.Дельта.Длина} байтам");
 			}
 
 
@@ -163,7 +163,7 @@ namespace Криптография
 
 
 			// Набрасываем на сообщение Тень
-			for (int Смещение_Блока = 0; Смещение_Блока < Сообщение.Length; Смещение_Блока += AES256_Random_Delta.Длина_Блока)
+			for (int Смещение_Блока = 0; Смещение_Блока < Сообщение.Length; Смещение_Блока += AES256_Random_Delta.Блок.Длина)
 			{
 				// Добавляем к Тени Дельту
 				Добавить_К_Тени_Дельту(Тень, Дельта);

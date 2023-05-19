@@ -103,7 +103,7 @@ namespace Криптография
 			}
 
 			// Возвращаем дешифрованное сообщение
-			return Дополнение_До_16.Извлечь(Пакет, AES256_Random_Delta.Длина_Начала + AES256_Random_Delta.Длина_Дельты, Пакет.Length - AES256_Random_Delta.Длина_Начала - AES256_Random_Delta.Длина_Дельты - Длина_Хэша);
+			return Дополнение_До_16.Извлечь(Пакет, AES256_Random_Delta.Начало.Длина + AES256_Random_Delta.Дельта.Длина, Пакет.Length - AES256_Random_Delta.Начало.Длина - AES256_Random_Delta.Дельта.Длина - Длина_Хэша);
 		}
 	}
 }

@@ -16,7 +16,10 @@ namespace Криптография
 		/// <summary>
 		/// Пул RandomNumberGenerator
 		/// </summary>
-		private readonly Конкурентный_Пул<RandomNumberGenerator> Пул = new Конкурентный_Пул<RandomNumberGenerator>();
+		private
+		readonly
+		Конкурентный_Пул<RandomNumberGenerator> Пул =
+		new Конкурентный_Пул<RandomNumberGenerator>();
 
 
 
