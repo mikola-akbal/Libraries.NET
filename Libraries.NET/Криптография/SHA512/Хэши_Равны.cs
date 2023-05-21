@@ -3,12 +3,23 @@ using Утилиты;
 
 namespace Криптография
 {
-	public partial class SHA512
+	public
+	static
+	partial
+	class
+	SHA512
 	{
 		/// <summary>
-		/// Одинаковы ли Первый Хэш и Второй
+		/// Возвращает bool - равны ли хэши SHA512
 		/// </summary>
-		public static bool Одинаковы(byte[] Первый, byte[] Второй)
+		public
+		static
+		bool
+		Хэши_Равны
+		(
+			byte[] Первый,
+			byte[] Второй
+		)
 		{
 			if (Первый == null)
 			{

@@ -3,31 +3,57 @@ using Потоки;
 
 namespace Криптография
 {
-	public partial class SHA512
+	public
+	static
+	partial
+	class
+	SHA512
 	{
 		/// <summary>
 		/// Пул вычислителей SHA512
 		/// </summary>
-		private readonly Конкурентный_Пул<System.Security.Cryptography.SHA512> Пул = new Конкурентный_Пул<System.Security.Cryptography.SHA512>();
+		private
+		static
+		readonly
+		Конкурентный_Пул<System.Security.Cryptography.SHA512>
+		Пул =
+		new Конкурентный_Пул<System.Security.Cryptography.SHA512>();
 
 
 
 
 		/// <summary>
-		/// Выдаёт вычислитель SHA512 - берёт из пула или создаёт новый
+		/// Получает вычислитель SHA512 - берёт из пула или создаёт новый
 		/// </summary>
-		private System.Security.Cryptography.SHA512 Выдать_SHA512()
+		private
+		static
+		System.Security.Cryptography.SHA512
+		Получить_Вычислитель()
 		{
-			/* Берём SHA512 из пула, если пул пустой - создаём */
+			/* Берём вычислитель из пула, если пул пустой - создаём */
 
-			System.Security.Cryptography.SHA512 SHA512;
+			System.Security.Cryptography.SHA512 Вычислитель;
 
-			if (!Пул.Выдать(out SHA512))
+			if (Пул.Получить(out Вычислитель) == false)
 			{
-				SHA512 = System.Security.Cryptography.SHA512.Create();
+				Вычислитель = System.Security.Cryptography.SHA512.Create();
 			}
 
-			return SHA512;
+			return Вычислитель;
+		}
+
+
+
+
+		/// <summary>
+		/// Возвращает вычислитель SHA512 в пул
+		/// </summary>
+		private
+		static
+		void
+		Вернуть_Вычислитель(System.Security.Cryptography.SHA512 Вычислитель)
+		{
+			Пул.Вернуть(Вычислитель);
 		}
 	}
 }

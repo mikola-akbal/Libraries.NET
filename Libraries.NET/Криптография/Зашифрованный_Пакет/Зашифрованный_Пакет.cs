@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 
 namespace Криптография
 {
@@ -10,14 +11,6 @@ namespace Криптография
 	class
 	Зашифрованный_Пакет : IDisposable
 	{
-		/// <summary>
-		/// Вычислитель хэшей SHA512
-		/// </summary>
-		private static readonly SHA512 SHA512 = new SHA512();
-
-
-
-
 		/// <summary>
 		/// AES256 Random Delta
 		/// </summary>
@@ -129,7 +122,7 @@ namespace Криптография
 			/* Генерируем из Пароля Ключ шифрования */
 
 			// Берём 64-байтный хэш SHA512
-			byte[] Хэш_SHA512 = SHA512.Вычислить_Хэш(Пароль);
+			byte[] Хэш_SHA512 = SHA512.Вычислить_Хэш(Encoding.Unicode.GetBytes(Пароль));
 
 			// Вторую половину хэша при-XOR-иваем к первой
 			unsafe
