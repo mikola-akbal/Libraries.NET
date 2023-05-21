@@ -1,5 +1,8 @@
 ﻿using System.Text;
 
+
+
+
 namespace Криптография
 {
 	/// <summary>
