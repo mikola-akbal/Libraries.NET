@@ -2,13 +2,20 @@
 
 namespace Криптография
 {
-	public partial class RIPEMD160
+	public
+	static
+	partial
+	class
+	RIPEMD160
 	{
 		/// <summary>
 		/// Возвращает хэш RIPEMD160, сформированный из шестнадцатеричной строки.
 		/// Строка должна иметь длину 40 знаков и содержать только шестнадцатеричные цифры.
 		/// </summary>
-		public static byte[] Строку_В_Хэш(string Строка)
+		public
+		static
+		byte[]
+		Строка_В_Хэш(string Строка)
 		{
 			if (Строка == null)
 			{

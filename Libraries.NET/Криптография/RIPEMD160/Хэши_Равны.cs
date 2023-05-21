@@ -3,12 +3,23 @@ using Утилиты;
 
 namespace Криптография
 {
-	public partial class RIPEMD160
+	public
+	static
+	partial
+	class
+	RIPEMD160
 	{
 		/// <summary>
-		/// Одинаковы ли Первый Хэш и Второй
+		/// Возвращает bool - равны ли хэши RIPEMD160
 		/// </summary>
-		public static bool Одинаковы(byte[] Первый, byte[] Второй)
+		public
+		static
+		bool
+		Хэши_Равны
+		(
+			byte[] Первый,
+			byte[] Второй
+		)
 		{
 			if (Первый == null)
 			{

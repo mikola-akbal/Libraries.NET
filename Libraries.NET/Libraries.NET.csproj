@@ -68,13 +68,12 @@
     <Compile Include="Криптография\AES256_Random_Delta\Дешифровать.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Тени_И_Дельты.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Зашифровать.cs" />
-    <Compile Include="Криптография\RIPEMD160\Длина.cs" />
+    <Compile Include="Криптография\RSA.cs" />
     <Compile Include="Криптография\RIPEMD160\RIPEMD160.cs" />
     <Compile Include="Криптография\RIPEMD160\Вычислить_Хэш.cs" />
     <Compile Include="Криптография\RIPEMD160\Пул.cs" />
-    <Compile Include="Криптография\RIPEMD160\Строку_В_Хэш.cs" />
-    <Compile Include="Криптография\RIPEMD160\Одинаковы.cs" />
-    <Compile Include="Криптография\RSA.cs" />
+    <Compile Include="Криптография\RIPEMD160\Строка_В_Хэш.cs" />
+    <Compile Include="Криптография\RIPEMD160\Хэши_Равны.cs" />
     <Compile Include="Криптография\SHA512\SHA512.cs" />
     <Compile Include="Криптография\SHA512\Вычислить_Хэш.cs" />
     <Compile Include="Криптография\SHA512\Пул.cs" />
