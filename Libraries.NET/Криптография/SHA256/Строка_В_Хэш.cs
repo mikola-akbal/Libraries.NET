@@ -2,13 +2,20 @@
 
 namespace Криптография
 {
-	public partial class SHA256
+	public
+	static
+	partial
+	class
+	SHA256
 	{
 		/// <summary>
 		/// Возвращает хэш SHA256, сформированный из шестнадцатеричной строки.
 		/// Строка должна иметь длину 64 знака и содержать только шестнадцатеричные цифры.
 		/// </summary>
-		public static byte[] Строку_В_Хэш(string Строка)
+		public
+		static
+		byte[]
+		Строка_В_Хэш(string Строка)
 		{
 			if (Строка == null)
 			{

@@ -3,31 +3,57 @@ using Потоки;
 
 namespace Криптография
 {
-	public partial class SHA256
+	public
+	static
+	partial
+	class
+	SHA256
 	{
 		/// <summary>
 		/// Пул вычислителей SHA256
 		/// </summary>
-		private readonly Конкурентный_Пул<System.Security.Cryptography.SHA256> Пул = new Конкурентный_Пул<System.Security.Cryptography.SHA256>();
+		private
+		static
+		readonly
+		Конкурентный_Пул<System.Security.Cryptography.SHA256>
+		Пул =
+		new Конкурентный_Пул<System.Security.Cryptography.SHA256>();
 
 
 
 
 		/// <summary>
-		/// Выдаёт вычислитель SHA256 - берёт из пула или создаёт новый
+		/// Получает вычислитель SHA256 - берёт из пула или создаёт новый
 		/// </summary>
-		private System.Security.Cryptography.SHA256 Выдать_SHA256()
+		private
+		static
+		System.Security.Cryptography.SHA256
+		Получить_Вычислитель()
 		{
-			/* Берём SHA256 из пула, если пул пустой - создаём */
+			/* Берём вычислитель из пула, если пул пустой - создаём */
 
-			System.Security.Cryptography.SHA256 SHA256;
+			System.Security.Cryptography.SHA256 Вычислитель;
 
-			if (!Пул.Выдать(out SHA256))
+			if (Пул.Получить(out Вычислитель) == false)
 			{
-				SHA256 = System.Security.Cryptography.SHA256.Create();
+				Вычислитель = System.Security.Cryptography.SHA256.Create();
 			}
 
-			return SHA256;
+			return Вычислитель;
+		}
+
+
+
+
+		/// <summary>
+		/// Возвращает вычислитель SHA256 в пул
+		/// </summary>
+		private
+		static
+		void
+		Вернуть_Вычислитель(System.Security.Cryptography.SHA256 Вычислитель)
+		{
+			Пул.Вернуть(Вычислитель);
 		}
 	}
 }
