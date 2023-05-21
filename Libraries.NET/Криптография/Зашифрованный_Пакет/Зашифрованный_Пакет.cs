@@ -6,6 +6,15 @@ namespace Криптография
 	/// <summary>
 	/// Зашифрованный Пакет
 	/// </summary>
+	/// 
+	/// <remarks>
+	///	using (var Зашифрованный_Пакет = new Зашифрованный_Пакет("SHA512", Пароль))
+	///	{
+	///		byte[] Сообщение_В_Зашифрованном_Пакете = Зашифрованный_Пакет.Зашифровать(Сообщение);
+	///		
+	///		byte[] Дешифрованное_Сообщение = Зашифрованный_Пакет.Дешифровать(Сообщение_В_Зашифрованном_Пакете);
+	///	}
+	/// </remarks>
 	public
 	partial
 	class
@@ -23,12 +32,12 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Используемый Хэш - SHA256 или SHA512
+		/// Используемый Хэш - "SHA256" или "SHA512"
 		/// </summary>
 		private
 		readonly
-		Хэш
-		Хэш_;
+		string
+		Хэш;
 
 
 
@@ -37,19 +46,24 @@ namespace Криптография
 		/// Создаёт Зашифрованный Пакет, используя 32-байтный ключ AES
 		/// </summary>
 		/// 
-		/// <param name="Хэш">Используемый Хэш - SHA256 или SHA512</param>
+		/// <param name="Хэш">Используемый Хэш - "SHA256" или "SHA512"</param>
 		/// <param name="Ключ">Ключ шифрования/дешифрования AES, 32 байта</param>
 		public
 		Зашифрованный_Пакет
 		(
-			Хэш Хэш,
+			string Хэш,
 			byte[] Ключ
 		)
 		{
-			if (Хэш != Хэш.SHA256 &&
-				Хэш != Хэш.SHA512)
+			if (Хэш == null)
 			{
-				throw new ArgumentException("Неизвестный Хэш");
+				throw new ArgumentNullException("Хэш == null");
+			}
+
+			if (Хэш != "SHA256" &&
+				Хэш != "SHA512")
+			{
+				throw new ArgumentException($"Неизвестный Хэш: {Хэш}");
 			}
 
 			if (Ключ == null)
@@ -60,7 +74,7 @@ namespace Криптография
 
 
 
-			Хэш_ = Хэш;
+			this.Хэш = Хэш;
 
 			AES256_Random_Delta = new AES256_Random_Delta(Ключ);
 		}
@@ -72,26 +86,37 @@ namespace Криптография
 		/// Создаёт Зашифрованный Пакет, используя Пароль
 		/// </summary>
 		/// 
+		/// <param name="Хэш">Используемый Хэш - "SHA256" или "SHA512"</param>
 		/// <param name="Пароль">Пароль шифрования/дешифрования, произвольная строка</param>
 		public
 		Зашифрованный_Пакет
 		(
-			Хэш Хэш,
+			string Хэш,
 			string Пароль
 		)
 		{
-			if (Хэш != Хэш.SHA256 &&
-				Хэш != Хэш.SHA512)
+			if (Хэш == null)
 			{
-				throw new ArgumentException("Неизвестный Хэш");
+				throw new ArgumentNullException("Хэш == null");
+			}
+
+			if (Хэш != "SHA256" &&
+				Хэш != "SHA512")
+			{
+				throw new ArgumentException($"Неизвестный Хэш: {Хэш}");
+			}
+
+			if (Пароль == null)
+			{
+				throw new ArgumentNullException("Пароль == null");
 			}
 
 
 
 
-			Хэш_ = Хэш;
+			this.Хэш = Хэш;
 
-			byte[] Ключ = Создать_Ключ(Пароль);
+			byte[] Ключ = Пароль_В_Ключ(Пароль);
 
 			AES256_Random_Delta = new AES256_Random_Delta(Ключ);
 		}
@@ -109,7 +134,10 @@ namespace Криптография
 		/// 3) При-XOR-ивает вторую половину хэша к первой;
 		/// 4) Возвращает первую половину хэша.
 		/// </remarks>
-		public static byte[] Создать_Ключ(string Пароль)
+		private
+		static
+		byte[]
+		Пароль_В_Ключ(string Пароль)
 		{
 			if (Пароль == null)
 			{
@@ -138,9 +166,12 @@ namespace Криптография
 
 			// Первую половину хэша считаем ключом шифрования AES256
 
-			byte[] Ключ = new byte[Криптография.AES256_Random_Delta.Ключ.Длина];
+			byte[] Ключ = new byte[AES256_Random_Delta.Ключ.Длина];
 
-			Array.Copy(Хэш_SHA512, 0, Ключ, 0, Криптография.AES256_Random_Delta.Ключ.Длина);
+			Array.Copy(Хэш_SHA512, 0, Ключ, 0, AES256_Random_Delta.Ключ.Длина);
+
+
+
 
 			return Ключ;
 		}
