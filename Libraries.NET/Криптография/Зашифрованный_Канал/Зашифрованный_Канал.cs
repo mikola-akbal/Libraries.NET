@@ -62,14 +62,17 @@ namespace Криптография
 		/// 
 		/// <param name="Канал_Сообщений">Канал Сообщений, через который будут передаваться зашифрованные Сообщения</param>
 		/// <param name="Ключ">32-байтный ключ шифрования/дешифрования для AES256_Random_Delta</param>
-		public Зашифрованный_Канал(Канал_Сообщений Канал_Сообщений, byte[] Ключ)
+		public
+		Зашифрованный_Канал
+		(
+			Канал_Сообщений Канал_Сообщений,
+			byte[] Ключ
+		)
 		{
 			// Устанавливаем канал сообщений
 			this.Канал_Сообщений = Канал_Сообщений;
 
-			AES256_Random_Delta = new AES256_Random_Delta();
-
-			AES256_Random_Delta.Ключ = Ключ;
+			AES256_Random_Delta = new AES256_Random_Delta(Ключ);
 		}
 
 
@@ -92,7 +95,9 @@ namespace Криптография
 		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
-		public void Dispose()
+		public
+		void
+		Dispose()
 		{
 			// Освобождаем управляемые и неуправляемые ресурсы
 			Dispose(true);
@@ -102,11 +107,16 @@ namespace Криптография
 			GC.SuppressFinalize(this);
 		}
 
-		private bool Disposed = false;
+		private
+		bool
+		Disposed = false;
 
 		// Если Disposing равно true, вызов произведён из Dispose()
 		// Если Disposing равно false, вызов произведён из финализатора
-		protected virtual void Dispose(bool Disposing)
+		protected
+		virtual
+		void
+		Dispose(bool Disposing)
 		{
 			if (Disposed)
 			{

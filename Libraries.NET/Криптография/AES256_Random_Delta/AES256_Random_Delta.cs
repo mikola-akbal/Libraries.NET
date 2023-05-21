@@ -13,11 +13,8 @@ namespace Криптография
 	/// </summary>
 	/// 
 	/// <example>
-	///	using (var AES256_Random_Delta = new AES256_Random_Delta())
+	///	using (var AES256_Random_Delta = new AES256_Random_Delta(Ключ))
 	///	{
-	///		// Устанавливаем ключ шифрования
-	///		AES256_Random_Delta.Ключ = Ключ;
-	///		
 	///		AES256_Random_Delta.Зашифровать_Без_Дополнения(Начало_Дельта_Сообщение);
 	///		
 	///		AES256_Random_Delta.Дешифровать_Без_Дополнения(Начало_Дельта_Сообщение);
@@ -89,12 +86,21 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Длина Ключа шифрования AES256 Random Delta в байтах
+		/// Ключ шифрования AES256 Random Delta
 		/// </summary>
 		public
-		const
-		int
-		Длина_Ключа = 32;
+		static
+		class
+		Ключ
+		{
+			/// <summary>
+			/// Длина Ключа шифрования AES256 Random Delta в байтах
+			/// </summary>
+			public
+			const
+			int
+			Длина = 32;
+		}
 
 
 
@@ -137,11 +143,24 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Создаёт AES256_Random_Delta
+		/// Создаёт AES256 Random Delta
 		/// </summary>
 		public
-		AES256_Random_Delta()
+		AES256_Random_Delta(byte[] Ключ)
 		{
+			if (Ключ == null)
+			{
+				throw new ArgumentNullException("Ключ == null");
+			}
+
+			if (Ключ.Length != AES256_Random_Delta.Ключ.Длина)
+			{
+				throw new ArgumentOutOfRangeException($"Длина Ключа должна быть равна {AES256_Random_Delta.Ключ.Длина} байтам");
+			}
+
+
+
+
 			// Создаём системный AES
 			Aes = Aes.Create();
 
@@ -163,7 +182,8 @@ namespace Криптография
 
 
 
-			// Ключ шифрования устанавливается при использовании и может переустанавливаться
+			// Устанавливаем ключ шифрования
+			Aes.Key = Ключ;
 		}
 
 
@@ -184,7 +204,9 @@ namespace Криптография
 			GC.SuppressFinalize(this);
 		}
 
-		private bool Disposed = false;
+		private
+		bool
+		Disposed = false;
 
 		// Если Disposing равно true, вызов произведён из Dispose()
 		// Если Disposing равно false, вызов произведён из финализатора

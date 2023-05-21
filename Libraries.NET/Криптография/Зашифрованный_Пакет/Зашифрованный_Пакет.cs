@@ -64,7 +64,12 @@ namespace Криптография
 		/// 
 		/// <param name="Хэш">Используемый Хэш - SHA256 или SHA512</param>
 		/// <param name="Ключ">Ключ шифрования/дешифрования AES, 32 байта</param>
-		public Зашифрованный_Пакет(Хэш Хэш, byte[] Ключ)
+		public
+		Зашифрованный_Пакет
+		(
+			Хэш Хэш,
+			byte[] Ключ
+		)
 		{
 			if (Хэш != Хэш.SHA256 &&
 				Хэш != Хэш.SHA512)
@@ -82,9 +87,7 @@ namespace Криптография
 
 			Хэш_ = Хэш;
 
-			AES256_Random_Delta = new AES256_Random_Delta();
-
-			AES256_Random_Delta.Ключ = Ключ;
+			AES256_Random_Delta = new AES256_Random_Delta(Ключ);
 		}
 
 
@@ -95,7 +98,12 @@ namespace Криптография
 		/// </summary>
 		/// 
 		/// <param name="Пароль">Пароль шифрования/дешифрования, произвольная строка</param>
-		public Зашифрованный_Пакет(Хэш Хэш, string Пароль)
+		public
+		Зашифрованный_Пакет
+		(
+			Хэш Хэш,
+			string Пароль
+		)
 		{
 			if (Хэш != Хэш.SHA256 &&
 				Хэш != Хэш.SHA512)
@@ -110,9 +118,7 @@ namespace Криптография
 
 			byte[] Ключ = Создать_Ключ(Пароль);
 
-			AES256_Random_Delta = new AES256_Random_Delta();
-
-			AES256_Random_Delta.Ключ = Ключ;
+			AES256_Random_Delta = new AES256_Random_Delta(Ключ);
 		}
 
 
@@ -157,9 +163,9 @@ namespace Криптография
 
 			// Первую половину хэша считаем ключом шифрования AES256
 
-			byte[] Ключ = new byte[Криптография.AES256_Random_Delta.Длина_Ключа];
+			byte[] Ключ = new byte[Криптография.AES256_Random_Delta.Ключ.Длина];
 
-			Array.Copy(Хэш_SHA512, 0, Ключ, 0, Криптография.AES256_Random_Delta.Длина_Ключа);
+			Array.Copy(Хэш_SHA512, 0, Ключ, 0, Криптография.AES256_Random_Delta.Ключ.Длина);
 
 			return Ключ;
 		}
@@ -170,7 +176,9 @@ namespace Криптография
 		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
-		public void Dispose()
+		public
+		void
+		Dispose()
 		{
 			// Освобождаем управляемые и неуправляемые ресурсы
 			Dispose(true);
@@ -180,11 +188,16 @@ namespace Криптография
 			GC.SuppressFinalize(this);
 		}
 
-		private bool Disposed = false;
+		private
+		bool
+		Disposed = false;
 
 		// Если Disposing равно true, вызов произведён из Dispose()
 		// Если Disposing равно false, вызов произведён из финализатора
-		protected virtual void Dispose(bool Disposing)
+		protected
+		virtual
+		void
+		Dispose(bool Disposing)
 		{
 			if (Disposed)
 			{
