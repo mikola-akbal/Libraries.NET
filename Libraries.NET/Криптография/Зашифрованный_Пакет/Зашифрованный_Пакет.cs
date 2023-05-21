@@ -5,7 +5,10 @@ namespace Криптография
 	/// <summary>
 	/// Зашифрованный Пакет
 	/// </summary>
-	public partial class Зашифрованный_Пакет : IDisposable
+	public
+	partial
+	class
+	Зашифрованный_Пакет : IDisposable
 	{
 		/// <summary>
 		/// Генератор криптографически сильных случайных чисел

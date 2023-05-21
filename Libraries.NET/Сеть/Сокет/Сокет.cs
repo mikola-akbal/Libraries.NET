@@ -108,7 +108,12 @@ namespace Сеть
 			{
 				/* Освобождаем управляемые ресурсы */
 
-				Пул_SocketAsyncEventArgs.Clear();
+				SocketAsyncEventArgs Объект;
+
+				while (Пул_SocketAsyncEventArgs.Выдать(out Объект))
+				{
+					Объект.Dispose();
+				}
 			}
 
 			/* Освобождаем неуправляемые ресурсы */

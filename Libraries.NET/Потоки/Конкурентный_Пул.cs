@@ -5,12 +5,16 @@ namespace Потоки
 	/// <summary>
 	/// Пул объектов с потокобезопасными методами
 	/// </summary>
-	public class Конкурентный_Пул<T>
+	public
+	class
+	Конкурентный_Пул<T>
 	{
 		/// <summary>
 		/// Чемодан с потокобезопасными методами, на основе которого реализован пул
 		/// </summary>
-		private readonly ConcurrentBag<T> Пул;
+		private
+		readonly
+		ConcurrentBag<T> Пул;
 
 
 
@@ -18,7 +22,8 @@ namespace Потоки
 		/// <summary>
 		/// Создаёт пул объектов
 		/// </summary>
-		public Конкурентный_Пул()
+		public
+		Конкурентный_Пул()
 		{
 			Пул = new ConcurrentBag<T>();
 		}
@@ -37,7 +42,9 @@ namespace Потоки
 		/// <remarks>
 		/// То же, что Получить(out Объект)
 		/// </remarks>
-		public bool Выдать(out T Объект)
+		public
+		bool
+		Выдать(out T Объект)
 		{
 			// Есть свойство IsEmpty(), но, наверно, нет смысла его использовать
 			// Пулы рассчитаны на то, что для большинства запросов они будут непустыми,
@@ -60,7 +67,9 @@ namespace Потоки
 		/// <remarks>
 		/// То же, что Выдать(out Объект)
 		/// </remarks>
-		public bool Получить(out T Объект)
+		public
+		bool
+		Получить(out T Объект)
 		{
 			// Есть свойство IsEmpty(), но, наверно, нет смысла его использовать
 			// Пулы рассчитаны на то, что для большинства запросов они будут непустыми,
@@ -81,7 +90,9 @@ namespace Потоки
 		/// </remarks>
 		/// 
 		/// <param name="Объект">Объект, возвращаемый в пул</param>
-		public void Вернуть(T Объект)
+		public
+		void
+		Вернуть(T Объект)
 		{
 			Пул.Add(Объект);
 		}
@@ -98,7 +109,9 @@ namespace Потоки
 		/// </remarks>
 		/// 
 		/// <param name="Объект">Объект, помещаемый в пул</param>
-		public void Поместить(T Объект)
+		public
+		void
+		Поместить(T Объект)
 		{
 			Пул.Add(Объект);
 		}
@@ -107,9 +120,11 @@ namespace Потоки
 
 
 		/// <summary>
-		/// Возвращает размер пула
+		/// Возвращает количество объектов в пуле
 		/// </summary>
-		public int Количество
+		public
+		int
+		Количество
 		{
 			get
 			{
@@ -121,29 +136,13 @@ namespace Потоки
 
 
 		/// <summary>
-		/// Удаляет все объекты из пула
-		/// </summary>
-		public void Clear()
-		{
-			T Object;
-
-			int Количество = Пул.Count;
-
-			for (int Индекс = 0; Индекс < Количество; Индекс++)
-			{
-				Пул.TryTake(out Object);
-			}
-		}
-
-
-
-
-		/// <summary>
 		/// Возвращает перечислитель пула.
 		/// Перечислитель конкурентный - можно использовать одновременно с изменениями пула.
 		/// Перечислитель нединамический, представляет снапшот состояния пула в момент времени вызова метода.
 		/// </summary>
-		public System.Collections.Generic.IEnumerator<T> GetEnumerator()
+		public
+		System.Collections.Generic.IEnumerator<T>
+		Получить_Перечислитель()
 		{
 			return Пул.GetEnumerator();
 		}
