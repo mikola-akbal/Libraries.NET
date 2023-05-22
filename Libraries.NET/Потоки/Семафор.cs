@@ -2,10 +2,13 @@
 using System.Threading;
 using System.Threading.Tasks;
 
+
+
+
 namespace Потоки
 {
 	/// <summary>
-	/// Однопутный Семафор
+	/// Семафор
 	/// </summary>
 	/// 
 	/// <remarks>
@@ -13,89 +16,124 @@ namespace Потоки
 	/// Имеет асинхронные методы занятия.
 	/// Аналогичен Мьютексу, за исключением того, что не идентифицирует потоки, которые его занимают и освобождают.
 	/// </remarks>
-	public class Однопутный_Семафор : IDisposable
+	public
+	class
+	Семафор : IDisposable
 	{
-		// Семафор, с помощью которого реализован Однопутный Семафор
-		private readonly SemaphoreSlim Семафор;
+		/// <summary>
+		/// Семафор, с помощью которого реализован Семафор
+		/// </summary>
+		private
+		readonly
+		SemaphoreSlim
+		SemaphoreSlim;
 
 
 
 
 		/// <summary>
-		/// Создаёт Однопутный Семафор
+		/// Создаёт Семафор
 		/// </summary>
-		public Однопутный_Семафор()
+		public
+		Семафор()
 		{
 			// Начальное число свободных "путей" Семафора
-			const int Начальное_Число = 1;
+			const
+			int
+			Начальное_Число = 1;
+
+
+
 
 			// Максимальное число "путей" Семафора
-			const int Максимальное_Число = 1;
+			const
+			int
+			Максимальное_Число = 1;
 
-			Семафор = new SemaphoreSlim(Начальное_Число, Максимальное_Число);
+
+
+
+			SemaphoreSlim =
+			new SemaphoreSlim
+			(
+				initialCount: Начальное_Число,
+				maxCount: Максимальное_Число
+			);
 		}
 
 
 
 
 		/// <summary>
-		/// Занимает Однопутный Семафор асинхронно
+		/// Занимает Семафор асинхронно
 		/// </summary>
-		public async Task Занять_Async()
+		public
+		async
+		Task
+		Занять_Async()
 		{
-			await Семафор.WaitAsync();
+			await SemaphoreSlim.WaitAsync();
 		}
 
 
 
 
 		/// <summary>
-		/// Пытается занять Однопутный Семафор асинхронно в течение указанного Таймаута.
+		/// Пытается занять Семафор асинхронно в течение указанного Таймаута.
 		/// Возвращает true, если занять удалось.
 		/// Возвращает false, если занять не удалось по причине Таймаута.
 		/// </summary>
 		/// 
 		/// <param name="Таймаут">Таймаут в миллисекундах или Timeout.Infinite</param>
-		public async Task<bool> Занять_Async(int Таймаут)
+		public
+		async
+		Task<bool>
+		Занять_Async(int Таймаут)
 		{
-			return await Семафор.WaitAsync(Таймаут);
+			return await SemaphoreSlim.WaitAsync(Таймаут);
 		}
 
 
 
 
 		/// <summary>
-		/// Занимает Однопутный Семафор синхронно
+		/// Занимает Семафор синхронно
 		/// </summary>
-		public void Занять()
+		public
+		void
+		Занять()
 		{
-			Семафор.Wait();
+			SemaphoreSlim.Wait();
 		}
 
 
 
 
 		/// <summary>
-		/// Освобождает Однопутный Семафор
+		/// Освобождает Семафор
 		/// </summary>
-		public void Освободить()
+		public
+		void
+		Освободить()
 		{
-			Семафор.Release();
+			SemaphoreSlim.Release();
 		}
 
 
 
 
 		/// <summary>
-		/// Свободен ли Однопутный Семафор в данный момент
+		/// Свободен ли Семафор в данный момент
 		/// </summary>
-		public bool Свободен
+		public
+		bool
+		Свободен
 		{
 			get
 			{
 				// Если текущее число потоков, которым разрешено войти в Семафор, равно 1 - Семафор свободен
 				// Для свободного Семафора равно 1, как только один поток входит - занимает Семафор - уменьшается до 0
-				if (Семафор.CurrentCount == 1)
+				if (SemaphoreSlim.CurrentCount == 1)
 				{
 					return true;
 				}
@@ -111,15 +149,17 @@ namespace Потоки
 
 
 		/// <summary>
-		/// Занят ли Однопутный Семафор в данный момент
+		/// Занят ли Семафор в данный момент
 		/// </summary>
-		public bool Занят
+		public
+		bool
+		Занят
 		{
 			get
 			{
 				// Если текущее число потоков, которым разрешено войти в Семафор, равно 0 - Семафор занят
 				// Для свободного Семафора равно 1, как только один поток входит - занимает Семафор - уменьшается до 0
-				if (Семафор.CurrentCount == 0)
+				if (SemaphoreSlim.CurrentCount == 0)
 				{
 					return true;
 				}
@@ -137,7 +177,9 @@ namespace Потоки
 		/// <summary>
 		/// Освобождает управляемые и неуправляемые ресурсы
 		/// </summary>
-		public void Dispose()
+		public
+		void
+		Dispose()
 		{
 			// Освобождаем управляемые и неуправляемые ресурсы
 			Dispose(true);
@@ -147,11 +189,16 @@ namespace Потоки
 			GC.SuppressFinalize(this);
 		}
 
-		private bool Disposed = false;
+		private
+		bool
+		Disposed = false;
 
 		// Если Disposing равно true, вызов произведён из Dispose()
 		// Если Disposing равно false, вызов произведён из финализатора
-		protected virtual void Dispose(bool Disposing)
+		protected
+		virtual
+		void
+		Dispose(bool Disposing)
 		{
 			if (Disposed)
 			{
@@ -162,7 +209,7 @@ namespace Потоки
 			{
 				/* Освобождаем управляемые ресурсы */
 
-				Семафор.Dispose();
+				SemaphoreSlim.Dispose();
 			}
 
 			/* Освобождаем неуправляемые ресурсы */

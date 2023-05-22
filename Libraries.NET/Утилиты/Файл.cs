@@ -1,5 +1,8 @@
 ﻿using System.IO;
 
+
+
+
 namespace Утилиты
 {
 	/// <summary>
@@ -12,7 +15,10 @@ namespace Утилиты
 		/// </summary>
 		/// 
 		/// <param name="Файл">Путь к Файлу</param>
-		public static void Удалить_Если_Существует(string Файл)
+		public
+		static
+		void
+		Удалить_Если_Существует(string Файл)
 		{
 			try
 			{
