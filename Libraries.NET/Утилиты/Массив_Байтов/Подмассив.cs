@@ -2,7 +2,11 @@
 
 namespace Утилиты
 {
-	public static partial class Байтовый_Массив
+	public
+	static
+	partial
+	class
+	Массив_Байтов
 	{
 		/// <summary>
 		/// Возвращает Подмассив
@@ -10,8 +14,21 @@ namespace Утилиты
 		/// 
 		/// <param name="Смещение">Смещение, с которого начинается Подмассив</param>
 		/// <param name="Длина">Длина Подмассива в байтах</param>
-		public static byte[] Подмассив(byte[] Массив, int Смещение, int Длина)
+		public
+		static
+		byte[]
+		Подмассив
+		(
+			byte[] Массив,
+			int Смещение,
+			int Длина
+		)
 		{
+			if (Массив == null)
+			{
+				throw new ArgumentNullException($"Массив == null");
+			}
+
 			if (Смещение + Длина > Массив.Length)
 			{
 				throw new ArgumentException($"Смещение ({Смещение}) + Длина ({Длина}) > Массив.Length ({Массив.Length})");

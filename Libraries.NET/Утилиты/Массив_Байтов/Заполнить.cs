@@ -2,7 +2,11 @@
 
 namespace Утилиты
 {
-	public static partial class Байтовый_Массив
+	public
+	static
+	partial
+	class
+	Массив_Байтов
 	{
 		/// <summary>
 		/// Заполняет указанную область Массива указанным значением
@@ -11,8 +15,22 @@ namespace Утилиты
 		/// <param name="Смещение">Смещение, с которого начинается область для заполнения</param>
 		/// <param name="Длина">Длина области для заполнения в байтах</param>
 		/// <param name="Значение">Значение, которое будет положено в каждый байт заполняемой области</param>
-		public static void Заполнить(byte[] Массив, int Смещение, int Длина, byte Значение)
+		public
+		static
+		void
+		Заполнить
+		(
+			byte[] Массив,
+			int Смещение,
+			int Длина,
+			byte Значение
+		)
 		{
+			if (Массив == null)
+			{
+				throw new ArgumentNullException($"Массив == null");
+			}
+
 			if (Смещение + Длина > Массив.Length)
 			{
 				throw new ArgumentException($"Смещение ({Смещение}) + Длина ({Длина}) > Массив.Length ({Массив.Length})");
@@ -38,7 +56,14 @@ namespace Утилиты
 		/// </summary>
 		/// 
 		/// <param name="Значение">Значение, которое будет положено в каждый байт Массива</param>
-		public static void Заполнить(byte[] Массив, byte Значение)
+		public
+		static
+		void
+		Заполнить
+		(
+			byte[] Массив,
+			byte Значение
+		)
 		{
 			if (Массив == null)
 			{

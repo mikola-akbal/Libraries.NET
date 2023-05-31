@@ -2,7 +2,11 @@
 
 namespace Утилиты
 {
-	public static partial class Байтовый_Массив
+	public
+	static
+	partial
+	class
+	Массив_Байтов
 	{
 		/// <summary>
 		/// Заполняет указанную область Массива нулями
@@ -10,7 +14,15 @@ namespace Утилиты
 		/// 
 		/// <param name="Смещение">Смещение, с которого начинается область для заполнения нулями</param>
 		/// <param name="Длина">Длина области для заполнения в байтах</param>
-		public static void Обнулить(byte[] Массив, int Смещение, int Длина)
+		public
+		static
+		void
+		Обнулить
+		(
+			byte[] Массив,
+			int Смещение,
+			int Длина
+		)
 		{
 			Заполнить(Массив, Смещение, Длина, Значение: 0x00);
 		}
@@ -21,7 +33,10 @@ namespace Утилиты
 		/// <summary>
 		/// Заполняет Массив нулями
 		/// </summary>
-		public static void Обнулить(byte[] Массив)
+		public
+		static
+		void
+		Обнулить(byte[] Массив)
 		{
 			if (Массив == null)
 			{

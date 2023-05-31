@@ -3,10 +3,14 @@ using System.Text;
 
 namespace Утилиты
 {
-	public static partial class Байтовый_Массив
+	public
+	static
+	partial
+	class
+	Массив_Байтов
 	{
 		/// <summary>
-		/// Возвращает Байтовый Массив в виде строки
+		/// Возвращает массив байтов в виде строки
 		/// </summary>
 		/// 
 		/// <remarks>
@@ -14,8 +18,24 @@ namespace Утилиты
 		/// </remarks>
 		/// 
 		/// <param name="Регистр">Регистр шестнадцатеричных цифр: true - большие, false - маленькие</param>
-		public static string В_Строку(byte[] Массив, bool Точка_Между_Байтами = true, bool Регистр = false)
+		public
+		static
+		string
+		В_Строку
+		(
+			byte[] Массив,
+			bool Точка_Между_Байтами = true,
+			bool Регистр = false
+		)
 		{
+			if (Массив == null)
+			{
+				throw new ArgumentNullException($"Массив == null");
+			}
+
+
+
+
 			string Формат_Байта;
 
 			if (Регистр)
@@ -30,7 +50,7 @@ namespace Утилиты
 
 
 
-			var Строитель_Строки = new StringBuilder(3 * Массив.Length); //xx.
+			var Строитель_Строки = new StringBuilder(3 * Массив.Length); // xx.
 
 			for (int Индекс = 0; Индекс < Массив.Length; Индекс++)
 			{
@@ -38,7 +58,7 @@ namespace Утилиты
 
 				if (Точка_Между_Байтами)
 				{
-					// Если  байт НЕ последний - ставим разделитель байтов
+					// Если байт НЕ последний - ставим разделитель байтов
 					if (Индекс != Массив.Length - 1)
 					{
 						Строитель_Строки.Append(".");
