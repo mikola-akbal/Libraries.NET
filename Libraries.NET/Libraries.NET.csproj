@@ -151,7 +151,6 @@
     <Compile Include="Потоки\Конкурентный_Пул.cs" />
     <Compile Include="Потоки\Семафор.cs" />
     <Compile Include="Сеть\Http_Клиент.cs" />
-    <Compile Include="Сеть\Высокопроизводительный_Udp_Сокет.cs" />
     <Compile Include="Сеть\Канал_Сообщений\Канал_Сообщений.cs" />
     <Compile Include="Сеть\Канал_Сообщений\Отправить_Async.cs" />
     <Compile Include="Сеть\Канал_Сообщений\Принять_Async.cs" />
