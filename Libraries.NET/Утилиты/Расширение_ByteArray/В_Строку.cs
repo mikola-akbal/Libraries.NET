@@ -1,14 +1,16 @@
-﻿using System.Text;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
-	/// Расширение Байтового Массива
+	/// Расширение массива байтов
 	/// </summary>
-	public static partial class Расширение_ByteArray
+	public
+	static
+	partial
+	class
+	Расширение_ByteArray
 	{
 		/// <summary>
-		/// Возвращает Байтовый Массив в виде строки
+		/// Возвращает массив байтов в виде строки
 		/// </summary>
 		/// 
 		/// <remarks>
@@ -16,7 +18,15 @@ namespace Утилиты
 		/// </remarks>
 		/// 
 		/// <param name="Регистр">Регистр шестнадцатеричных цифр: true - большие, false - маленькие</param>
-		public static string В_Строку(this byte[] Массив, bool Точка_Между_Байтами = true, bool Регистр = false)
+		public
+		static
+		string
+		В_Строку
+		(
+			this byte[] Массив,
+			bool Точка_Между_Байтами = true,
+			bool Регистр = false
+		)
 		{
 			return Массив_Байтов.В_Строку(Массив, Точка_Между_Байтами, Регистр);
 		}

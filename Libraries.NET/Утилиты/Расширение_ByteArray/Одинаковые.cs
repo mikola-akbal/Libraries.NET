@@ -1,8 +1,10 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
-	public static partial class Расширение_ByteArray
+	public
+	static
+	partial
+	class
+	Расширение_ByteArray
 	{
 		/// <summary>
 		/// Возвращает bool - одинаковы ли Этот массив и Сравниваемый
@@ -11,7 +13,14 @@ namespace Утилиты
 		/// <remarks>
 		/// Два массива одинаковы, если имеют одинаковую длину и одинаковое содержание всех байтов
 		/// </remarks>
-		public static bool Одинаковые(this byte[] Этот, byte[] Сравниваемый)
+		public
+		static
+		bool
+		Одинаковые
+		(
+			this byte[] Этот,
+			byte[] Сравниваемый
+		)
 		{
 			return Массив_Байтов.Одинаковые(Этот, Сравниваемый);
 		}

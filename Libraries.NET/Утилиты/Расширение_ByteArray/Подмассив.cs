@@ -1,8 +1,10 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
-	public static partial class Расширение_ByteArray
+	public
+	static
+	partial
+	class
+	Расширение_ByteArray
 	{
 		/// <summary>
 		/// Возвращает Подмассив
@@ -10,7 +12,15 @@ namespace Утилиты
 		/// 
 		/// <param name="Смещение">Смещение, с которого начинается Подмассив</param>
 		/// <param name="Длина">Длина Подмассива в байтах</param>
-		public static byte[] Подмассив(this byte[] Массив, int Смещение, int Длина)
+		public
+		static
+		byte[]
+		Подмассив
+		(
+			this byte[] Массив,
+			int Смещение,
+			int Длина
+		)
 		{
 			return Массив_Байтов.Подмассив(Массив, Смещение, Длина);
 		}
