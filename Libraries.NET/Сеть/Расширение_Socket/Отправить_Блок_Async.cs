@@ -4,7 +4,11 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public static partial class Расширение_Socket
+	public
+	static
+	partial
+	class
+	Расширение_Socket
 	{
 		/// <summary>
 		/// Отправляет указанный блок в соединённый сокет
@@ -17,7 +21,17 @@ namespace Сеть
 		/// <param name="Буфер">Буфер, содержащий отправляемые данные</param>
 		/// <param name="Смещение">Смещение в буфере, с которого начинаются отправляемые данные</param>
 		/// <param name="Длина">Длина отправляемых данных в байтах</param>
-		public static async Task Send_Block_Async(this Socket Socket, byte[] Буфер, int Смещение, int Длина)
+		public
+		static
+		async
+		Task
+		Отправить_Блок_Async
+		(
+			this Socket Socket,
+			byte[] Буфер,
+			int Смещение,
+			int Длина
+		)
 		{
 			// Отправлять нечего - успешная отправка
 			if (Длина == 0)
@@ -32,7 +46,7 @@ namespace Сеть
 
 			while (true)
 			{
-				int Отправлено_Байт = await Socket.Send_Async(Буфер, Смещение + Смещение_Отправки, Длина - Смещение_Отправки);
+				int Отправлено_Байт = await Socket.Отправить_Async(Буфер, Смещение + Смещение_Отправки, Длина - Смещение_Отправки);
 
 				if (Отправлено_Байт < 0)
 				{
@@ -75,9 +89,17 @@ namespace Сеть
 		/// </remarks>
 		/// 
 		/// <param name="Буфер">Буфер, содержащий отправляемые данные</param>
-		public static async Task Send_Block_Async(this Socket Socket, byte[] Буфер)
+		public
+		static
+		async
+		Task
+		Отправить_Блок_Async
+		(
+			this Socket Socket,
+			byte[] Буфер
+		)
 		{
-			await Send_Block_Async(Socket, Буфер, 0, Буфер.Length);
+			await Отправить_Блок_Async(Socket, Буфер, 0, Буфер.Length);
 		}
 	}
 }

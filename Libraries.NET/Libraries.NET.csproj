@@ -163,10 +163,10 @@
     <Compile Include="Сеть\Любой.cs" />
     <Compile Include="Сеть\Расширение_HttpClient.cs" />
     <Compile Include="Сеть\Расширение_IPAddress.cs" />
-    <Compile Include="Сеть\Расширение_Socket\Receive_Async.cs" />
-    <Compile Include="Сеть\Расширение_Socket\Receive_Block_Async.cs" />
-    <Compile Include="Сеть\Расширение_Socket\Send_Async.cs" />
-    <Compile Include="Сеть\Расширение_Socket\Send_Block_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Принять_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Принять_Блок_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Отправить_Async.cs" />
+    <Compile Include="Сеть\Расширение_Socket\Отправить_Блок_Async.cs" />
     <Compile Include="Сеть\Расширение_Socket\Конечная_Точка.cs" />
     <Compile Include="Сеть\Корректное_Закрытие_Соединения.cs" />
     <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />

@@ -4,7 +4,11 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public static partial class Расширение_Socket
+	public
+	static
+	partial
+	class
+	Расширение_Socket
 	{
 		/// <summary>
 		/// Принимает из соединённого сокета блок указанной длины.
@@ -18,13 +22,23 @@ namespace Сеть
 		/// <param name="Буфер">Буфер, в который нужно сохранить принимаемые данные</param>
 		/// <param name="Смещение">Смещение в буфере, с которого начинается область для сохранения данных</param>
 		/// <param name="Длина">Длина принимаемых данных в байтах</param>
-		public static async Task Receive_Block_Async(this Socket Socket, byte[] Буфер, int Смещение, int Длина)
+		public
+		static
+		async
+		Task
+		Принять_Блок_Async
+		(
+			this Socket Socket,
+			byte[] Буфер,
+			int Смещение,
+			int Длина
+		)
 		{
-			int Смещение_Получения = 0;
+			int Смещение_Приёма = 0;
 
 			while (true)
 			{
-				int Принято_Байт = await Socket.Receive_Async(Буфер, Смещение + Смещение_Получения, Длина - Смещение_Получения);
+				int Принято_Байт = await Socket.Принять_Async(Буфер, Смещение + Смещение_Приёма, Длина - Смещение_Приёма);
 
 				if (Принято_Байт < 0)
 				{
@@ -41,17 +55,17 @@ namespace Сеть
 
 
 
-				Смещение_Получения += Принято_Байт;
+				Смещение_Приёма += Принято_Байт;
 
 				// Если блок собран целиком, выходим из цикла
-				if (Смещение_Получения == Длина)
+				if (Смещение_Приёма == Длина)
 				{
 					break;
 				}
 
-				if (Смещение_Получения > Длина)
+				if (Смещение_Приёма > Длина)
 				{
-					throw new Exception($"Смещение_Получения ({Смещение_Получения}) > Длина ({Длина})");
+					throw new Exception($"Смещение_Приёма ({Смещение_Приёма}) > Длина ({Длина})");
 				}
 			}
 		}
@@ -69,9 +83,17 @@ namespace Сеть
 		/// </remarks>
 		/// 
 		/// <param name="Буфер">Буфер, в который нужно сохранить принимаемые данные</param>
-		public static async Task Receive_Block_Async(this Socket Socket, byte[] Буфер)
+		public
+		static
+		async
+		Task
+		Принять_Блок_Async
+		(
+			this Socket Socket,
+			byte[] Буфер
+		)
 		{
-			await Receive_Block_Async(Socket, Буфер, 0, Буфер.Length);
+			await Принять_Блок_Async(Socket, Буфер, 0, Буфер.Length);
 		}
 	}
 }

@@ -4,7 +4,11 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public static partial class Расширение_Socket
+	public
+	static
+	partial
+	class
+	Расширение_Socket
 	{
 		/// <summary>
 		/// Принимает данные из соединённого сокета.
@@ -19,7 +23,17 @@ namespace Сеть
 		/// <param name="Буфер">Буфер, в который нужно сохранить принимаемые данные</param>
 		/// <param name="Смещение">Смещение в буфере, с которого начинается область для сохранения данных</param>
 		/// <param name="Длина">Длина области для сохранения данных в байтах</param>
-		public static async Task<int> Receive_Async(this Socket Socket, byte[] Буфер, int Смещение, int Длина)
+		public
+		static
+		async
+		Task<int>
+		Принять_Async
+		(
+			this Socket Socket,
+			byte[] Буфер,
+			int Смещение,
+			int Длина
+		)
 		{
 			var Сегмент_Массива = new ArraySegment<byte>(Буфер, Смещение, Длина);
 
@@ -59,9 +73,17 @@ namespace Сеть
 		/// </remarks>
 		/// 
 		/// <param name="Буфер">Буфер, в который нужно сохранить принимаемые данные</param>
-		public static async Task<int> Receive_Async(this Socket Socket, byte[] Буфер)
+		public
+		static
+		async
+		Task<int>
+		Принять_Async
+		(
+			this Socket Socket,
+			byte[] Буфер
+		)
 		{
-			return await Receive_Async(Socket, Буфер, 0, Буфер.Length);
+			return await Принять_Async(Socket, Буфер, 0, Буфер.Length);
 		}
 	}
 }

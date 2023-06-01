@@ -4,21 +4,31 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public static partial class Расширение_Socket
+	public
+	static
+	partial
+	class
+	Расширение_Socket
 	{
 		/// <summary>
-		/// Отправляет данные в соединённый сокет.
+		/// Отправляет данные через соединённый сокет.
 		/// Возвращает количество отправленных байт.
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
 		/// 
 		/// <param name="Буфер">Буфер, содержащий отправляемые данные</param>
 		/// <param name="Смещение">Смещение в буфере, с которого начинаются отправляемые данные</param>
 		/// <param name="Длина">Длина отправляемых данных в байтах</param>
-		public static async Task<int> Send_Async(this Socket Socket, byte[] Буфер, int Смещение, int Длина)
+		public
+		static
+		async
+		Task<int>
+		Отправить_Async
+		(
+			this Socket Socket,
+			byte[] Буфер,
+			int Смещение,
+			int Длина
+		)
 		{
 			var Сегмент_Массива = new ArraySegment<byte>(Буфер, Смещение, Длина);
 
@@ -31,18 +41,22 @@ namespace Сеть
 
 
 		/// <summary>
-		/// Отправляет данные в соединённый сокет.
+		/// Отправляет данные через соединённый сокет.
 		/// Возвращает количество отправленных байт.
 		/// </summary>
 		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
-		/// 
 		/// <param name="Буфер">Буфер, содержащий отправляемые данные</param>
-		public static async Task<int> Send_Async(this Socket Socket, byte[] Буфер)
+		public
+		static
+		async
+		Task<int>
+		Отправить_Async
+		(
+			this Socket Socket,
+			byte[] Буфер
+		)
 		{
-			return await Send_Async(Socket, Буфер, 0, Буфер.Length);
+			return await Отправить_Async(Socket, Буфер, 0, Буфер.Length);
 		}
 	}
 }
