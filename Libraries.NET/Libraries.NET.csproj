@@ -168,7 +168,7 @@
     <Compile Include="Сеть\Расширение_Socket\Send_Async.cs" />
     <Compile Include="Сеть\Расширение_Socket\Send_Block_Async.cs" />
     <Compile Include="Сеть\Расширение_Socket\Конечная_Точка.cs" />
-    <Compile Include="Сеть\Расширение_Socket\Корректное_Закрытие_Соединения.cs" />
+    <Compile Include="Сеть\Корректное_Закрытие_Соединения.cs" />
     <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />
     <Compile Include="Сеть\Сокет\Accept.cs" />
     <Compile Include="Сеть\Сокет\Receive_From.cs" />
