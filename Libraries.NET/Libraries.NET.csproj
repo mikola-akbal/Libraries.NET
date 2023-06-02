@@ -160,7 +160,6 @@
     <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Bool.cs" />
     <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Guid.cs" />
     <Compile Include="Сеть\Канал_Сообщений\Типы\Принять_Int32.cs" />
-    <Compile Include="Сеть\Любой.cs" />
     <Compile Include="Сеть\Расширение_HttpClient.cs" />
     <Compile Include="Сеть\Расширение_IPAddress.cs" />
     <Compile Include="Сеть\Расширение_Socket\Принять_Async.cs" />
