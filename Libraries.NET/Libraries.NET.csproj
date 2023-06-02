@@ -170,17 +170,6 @@
     <Compile Include="Сеть\Расширение_Socket\Конечная_Точка.cs" />
     <Compile Include="Сеть\Корректное_Закрытие_Соединения.cs" />
     <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />
-    <Compile Include="Сеть\Сокет\Accept.cs" />
-    <Compile Include="Сеть\Сокет\Receive_From.cs" />
-    <Compile Include="Сеть\Сокет\Send_To.cs" />
-    <Compile Include="Сеть\Сокет\Конечная_Точка.cs" />
-    <Compile Include="Сеть\Сокет\Отправить.cs" />
-    <Compile Include="Сеть\Сокет\Отсоединить.cs" />
-    <Compile Include="Сеть\Сокет\Привязать.cs" />
-    <Compile Include="Сеть\Сокет\Принять.cs" />
-    <Compile Include="Сеть\Сокет\Пул_SocketAsyncEventArgs.cs" />
-    <Compile Include="Сеть\Сокет\Соединить.cs" />
-    <Compile Include="Сеть\Сокет\Сокет.cs" />
     <Compile Include="Утилиты\Массив_Байтов\В_Строку.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Сравнить.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Копировать.cs" />
