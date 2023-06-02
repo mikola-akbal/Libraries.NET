@@ -15,9 +15,9 @@ namespace Криптография
 	/// <example>
 	///	using (var AES256_Random_Delta = new AES256_Random_Delta(Ключ))
 	///	{
-	///		AES256_Random_Delta.Зашифровать_Без_Дополнения(Начало_Дельта_Сообщение);
+	///		AES256_Random_Delta.Зашифровать(Начало_Дельта_Сообщение);
 	///		
-	///		AES256_Random_Delta.Дешифровать_Без_Дополнения(Начало_Дельта_Сообщение);
+	///		AES256_Random_Delta.Дешифровать(Начало_Дельта_Сообщение);
 	///	}
 	/// </example>
 	public
