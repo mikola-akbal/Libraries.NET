@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Threading.Tasks;
 
+
+
+
 namespace Сеть
 {
 	public
@@ -9,34 +12,28 @@ namespace Сеть
 	Канал_Сообщений
 	{
 		/// <summary>
-		/// Принимает Guid через Канал Сообщений.
+		/// Принимает Guid через канал сообщений.
 		/// Возвращает принятый Guid.
 		/// </summary>
-		/// 
-		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого сокетная операция ReceiveAsync() выбрасывает исключение SocketException -
-		/// в случае, если за указанное время данные не были получены.
-		/// Может быть Timeout.Infinite.
-		/// </param>
-		public async Task<Guid> Принять_Guid_Async(int Таймаут)
+		public
+		async
+		Task<Guid>
+		Принять_Guid_Async()
 		{
 			// Создаём буфер для Guid - 16-байтовый массив
 			byte[] Буфер = new byte[16];
 
-			// Принимаем данные
-			int Length = await Принять_Async(Буфер, Таймаут);
+			int Длина = await Принять_Async(Буфер);
 
 			// Если длина принятых данных не равна 16 байтам - это ошибка коммуникации
-			if (Length != 16)
+			if (Длина != 16)
 			{
-				// Выбрасываем исключение
-				throw new ArgumentOutOfRangeException($"При приёме Guid вместо 16 байт получено {Length} байт");
+				throw new ArgumentOutOfRangeException($"При приёме Guid вместо 16 байт получено {Длина} байт");
 			}
 
 			// Создаём Guid
 			Guid Guid = new Guid(Буфер);
 
-			// Возвращаем Guid
 			return Guid;
 		}
 	}

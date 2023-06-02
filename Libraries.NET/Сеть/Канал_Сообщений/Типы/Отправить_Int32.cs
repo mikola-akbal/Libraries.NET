@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Threading.Tasks;
 
+
+
+
 namespace Сеть
 {
 	public
@@ -13,12 +16,13 @@ namespace Сеть
 		/// </summary>
 		/// 
 		/// <param name="Int32">Int32, который нужно отправить</param>
-		public async Task Отправить_Int32_Async(Int32 Int32)
+		public
+		async
+		Task
+		Отправить_Int32_Async(Int32 Int32)
 		{
-			// Создаём буфер для Int32
 			byte[] Буфер = new byte[sizeof(Int32)];
 
-			// Копируем в буфер Int32
 			unsafe
 			{
 				fixed (byte * Указатель_На_Буфер = Буфер)
@@ -27,7 +31,6 @@ namespace Сеть
 				}
 			}
 
-			// Отправляем
 			await Отправить_Async(Буфер);
 		}
 	}
