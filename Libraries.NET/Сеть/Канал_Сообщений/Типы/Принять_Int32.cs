@@ -3,7 +3,10 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public partial class Канал_Сообщений
+	public
+	partial
+	class
+	Канал_Сообщений
 	{
 		/// <summary>
 		/// Принимает Int32 через Канал Сообщений.

@@ -2,7 +2,10 @@
 
 namespace Сеть
 {
-	public partial class Канал_Сообщений
+	public
+	partial
+	class
+	Канал_Сообщений
 	{
 		/// <summary>
 		/// Отправляет Bool через Канал Сообщений

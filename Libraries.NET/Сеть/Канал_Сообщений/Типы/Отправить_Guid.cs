@@ -3,7 +3,10 @@ using System.Threading.Tasks;
 
 namespace Сеть
 {
-	public partial class Канал_Сообщений
+	public
+	partial
+	class
+	Канал_Сообщений
 	{
 		/// <summary>
 		/// Отправляет Guid через Канал Сообщений
