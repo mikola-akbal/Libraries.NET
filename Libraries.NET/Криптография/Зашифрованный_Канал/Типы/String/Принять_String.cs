@@ -2,9 +2,15 @@
 using System.Text;
 using System.Threading.Tasks;
 
+
+
+
 namespace Криптография
 {
-	public partial class Зашифрованный_Канал
+	public
+	partial
+	class
+	Зашифрованный_Канал
 	{
 		/// <summary>
 		/// Принимает строку (не равную null) через Зашифрованный Канал.

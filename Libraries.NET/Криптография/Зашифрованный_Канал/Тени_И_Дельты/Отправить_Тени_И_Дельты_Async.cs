@@ -1,8 +1,14 @@
 ﻿using System.Threading.Tasks;
 
+
+
+
 namespace Криптография
 {
-	public partial class Зашифрованный_Канал
+	public
+	partial
+	class
+	Зашифрованный_Канал
 	{
 		/// Формат пакета с тенями и дельтами:
 		/// 

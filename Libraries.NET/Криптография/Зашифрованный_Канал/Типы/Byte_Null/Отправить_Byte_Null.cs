@@ -1,9 +1,15 @@
 ﻿using System;
 using System.Threading.Tasks;
 
+
+
+
 namespace Криптография
 {
-	public partial class Зашифрованный_Канал
+	public
+	partial
+	class
+	Зашифрованный_Канал
 	{
 		/// <summary>
 		/// Отправляет Byte? через Зашифрованный Канал

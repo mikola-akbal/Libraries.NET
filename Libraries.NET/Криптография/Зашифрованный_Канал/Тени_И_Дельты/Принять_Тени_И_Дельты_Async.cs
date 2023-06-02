@@ -2,9 +2,15 @@
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 
+
+
+
 namespace Криптография
 {
-	public partial class Зашифрованный_Канал
+	public
+	partial
+	class
+	Зашифрованный_Канал
 	{
 		/// <summary>
 		/// Принимает от Сервера тени и дельты, устанавливает их для использования Клиентом.

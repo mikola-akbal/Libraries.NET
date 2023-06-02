@@ -1,6 +1,9 @@
 ﻿namespace Криптография
 {
-	public partial class Зашифрованный_Канал
+	public
+	partial
+	class
+	Зашифрованный_Канал
 	{
 		private byte[] Поле_Пустого_Пакета;
 
