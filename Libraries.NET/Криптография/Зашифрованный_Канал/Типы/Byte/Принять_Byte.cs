@@ -15,17 +15,14 @@ namespace Криптография
 		/// Принимает Byte через Зашифрованный Канал.
 		/// Возвращает принятый Byte.
 		/// </summary>
-		/// 
-		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого сокетная операция ReceiveAsync() выбрасывает исключение SocketException -
-		/// в случае, если за указанное время данные не были получены.
-		/// Может быть Timeout.Infinite.
-		/// </param>
-		public async Task<Byte> Принять_Byte_Async(int Таймаут)
+		public
+		async
+		Task<Byte>
+		Принять_Byte_Async()
 		{
 			byte[] Буфер = new byte[sizeof(Byte)];
 
-			int Длина = await Принять_Async(Буфер, Таймаут);
+			int Длина = await Принять_Async(Буфер);
 
 			// Если получен НЕ один байт - это ошибка коммуникации
 			if (Длина != sizeof(Byte))

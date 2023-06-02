@@ -15,20 +15,17 @@ namespace Криптография
 		/// Принимает Время UTC Nullable через Зашифрованный Канал.
 		/// Возвращает DateTime? с Видом времени UTC.
 		/// </summary>
-		/// 
-		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого сокетная операция ReceiveAsync() выбрасывает исключение SocketException -
-		/// в случае, если за указанное время данные не были получены.
-		/// Может быть Timeout.Infinite.
-		/// </param>
-		public async Task<DateTime?> Принять_UTC_Null_Async(int Таймаут)
+		public
+		async
+		Task<DateTime?>
+		Принять_UTC_Null_Async()
 		{
 			// Размер пакета в байтах - принимаем только Int64 с числом тиков
 			const int Длина_Пакета = sizeof(Int64);
 
 			byte[] Буфер = new byte[Длина_Пакета];
 
-			int Длина = await Принять_Async(Буфер, Таймаут);
+			int Длина = await Принять_Async(Буфер);
 
 			// Если получен пакет с числом тиков
 			if (Длина == Длина_Пакета)

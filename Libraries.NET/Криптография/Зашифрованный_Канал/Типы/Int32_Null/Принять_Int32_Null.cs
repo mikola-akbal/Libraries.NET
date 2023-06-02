@@ -15,19 +15,16 @@ namespace Криптография
 		/// Принимает Int32? через Зашифрованный Канал.
 		/// Возвращает принятый Int32?.
 		/// </summary>
-		/// 
-		/// <param name="Таймаут">
-		/// Таймаут в миллисекундах, после которого сокетная операция ReceiveAsync() выбрасывает исключение SocketException -
-		/// в случае, если за указанное время данные не были получены.
-		/// Может быть Timeout.Infinite.
-		/// </param>
-		public async Task<Int32?> Принять_Int32_Null_Async(int Таймаут)
+		public
+		async
+		Task<Int32?>
+		Принять_Int32_Null_Async()
 		{
 			const int Длина_Пакета = sizeof(Int32);
 
 			byte[] Буфер = new byte[Длина_Пакета];
 
-			int Длина = await Принять_Async(Буфер, Таймаут);
+			int Длина = await Принять_Async(Буфер);
 
 			if (Длина == Длина_Пакета)
 			{
