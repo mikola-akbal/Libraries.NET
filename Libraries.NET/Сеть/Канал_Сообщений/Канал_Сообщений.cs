@@ -7,7 +7,7 @@ using System.Net.Sockets;
 namespace Сеть
 {
 	/// <summary>
-	/// Канал сообщений
+	/// Канал Сообщений
 	/// </summary>
 	public
 	partial
