@@ -169,6 +169,7 @@
     <Compile Include="Сеть\Расширение_Socket\Конечная_Точка.cs" />
     <Compile Include="Сеть\Корректное_Закрытие_Соединения.cs" />
     <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />
+    <Compile Include="Типы\Int32_Больший_Или_Равный_Нулю.cs" />
     <Compile Include="Утилиты\Массив_Байтов\В_Строку.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Сравнить.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Копировать.cs" />
