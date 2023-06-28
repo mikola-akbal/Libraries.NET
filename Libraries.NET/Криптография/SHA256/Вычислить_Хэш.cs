@@ -1,7 +1,4 @@
-﻿using System;
-using System.Text;
-
-namespace Криптография
+﻿namespace Криптография
 {
 	public
 	static
@@ -35,7 +32,8 @@ namespace Криптография
 
 
 
-			return Хэш;
+			return
+			Хэш;
 		}
 
 
@@ -51,7 +49,13 @@ namespace Криптография
 		byte[]
 		Вычислить_Хэш(byte[] Буфер)
 		{
-			return Вычислить_Хэш(Буфер, Смещение: 0, Длина: Буфер.Length);
+			return
+			Вычислить_Хэш
+			(
+				Буфер:		Буфер,
+				Смещение:	0,
+				Длина:		Буфер.Length
+			);
 		}
 	}
 }

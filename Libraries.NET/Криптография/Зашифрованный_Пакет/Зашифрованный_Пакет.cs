@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Text;
 
+
+
+
 namespace Криптография
 {
 	/// <summary>
@@ -141,7 +144,9 @@ namespace Криптография
 		{
 			if (Пароль == null)
 			{
-				throw new ArgumentNullException("Пароль не может быть равен null");
+				throw
+				new
+				ArgumentNullException("Пароль не может быть равен null");
 			}
 
 
@@ -173,7 +178,8 @@ namespace Криптография
 
 
 
-			return Ключ;
+			return
+			Ключ;
 		}
 
 

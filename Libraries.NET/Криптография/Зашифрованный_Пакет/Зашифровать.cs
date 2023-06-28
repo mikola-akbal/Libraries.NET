@@ -1,5 +1,8 @@
 ﻿using System;
 
+
+
+
 namespace Криптография
 {
 	public partial class Зашифрованный_Пакет
@@ -87,7 +90,11 @@ namespace Криптография
 
 			AES256_Random_Delta.Зашифровать(Пакет);
 
-			return Пакет;
+
+
+
+			return
+			Пакет;
 		}
 	}
 }

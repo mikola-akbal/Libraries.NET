@@ -36,12 +36,16 @@ namespace Криптография
 		{
 			if (Буфер == null)
 			{
-				throw new ArgumentNullException($"Буфер == null");
+				throw
+				new
+				ArgumentNullException($"Буфер == null");
 			}
 
 			if (Длина < 0)
 			{
-				throw new ArgumentOutOfRangeException("Длина не может быть меньше нуля");
+				throw
+				new
+				ArgumentOutOfRangeException("Длина не может быть меньше нуля");
 			}
 
 
@@ -93,7 +97,9 @@ namespace Криптография
 		{
 			if (Буфер == null)
 			{
-				throw new ArgumentNullException($"Буфер == null");
+				throw
+				new
+				ArgumentNullException($"Буфер == null");
 			}
 
 
@@ -102,9 +108,9 @@ namespace Криптография
 			await
 			Отправить_Async
 			(
-				Буфер: Буфер,
-				Смещение: 0,
-				Длина: Буфер.Length
+				Буфер:		Буфер,
+				Смещение:	0,
+				Длина:		Буфер.Length
 			);
 		}
 	}
