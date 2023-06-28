@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Text;
 
+
+
+
 namespace Криптография
 {
 	/// <summary>

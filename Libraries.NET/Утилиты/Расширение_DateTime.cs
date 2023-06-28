@@ -1,18 +1,28 @@
 ﻿using System;
 
+
+
+
 namespace Утилиты
 {
 	/// <summary>
 	/// Расширение DateTime
 	/// </summary>
-	public static class Расширение_DateTime
+	public
+	static
+	class
+	Расширение_DateTime
 	{
 		/// <summary>
 		/// Возвращает дату и время в стандартном формате - yyyy.MM.dd HH:mm:ss
 		/// </summary>
-		public static string В_Строку(this DateTime DateTime)
+		public
+		static
+		string
+		В_Строку(this DateTime DateTime)
 		{
-			return DateTime.ToString("yyyy.MM.dd HH:mm:ss");
+			return
+			DateTime.ToString("yyyy.MM.dd HH:mm:ss");
 		}
 
 
@@ -25,7 +35,12 @@ namespace Утилиты
 		/// <remarks>
 		/// UTC
 		/// </remarks>
-		private static readonly DateTime Эпоха_Unix = DateTime.Parse("1970-01-01T00:00:00.0000000Z");
+		private
+		static
+		readonly
+		DateTime
+		Эпоха_Unix =
+		DateTime.Parse("1970-01-01T00:00:00.0000000Z");
 
 
 
@@ -33,7 +48,10 @@ namespace Утилиты
 		/// <summary>
 		/// Возвращает время Unix - количество секунд, прошедших с 01.01.1970
 		/// </summary>
-		public static Int64 Во_Время_Unix(this DateTime DateTime)
+		public
+		static
+		Int64
+		Во_Время_Unix(this DateTime DateTime)
 		{
 			// Считаем, что DateTimeKind.Unspecified - это UTC
 
@@ -42,7 +60,8 @@ namespace Утилиты
 				DateTime = DateTime.ToUniversalTime();
 			}
 
-			return (Int64)((DateTime - Эпоха_Unix).TotalSeconds);
+			return
+			(Int64)((DateTime - Эпоха_Unix).TotalSeconds);
 		}
 
 
@@ -51,9 +70,13 @@ namespace Утилиты
 		/// <summary>
 		/// Возвращает время DateTime, сформированное из указанного времени Unix
 		/// </summary>
-		public static DateTime Из_Времени_Unix(Int64 Int64)
+		public
+		static
+		DateTime
+		Из_Времени_Unix(Int64 Int64)
 		{
-			return Эпоха_Unix.AddSeconds(Int64);
+			return
+			Эпоха_Unix.AddSeconds(Int64);
 		}
 	}
 }
