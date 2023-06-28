@@ -146,7 +146,7 @@
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифровать.cs" />
     <Compile Include="Криптография\Секрет_В_Зашифрованном_Пакете.cs" />
     <Compile Include="Утилиты\Настройки\Папка.cs" />
-    <Compile Include="Утилиты\Настройки\Прочитать.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Double\Прочитать_Double.cs" />
     <Compile Include="Потоки\Interlocked.cs" />
     <Compile Include="Потоки\Задача.cs" />
     <Compile Include="Потоки\Конкурентное_Множество.cs" />
@@ -182,8 +182,26 @@
     <Compile Include="Утилиты\Дерево_Байтов\Длина_Массива.cs" />
     <Compile Include="Утилиты\Дерево_Байтов\Добавить_В_Конец.cs" />
     <Compile Include="Утилиты\Дерево_Байтов\В_Массив.cs" />
-    <Compile Include="Утилиты\Настройки\Сохранить.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Double\Сохранить_Double.cs" />
     <Compile Include="Утилиты\Настройки\Настройки.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Byte\Прочитать_Byte.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Byte\Сохранить_Byte.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Float\Прочитать_Float.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Float\Сохранить_Float.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int16\Прочитать_Int16.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int16\Сохранить_Int16.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int32\Прочитать_Int32.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int32\Сохранить_Int32.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int64\Прочитать_Int64.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\Int64\Сохранить_Int64.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\SByte\Прочитать_SByte.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\SByte\Сохранить_SByte.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt16\Прочитать_UInt16.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt16\Сохранить_UInt16.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt32\Прочитать_UInt32.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt32\Сохранить_UInt32.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt64\Прочитать_UInt64.cs" />
+    <Compile Include="Утилиты\Настройки\Типы\UInt64\Сохранить_UInt64.cs" />
     <Compile Include="Утилиты\Отладка\Запись.cs" />
     <Compile Include="Утилиты\Отладка\Исключение.cs" />
     <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
@@ -236,5 +254,6 @@
     <Content Include="Криптография\Зашифрованный_Канал\Зашифрованный_Канал.txt" />
     <Content Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.txt" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
