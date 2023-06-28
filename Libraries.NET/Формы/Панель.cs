@@ -1,18 +1,24 @@
 ﻿using System;
 using System.Windows.Forms;
 
+
+
+
 namespace Формы
 {
 	/// <summary>
 	/// Панель
 	/// </summary>
-	public class Панель : Panel
+	public
+	class
+	Панель : Panel
 	{
 		/// <summary>
 		/// Вызывает OnMouseWheel(MouseEventArgs) - Вызов любым потоком
 		/// </summary>
-		/// <param name="MouseEventArgs"></param>
-		public void Вызвать_Mouse_Wheel(MouseEventArgs MouseEventArgs)
+		public
+		void
+		Вызвать_Mouse_Wheel(MouseEventArgs MouseEventArgs)
 		{
 			if (InvokeRequired)
 			{
@@ -31,7 +37,9 @@ namespace Формы
 		/// Вызывает OnMouseDown(MouseEventArgs) - Вызов любым потоком
 		/// </summary>
 		/// <param name="MouseEventArgs"></param>
-		public void Вызвать_Mouse_Down(MouseEventArgs MouseEventArgs)
+		public
+		void
+		Вызвать_Mouse_Down(MouseEventArgs MouseEventArgs)
 		{
 			if (InvokeRequired)
 			{
@@ -50,7 +58,9 @@ namespace Формы
 		/// Вызывает OnMouseMove(MouseEventArgs) - Вызов любым потоком
 		/// </summary>
 		/// <param name="MouseEventArgs"></param>
-		public void Вызвать_Mouse_Move(MouseEventArgs MouseEventArgs)
+		public
+		void
+		Вызвать_Mouse_Move(MouseEventArgs MouseEventArgs)
 		{
 			if (InvokeRequired)
 			{
@@ -69,7 +79,9 @@ namespace Формы
 		/// Вызывает OnMouseUp(MouseEventArgs) - Вызов любым потоком
 		/// </summary>
 		/// <param name="MouseEventArgs"></param>
-		public void Вызвать_Mouse_Up(MouseEventArgs MouseEventArgs)
+		public
+		void
+		Вызвать_Mouse_Up(MouseEventArgs MouseEventArgs)
 		{
 			if (InvokeRequired)
 			{

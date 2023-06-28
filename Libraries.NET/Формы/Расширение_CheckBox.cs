@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Windows.Forms;
 
+
+
+
 namespace Формы
 {
 	/// <summary>
@@ -15,7 +18,10 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static bool Установленность(this CheckBox CheckBox)
+		public
+		static
+		bool
+		Установленность(this CheckBox CheckBox)
 		{
 			if (CheckBox.InvokeRequired)
 			{
@@ -37,7 +43,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Установленность(this CheckBox CheckBox, bool Установленность)
+		public
+		static
+		void
+		Установленность
+		(
+			this CheckBox CheckBox,
+			bool Установленность
+		)
 		{
 			if (CheckBox.InvokeRequired)
 			{

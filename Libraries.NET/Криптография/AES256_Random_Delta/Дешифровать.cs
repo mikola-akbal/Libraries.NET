@@ -34,12 +34,16 @@ namespace Криптография
 		{
 			if (Начало_Дельта_Сообщение.Length % AES256_Random_Delta.Блок.Длина != 0)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Начало_Дельта_Сообщение должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
+				throw
+				new
+				ArgumentOutOfRangeException($"Длина Начало_Дельта_Сообщение должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
 			}
 
 			if (Начало_Дельта_Сообщение.Length < AES256_Random_Delta.Начало.Длина + AES256_Random_Delta.Дельта.Длина)
 			{
-				throw new ArgumentOutOfRangeException("В Начало_Дельта_Сообщение должны присутствовать как минимум Начало и Дельта");
+				throw
+				new
+				ArgumentOutOfRangeException("В Начало_Дельта_Сообщение должны присутствовать как минимум Начало и Дельта");
 			}
 
 
@@ -48,7 +52,14 @@ namespace Криптография
 			// Дешифруем
 			using (var Дешифратор = Aes.CreateDecryptor())
 			{
-				Дешифратор.TransformBlock(Начало_Дельта_Сообщение, 0, Начало_Дельта_Сообщение.Length, Начало_Дельта_Сообщение, 0);
+				Дешифратор.TransformBlock
+				(
+					inputBuffer:	Начало_Дельта_Сообщение,
+					inputOffset:	0,
+					inputCount:		Начало_Дельта_Сообщение.Length,
+					outputBuffer:	Начало_Дельта_Сообщение,
+					outputOffset:	0
+				);
 			}
 
 
@@ -65,8 +76,8 @@ namespace Криптография
 				fixed (byte * Указатель_На_Начало_Дельта_Сообщение = Начало_Дельта_Сообщение)
 				{
 					// Копируем Начало в Тень
-					Тень.Младшие_8_Байт = *((UInt64 *)Указатель_На_Начало_Дельта_Сообщение + 0);
-					Тень.Старшие_8_Байт = *((UInt64 *)Указатель_На_Начало_Дельта_Сообщение + 1);
+					Тень.Младшие_8_Байт   = *((UInt64 *)Указатель_На_Начало_Дельта_Сообщение + 0);
+					Тень.Старшие_8_Байт   = *((UInt64 *)Указатель_На_Начало_Дельта_Сообщение + 1);
 
 					// Копируем Дельту
 					Дельта.Младшие_8_Байт = *((UInt64 *)Указатель_На_Начало_Дельта_Сообщение + 2);
@@ -143,17 +154,23 @@ namespace Криптография
 		{
 			if (Длина % AES256_Random_Delta.Блок.Длина != 0)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Сообщения должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
+				throw
+				new
+				ArgumentOutOfRangeException($"Длина Сообщения должна быть кратна {AES256_Random_Delta.Блок.Длина} байтам");
 			}
 
 			if (Тень.Length != AES256_Random_Delta.Тень.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Тени должна быть равна {AES256_Random_Delta.Тень.Длина} байтам");
+				throw
+				new
+				ArgumentOutOfRangeException($"Длина Тени должна быть равна {AES256_Random_Delta.Тень.Длина} байтам");
 			}
 
 			if (Дельта.Length != AES256_Random_Delta.Дельта.Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Длина Дельты должна быть равна {AES256_Random_Delta.Дельта.Длина} байтам");
+				throw
+				new
+				ArgumentOutOfRangeException($"Длина Дельты должна быть равна {AES256_Random_Delta.Дельта.Длина} байтам");
 			}
 
 
@@ -172,7 +189,14 @@ namespace Криптография
 			// Дешифруем
 			using (var Дешифратор = Aes.CreateDecryptor())
 			{
-				Дешифратор.TransformBlock(Буфер, Смещение, Длина, Буфер, Смещение);
+				Дешифратор.TransformBlock
+				(
+					inputBuffer:	Буфер,
+					inputOffset:	Смещение,
+					inputCount:		Длина,
+					outputBuffer:	Буфер,
+					outputOffset:	Смещение
+				);
 			}
 
 
@@ -233,7 +257,14 @@ namespace Криптография
 			byte[] Дельта
 		)
 		{
-			Дешифровать(Сообщение, 0, Сообщение.Length, Тень, Дельта);
+			Дешифровать
+			(
+				Буфер:		Сообщение,
+				Смещение:	0,
+				Длина:		Сообщение.Length,
+				Тень:		Тень,
+				Дельта:		Дельта
+			);
 		}
 	}
 }

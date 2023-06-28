@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Криптография\AES256_Random_Delta\Длины.cs" />
     <Compile Include="Сжатие\LZMA\LZMA.cs" />
     <Compile Include="Сжатие\LZMA\Lzma1900\Common\CommandLineParser.cs" />
     <Compile Include="Сжатие\LZMA\Lzma1900\Common\CRC.cs" />
