@@ -2,6 +2,9 @@
 using System.Security.Cryptography;
 using Потоки;
 
+
+
+
 namespace Криптография
 {
 	/// <summary>
@@ -16,14 +19,35 @@ namespace Криптография
 	class
 	Генератор_Криптографически_Сильных_Случайных_Чисел
 	{
+		private
+		static
+		Конкурентный_Пул<RandomNumberGenerator> пул = null;
+
+
+
+
 		/// <summary>
 		/// Пул RandomNumberGenerator
 		/// </summary>
 		private
 		static
-		readonly
-		Конкурентный_Пул<RandomNumberGenerator> Пул =
-		new Конкурентный_Пул<RandomNumberGenerator>();
+		Конкурентный_Пул<RandomNumberGenerator>
+		Пул
+		{
+			get
+			{
+				if (пул == null)
+				{
+					пул = new Конкурентный_Пул<RandomNumberGenerator>();
+				}
+
+
+
+
+				return
+				пул;
+			}
+		}
 
 
 
@@ -38,14 +62,23 @@ namespace Криптография
 		{
 			/* Берём Генератор из Пула, если Пул пустой - создаём */
 
-			RandomNumberGenerator Генератор;
+			RandomNumberGenerator
+			Генератор;
+
+
+
 
 			if (Пул.Получить(out Генератор) == false)
 			{
-				Генератор = RandomNumberGenerator.Create();
+				Генератор =
+				RandomNumberGenerator.Create();
 			}
 
-			return Генератор;
+
+
+
+			return
+			Генератор;
 		}
 
 
