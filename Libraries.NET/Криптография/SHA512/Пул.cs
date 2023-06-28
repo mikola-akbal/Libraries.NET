@@ -1,5 +1,7 @@
-﻿using System;
-using Потоки;
+﻿using Потоки;
+
+
+
 
 namespace Криптография
 {
@@ -9,15 +11,36 @@ namespace Криптография
 	class
 	SHA512
 	{
+		private
+		static
+		Конкурентный_Пул<System.Security.Cryptography.SHA512>
+		пул = null;
+
+
+
+
 		/// <summary>
 		/// Пул вычислителей SHA512
 		/// </summary>
 		private
 		static
-		readonly
 		Конкурентный_Пул<System.Security.Cryptography.SHA512>
-		Пул =
-		new Конкурентный_Пул<System.Security.Cryptography.SHA512>();
+		Пул
+		{
+			get
+			{
+				if (пул == null)
+				{
+					пул = new Конкурентный_Пул<System.Security.Cryptography.SHA512>();
+				}
+
+
+
+
+				return
+				пул;
+			}
+		}
 
 
 
@@ -32,14 +55,22 @@ namespace Криптография
 		{
 			/* Берём вычислитель из пула, если пул пустой - создаём */
 
-			System.Security.Cryptography.SHA512 Вычислитель;
+			System.Security.Cryptography.SHA512
+			Вычислитель;
+
+
+
 
 			if (Пул.Получить(out Вычислитель) == false)
 			{
 				Вычислитель = System.Security.Cryptography.SHA512.Create();
 			}
 
-			return Вычислитель;
+
+
+
+			return
+			Вычислитель;
 		}
 
 

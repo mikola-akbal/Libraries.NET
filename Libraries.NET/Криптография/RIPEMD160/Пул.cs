@@ -9,15 +9,36 @@ namespace Криптография
 	class
 	RIPEMD160
 	{
+		private
+		static
+		Конкурентный_Пул<System.Security.Cryptography.RIPEMD160>
+		пул = null;
+
+
+
+
 		/// <summary>
 		/// Пул вычислителей RIPEMD160
 		/// </summary>
 		private
 		static
-		readonly
 		Конкурентный_Пул<System.Security.Cryptography.RIPEMD160>
-		Пул =
-		new Конкурентный_Пул<System.Security.Cryptography.RIPEMD160>();
+		Пул
+		{
+			get
+			{
+				if (пул == null)
+				{
+					пул = new Конкурентный_Пул<System.Security.Cryptography.RIPEMD160>();
+				}
+
+
+
+
+				return
+				пул;
+			}
+		}
 
 
 
@@ -32,14 +53,22 @@ namespace Криптография
 		{
 			/* Берём вычислитель из пула, если пул пустой - создаём */
 
-			System.Security.Cryptography.RIPEMD160 Вычислитель;
+			System.Security.Cryptography.RIPEMD160
+			Вычислитель;
+
+
+
 
 			if (Пул.Получить(out Вычислитель) == false)
 			{
 				Вычислитель = System.Security.Cryptography.RIPEMD160.Create();
 			}
 
-			return Вычислитель;
+
+
+
+			return
+			Вычислитель;
 		}
 
 

@@ -1,5 +1,7 @@
-﻿using System;
-using Потоки;
+﻿using Потоки;
+
+
+
 
 namespace Криптография
 {
@@ -9,15 +11,36 @@ namespace Криптография
 	class
 	SHA256
 	{
+		private
+		static
+		Конкурентный_Пул<System.Security.Cryptography.SHA256>
+		пул = null;
+
+
+
+
 		/// <summary>
 		/// Пул вычислителей SHA256
 		/// </summary>
 		private
 		static
-		readonly
 		Конкурентный_Пул<System.Security.Cryptography.SHA256>
-		Пул =
-		new Конкурентный_Пул<System.Security.Cryptography.SHA256>();
+		Пул
+		{
+			get
+			{
+				if (пул == null)
+				{
+					пул = new Конкурентный_Пул<System.Security.Cryptography.SHA256>();
+				}
+
+
+
+
+				return
+				пул;
+			}
+		}
 
 
 
@@ -32,14 +55,23 @@ namespace Криптография
 		{
 			/* Берём вычислитель из пула, если пул пустой - создаём */
 
-			System.Security.Cryptography.SHA256 Вычислитель;
+			System.Security.Cryptography.SHA256
+			Вычислитель;
+
+
+
 
 			if (Пул.Получить(out Вычислитель) == false)
 			{
-				Вычислитель = System.Security.Cryptography.SHA256.Create();
+				Вычислитель =
+				System.Security.Cryptography.SHA256.Create();
 			}
 
-			return Вычислитель;
+
+
+
+			return
+			Вычислитель;
 		}
 
 
