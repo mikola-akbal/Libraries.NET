@@ -145,7 +145,7 @@
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.cs" />
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифровать.cs" />
     <Compile Include="Криптография\Секрет_В_Зашифрованном_Пакете.cs" />
-    <Compile Include="Настройки\Папка_Настроек.cs" />
+    <Compile Include="Настройки\Папка.cs" />
     <Compile Include="Настройки\Прочитать.cs" />
     <Compile Include="Потоки\Interlocked.cs" />
     <Compile Include="Потоки\Задача.cs" />

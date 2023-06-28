@@ -16,38 +16,56 @@ class
 	/// Синхронно сохраняет настройку Int32
 	/// </summary>
 	/// 
-	/// <param name="Настройка">Имя Настройки</param>
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	/// 
 	/// <param name="Значение">Значение Настройки</param>
 	public
 	static
 	void
 	Сохранить_Int32
 	(
-		string Настройка,
+		string Относительный_Путь,
 		Int32 Значение
 	)
 	{
-		if (string.IsNullOrWhiteSpace(Настройка))
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
 		{
 			throw
 			new
-			Exception($"Имя Настройки равно null, или равно пустой строке, или равно строке, состоящей только из пробельных символов");
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
 		}
 
 
 
 
-		if (Directory.Exists(Папка_Настроек) == false)
-		{
-			Directory.CreateDirectory(Папка_Настроек);
-		}
-
-
-
-
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
 		string
-		Путь =
-		$"{Папка_Настроек}\\{Настройка}";
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		/// <summary>
+		/// Полный путь к папке, в которой находится файл Настройки
+		/// </summary>
+		string
+		Папка_Содержащая_Файл_Настройки =
+		Path.GetDirectoryName(Полный_Путь);
+
+
+
+
+		if (Directory.Exists(Папка_Содержащая_Файл_Настройки) == false)
+		{
+			Directory.CreateDirectory(Папка_Содержащая_Файл_Настройки);
+		}
 
 
 
@@ -65,7 +83,7 @@ class
 			Файловый_Поток =
 			new FileStream
 			(
-				path:			Путь,
+				path:			Полный_Путь,
 				mode:			FileMode.Create,
 				access:			FileAccess.Write,
 				share:			FileShare.Read,
@@ -84,7 +102,12 @@ class
 	/// Асинхронно сохраняет настройку Int32
 	/// </summary>
 	/// 
-	/// <param name="Настройка">Имя Настройки</param>
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	/// 
 	/// <param name="Значение">Значение Настройки</param>
 	public
 	static
@@ -92,31 +115,44 @@ class
 	Task
 	Сохранить_Int32_Async
 	(
-		string Настройка,
+		string Относительный_Путь,
 		Int32 Значение
 	)
 	{
-		if (string.IsNullOrWhiteSpace(Настройка))
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
 		{
 			throw
 			new
-			Exception($"Имя Настройки равно null, или равно пустой строке, или равно строке, состоящей только из пробельных символов");
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
 		}
 
 
 
 
-		if (Directory.Exists(Папка_Настроек) == false)
-		{
-			Directory.CreateDirectory(Папка_Настроек);
-		}
-
-
-
-
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
 		string
-		Путь =
-		$"{Папка_Настроек}\\{Настройка}";
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		/// <summary>
+		/// Полный путь к папке, в которой находится файл Настройки
+		/// </summary>
+		string
+		Папка_Содержащая_Файл_Настройки =
+		Path.GetDirectoryName(Полный_Путь);
+
+
+
+
+		if (Directory.Exists(Папка_Содержащая_Файл_Настройки) == false)
+		{
+			Directory.CreateDirectory(Папка_Содержащая_Файл_Настройки);
+		}
 
 
 
@@ -134,7 +170,7 @@ class
 			Файловый_Поток =
 			new FileStream
 			(
-				path:			Путь,
+				path:			Полный_Путь,
 				mode:			FileMode.Create,
 				access:			FileAccess.Write,
 				share:			FileShare.Read,

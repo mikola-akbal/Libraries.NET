@@ -16,7 +16,7 @@ class
 	private
 	static
 	string
-	Папка_Настроек
+	Папка
 	{
 		get
 		{
