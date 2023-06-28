@@ -1,5 +1,8 @@
 ﻿using System;
 
+
+
+
 namespace Криптография
 {
 	public
@@ -19,12 +22,16 @@ namespace Криптография
 		{
 			if (Строка == null)
 			{
-				throw new ArgumentNullException("Строка == null");
+				throw
+				new
+				ArgumentNullException("Строка == null");
 			}
 
 			if (Строка.Length != 40)
 			{
-				throw new ArgumentOutOfRangeException($"Строка.Length ({Строка.Length}) != 40");
+				throw
+				new
+				ArgumentOutOfRangeException($"Строка.Length ({Строка.Length}) != 40");
 			}
 
 
@@ -44,7 +51,8 @@ namespace Криптография
 
 
 
-			return Хэш;
+			return
+			Хэш;
 		}
 	}
 }

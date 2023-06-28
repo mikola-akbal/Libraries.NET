@@ -1,5 +1,8 @@
 ﻿using System;
 
+
+
+
 namespace Криптография
 {
 	public
@@ -44,7 +47,8 @@ namespace Криптография
 
 
 
-			return Хэш;
+			return
+			Хэш;
 		}
 	}
 }

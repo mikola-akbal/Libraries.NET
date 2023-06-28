@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Криптография
+﻿namespace Криптография
 {
 	/// <summary>
 	/// Хэш RIPEMD160.

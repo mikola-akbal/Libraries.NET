@@ -1,6 +1,9 @@
 ﻿using System;
 using Утилиты;
 
+
+
+
 namespace Криптография
 {
 	public
@@ -23,22 +26,30 @@ namespace Криптография
 		{
 			if (Первый == null)
 			{
-				throw new ArgumentNullException($"Первый == null");
+				throw
+				new
+				ArgumentNullException($"Первый == null");
 			}
 
 			if (Первый.Length != Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Первый.Length ({Первый.Length}) != Длина ({Длина})");
+				throw
+				new
+				ArgumentOutOfRangeException($"Первый.Length ({Первый.Length}) != Длина ({Длина})");
 			}
 
 			if (Второй == null)
 			{
-				throw new ArgumentNullException($"Второй == null");
+				throw
+				new
+				ArgumentNullException($"Второй == null");
 			}
 
 			if (Второй.Length != Длина)
 			{
-				throw new ArgumentOutOfRangeException($"Второй.Length ({Второй.Length}) != Длина ({Длина})");
+				throw
+				new
+				ArgumentOutOfRangeException($"Второй.Length ({Второй.Length}) != Длина ({Длина})");
 			}
 
 
@@ -49,11 +60,13 @@ namespace Криптография
 				fixed (byte * Указатель_На_Первый = Первый,
 							  Указатель_На_Второй = Второй)
 				{
-					return Память.Одинакова(
-												Первая_Область: Указатель_На_Первый,
-												Вторая_Область: Указатель_На_Второй,
-												Длина: Длина
-											);
+					return
+					Память.Одинакова
+					(
+						Первая_Область:		Указатель_На_Первый,
+						Вторая_Область:		Указатель_На_Второй,
+						Длина:				Длина
+					);
 				}
 			}
 		}
