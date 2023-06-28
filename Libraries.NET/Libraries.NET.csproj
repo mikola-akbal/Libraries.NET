@@ -45,24 +45,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LZMA\LZMA.cs" />
-    <Compile Include="LZMA\Lzma1900\Common\CommandLineParser.cs" />
-    <Compile Include="LZMA\Lzma1900\Common\CRC.cs" />
-    <Compile Include="LZMA\Lzma1900\Common\InBuffer.cs" />
-    <Compile Include="LZMA\Lzma1900\Common\OutBuffer.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LzmaAlone\LzmaAlone.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LzmaAlone\LzmaBench.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaBase.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaDecoder.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZMA\LzmaEncoder.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZ\IMatchFinder.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzBinTree.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzInWindow.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\LZ\LzOutWindow.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoder.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBit.cs" />
-    <Compile Include="LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBitTree.cs" />
-    <Compile Include="LZMA\Lzma1900\ICoder.cs" />
+    <Compile Include="Сжатие\LZMA\LZMA.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Common\CommandLineParser.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Common\CRC.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Common\InBuffer.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Common\OutBuffer.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LzmaAlone\LzmaAlone.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LzmaAlone\LzmaBench.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZMA\LzmaBase.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZMA\LzmaDecoder.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZMA\LzmaEncoder.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZ\IMatchFinder.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZ\LzBinTree.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZ\LzInWindow.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\LZ\LzOutWindow.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\RangeCoder\RangeCoder.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBit.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\Compress\RangeCoder\RangeCoderBitTree.cs" />
+    <Compile Include="Сжатие\LZMA\Lzma1900\ICoder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\AES256_Random_Delta.cs" />
     <Compile Include="Криптография\AES256_Random_Delta\Дешифровать.cs" />
@@ -230,7 +230,7 @@
     <Compile Include="Формы\Расширение_TabControl.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="LZMA\Lzma1900\Описание.txt" />
+    <None Include="Сжатие\LZMA\Lzma1900\Описание.txt" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Криптография\Зашифрованный_Канал\Зашифрованный_Канал.txt" />

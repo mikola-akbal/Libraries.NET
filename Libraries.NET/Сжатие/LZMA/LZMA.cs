@@ -3,19 +3,33 @@ using System.IO;
 using System.Text;
 using SevenZip;
 
-namespace LZMA
+
+
+
+namespace Сжатие
 {
 	/// <summary>
 	/// LZMA
 	/// </summary>
-	public static class LZMA
+	public
+	static
+	class
+	LZMA
 	{
 		/// <summary>
 		/// Сжимает, используя LZMA с параметрами по умолчанию
 		/// </summary>
-		public static void Сжать(Stream Входной_Поток, Stream Выходной_Поток)
+		public
+		static
+		void
+		Сжать
+		(
+			Stream Входной_Поток,
+			Stream Выходной_Поток
+		)
 		{
 			var Encoder = new SevenZip.Compression.LZMA.Encoder();
+
 
 
 
@@ -102,14 +116,28 @@ namespace LZMA
 		/// <returns>
 		/// Архив LZMA
 		/// </returns>
-		public static byte[] Сжать(byte[] Массив)
+		public
+		static
+		byte[]
+		Сжать(byte[] Массив)
 		{
-			using (MemoryStream Входной_Поток  = new MemoryStream(Массив),
-								Выходной_Поток = new MemoryStream())
+			using
+			(
+				MemoryStream Входной_Поток  = new MemoryStream(Массив),
+							 Выходной_Поток = new MemoryStream()
+			)
 			{
-				Сжать(Входной_Поток, Выходной_Поток);
+				Сжать
+				(
+					Входной_Поток,
+					Выходной_Поток
+				);
 
-				return Выходной_Поток.ToArray();
+
+
+
+				return
+				Выходной_Поток.ToArray();
 			}
 		}
 
@@ -119,7 +147,14 @@ namespace LZMA
 		/// <summary>
 		/// Разжимает архив LZMA
 		/// </summary>
-		public static void Разжать(Stream Входной_Поток, Stream Выходной_Поток)
+		public
+		static
+		void
+		Разжать
+		(
+			Stream Входной_Поток,
+			Stream Выходной_Поток
+		)
 		{
 			var Decoder = new SevenZip.Compression.LZMA.Decoder();
 
@@ -165,14 +200,28 @@ namespace LZMA
 		/// <returns>
 		/// Исходный массив
 		/// </returns>
-		public static byte[] Разжать(byte[] Архив)
+		public
+		static
+		byte[]
+		Разжать(byte[] Архив)
 		{
-			using (MemoryStream Входной_Поток = new MemoryStream(Архив),
-								Выходной_Поток = new MemoryStream())
+			using
+			(
+				MemoryStream Входной_Поток  = new MemoryStream(Архив),
+							 Выходной_Поток = new MemoryStream()
+			)
 			{
-				Разжать(Входной_Поток, Выходной_Поток);
+				Разжать
+				(
+					Входной_Поток,
+					Выходной_Поток
+				);
 
-				return Выходной_Поток.ToArray();
+
+
+
+				return
+				Выходной_Поток.ToArray();
 			}
 		}
 	}
