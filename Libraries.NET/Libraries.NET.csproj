@@ -145,8 +145,8 @@
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифрованный_Пакет.cs" />
     <Compile Include="Криптография\Зашифрованный_Пакет\Зашифровать.cs" />
     <Compile Include="Криптография\Секрет_В_Зашифрованном_Пакете.cs" />
-    <Compile Include="Настройки\Папка.cs" />
-    <Compile Include="Настройки\Прочитать.cs" />
+    <Compile Include="Утилиты\Настройки\Папка.cs" />
+    <Compile Include="Утилиты\Настройки\Прочитать.cs" />
     <Compile Include="Потоки\Interlocked.cs" />
     <Compile Include="Потоки\Задача.cs" />
     <Compile Include="Потоки\Конкурентное_Множество.cs" />
@@ -182,8 +182,8 @@
     <Compile Include="Утилиты\Дерево_Байтов\Длина_Массива.cs" />
     <Compile Include="Утилиты\Дерево_Байтов\Добавить_В_Конец.cs" />
     <Compile Include="Утилиты\Дерево_Байтов\В_Массив.cs" />
-    <Compile Include="Настройки\Сохранить.cs" />
-    <Compile Include="Настройки\Настройки.cs" />
+    <Compile Include="Утилиты\Настройки\Сохранить.cs" />
+    <Compile Include="Утилиты\Настройки\Настройки.cs" />
     <Compile Include="Утилиты\Отладка\Запись.cs" />
     <Compile Include="Утилиты\Отладка\Исключение.cs" />
     <Compile Include="Утилиты\Отладка\Мьютекс.cs" />
