@@ -13,6 +13,378 @@ class
 Настройки
 {
 	/// <summary>
+	/// Синхронно читает настройку SByte, и возвращает её значение.
+	/// Если Настройка отсутствует, возвращает null.
+	/// </summary>
+	/// 
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	public
+	static
+	SByte?
+	Прочитать_SByte(string Относительный_Путь)
+	{
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
+		{
+			throw
+			new
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
+		}
+
+
+
+
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
+		string
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		try
+		{
+			using
+			(
+				var
+				Файловый_Поток =
+				new FileStream
+				(
+					path:			Полный_Путь,
+					mode:			FileMode.Open,
+					access:			FileAccess.Read,
+					share:			FileShare.Read,
+					bufferSize:		4096
+				)
+			)
+			{
+				if (Файловый_Поток.Length != sizeof(SByte))
+				{
+					throw
+					new
+					Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(SByte)");
+				}
+
+
+
+
+				byte[]
+				Байты_Значения =
+				new byte[sizeof(SByte)];
+
+
+
+
+				Файловый_Поток.Прочитать(Байты_Значения);
+
+
+
+
+				return
+				(sbyte)Байты_Значения[0];
+			}
+		}
+		catch (DirectoryNotFoundException)
+		{
+			return
+			null;
+		}
+		catch (FileNotFoundException)
+		{
+			return
+			null;
+		}
+	}
+
+
+
+
+	/// <summary>
+	/// Асинхронно читает настройку SByte, и возвращает её значение.
+	/// Если Настройка отсутствует, возвращает null.
+	/// </summary>
+	/// 
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	public
+	static
+	async
+	Task<SByte?>
+	Прочитать_SByte_Async(string Относительный_Путь)
+	{
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
+		{
+			throw
+			new
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
+		}
+
+
+
+
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
+		string
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		try
+		{
+			using
+			(
+				var
+				Файловый_Поток =
+				new FileStream
+				(
+					path:			Полный_Путь,
+					mode:			FileMode.Open,
+					access:			FileAccess.Read,
+					share:			FileShare.Read,
+					bufferSize:		4096
+				)
+			)
+			{
+				if (Файловый_Поток.Length != sizeof(SByte))
+				{
+					throw
+					new
+					Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(SByte)");
+				}
+
+
+
+
+				byte[]
+				Байты_Значения =
+				new byte[sizeof(SByte)];
+
+
+
+
+				await
+				Файловый_Поток.Прочитать_Async(Байты_Значения);
+
+
+
+
+				return
+				(sbyte)Байты_Значения[0];
+			}
+		}
+		catch (DirectoryNotFoundException)
+		{
+			return
+			null;
+		}
+		catch (FileNotFoundException)
+		{
+			return
+			null;
+		}
+	}
+
+
+
+
+	/// <summary>
+	/// Синхронно читает настройку Byte, и возвращает её значение.
+	/// Если Настройка отсутствует, возвращает null.
+	/// </summary>
+	/// 
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	public
+	static
+	Byte?
+	Прочитать_Byte(string Относительный_Путь)
+	{
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
+		{
+			throw
+			new
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
+		}
+
+
+
+
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
+		string
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		try
+		{
+			using
+			(
+				var
+				Файловый_Поток =
+				new FileStream
+				(
+					path:			Полный_Путь,
+					mode:			FileMode.Open,
+					access:			FileAccess.Read,
+					share:			FileShare.Read,
+					bufferSize:		4096
+				)
+			)
+			{
+				if (Файловый_Поток.Length != sizeof(Byte))
+				{
+					throw
+					new
+					Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(Byte)");
+				}
+
+
+
+
+				byte[]
+				Байты_Значения =
+				new byte[sizeof(Byte)];
+
+
+
+
+				Файловый_Поток.Прочитать(Байты_Значения);
+
+
+
+
+				return
+				Байты_Значения[0];
+			}
+		}
+		catch (DirectoryNotFoundException)
+		{
+			return
+			null;
+		}
+		catch (FileNotFoundException)
+		{
+			return
+			null;
+		}
+	}
+
+
+
+
+	/// <summary>
+	/// Асинхронно читает настройку Byte, и возвращает её значение.
+	/// Если Настройка отсутствует, возвращает null.
+	/// </summary>
+	/// 
+	/// <param name="Относительный_Путь">
+	/// Относительный путь к файлу Настройки.
+	/// Отсчитывается от папки Settings, находящейся рядом с исполнимым файлом.
+	/// Например: "Folder\\SubFolder\\File".
+	/// </param>
+	public
+	static
+	async
+	Task<Byte?>
+	Прочитать_Byte_Async(string Относительный_Путь)
+	{
+		if (string.IsNullOrWhiteSpace(Относительный_Путь))
+		{
+			throw
+			new
+			Exception($"Относительный_Путь равен null, или равен пустой строке, или равен строке, состоящей только из пробельных символов");
+		}
+
+
+
+
+		/// <summary>
+		/// Полный путь к файлу Настройки
+		/// </summary>
+		string
+		Полный_Путь =
+		$"{Папка}\\{Относительный_Путь}";
+
+
+
+
+		try
+		{
+			using
+			(
+				var
+				Файловый_Поток =
+				new FileStream
+				(
+					path:			Полный_Путь,
+					mode:			FileMode.Open,
+					access:			FileAccess.Read,
+					share:			FileShare.Read,
+					bufferSize:		4096
+				)
+			)
+			{
+				if (Файловый_Поток.Length != sizeof(Byte))
+				{
+					throw
+					new
+					Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(Byte)");
+				}
+
+
+
+
+				byte[]
+				Байты_Значения =
+				new byte[sizeof(Byte)];
+
+
+
+
+				await
+				Файловый_Поток.Прочитать_Async(Байты_Значения);
+
+
+
+
+				return
+				Байты_Значения[0];
+			}
+		}
+		catch (DirectoryNotFoundException)
+		{
+			return
+			null;
+		}
+		catch (FileNotFoundException)
+		{
+			return
+			null;
+		}
+	}
+
+
+
+
+	/// <summary>
 	/// Синхронно читает настройку Int16, и возвращает её значение.
 	/// Если Настройка отсутствует, возвращает null.
 	/// </summary>
