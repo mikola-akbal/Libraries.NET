@@ -31,7 +31,7 @@ namespace Утилиты
 		{
 			string Запись = Журнал.Сформировать_Текст_Записи(Метод, Сообщение);
 
-			string Сборка = Метод.Module.Assembly.GetName().FullName;
+			string Сборка = Метод.Module.Assembly.GetName().Name;
 
 			string Файл = Журнал.Файл(Сборка);
 
