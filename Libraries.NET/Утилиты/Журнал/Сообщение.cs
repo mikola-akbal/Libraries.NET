@@ -3,12 +3,16 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 
+
+
+
 namespace Утилиты
 {
-	/// <summary>
-	/// Отладка
-	/// </summary>
-	public static partial class Отладка
+	public
+	static
+	partial
+	class
+	Журнал
 	{
 		/// <summary>
 		/// Записывает Сообщение в Файл Отладки - внутренний метод
@@ -16,31 +20,52 @@ namespace Утилиты
 		/// 
 		/// <param name="Метод">Метод, записывающий отладочное сообщение</param>
 		/// <param name="Сообщение">Сообщение</param>
-		private static void Сообщение(MethodBase Метод, string Сообщение)
+		private
+		static
+		void
+		Сообщение
+		(
+			MethodBase Метод,
+			string Сообщение
+		)
 		{
-			string Запись = Отладка.Запись(Метод, Сообщение);
+			string Запись = Журнал.Сформировать_Текст_Записи(Метод, Сообщение);
 
-			// Метод.Module.Assembly.GetName().Name = Client
-			string Сборка = Метод.Module.Assembly.GetName().Name;
+			string Сборка = Метод.Module.Assembly.GetName().FullName;
 
-			string Файл = Отладка.Файл(Сборка);
+			string Файл = Журнал.Файл(Сборка);
 
-			var Мьютекс = Отладка.Мьютекс(Сборка);
+			var Мьютекс = Журнал.Мьютекс(Сборка);
 
 			Мьютекс.WaitOne();
 
 			try
 			{
-				using (var Файловый_Поток = new FileStream(Файл,
-														   FileMode.Append, FileAccess.Write, FileShare.Read,
-														   bufferSize: 4096, useAsync: false))
+				using
+				(
+					var
+					Файловый_Поток =
+					new FileStream
+					(
+						path:			Файл,
+						mode:			FileMode.Append,
+						access:			FileAccess.Write,
+						share:			FileShare.Read,
+						bufferSize:		4096
+					)
+				)
 				{
 					// Если файл совсем пустой - вставляем BOM UTF-16 LE
 					if (Файловый_Поток.Length == 0)
 					{
-						byte[] BOM_UTF_16_LE = new byte[2] { 0xFF, 0xFE };
+						byte[]
+						BOM_UTF_16_LE =
+						new byte[2] { 0xFF, 0xFE };
 
-						Файловый_Поток.Write(BOM_UTF_16_LE, 0, BOM_UTF_16_LE.Length);
+
+
+
+						Файловый_Поток.Записать(BOM_UTF_16_LE);
 					}
 
 
@@ -48,7 +73,7 @@ namespace Утилиты
 
 					byte[] Байты = Encoding.Unicode.GetBytes(Запись);
 
-					Файловый_Поток.Write(Байты, 0, Байты.Length);
+					Файловый_Поток.Записать(Байты);
 				}
 			}
 
@@ -70,7 +95,10 @@ namespace Утилиты
 		/// </remarks>
 		/// 
 		/// <param name="Сообщение">Сообщение</param>
-		public static void Сообщение(string Сообщение)
+		public
+		static
+		void
+		Сообщение(string Сообщение)
 		{
 			var Трассировка_Стека = new StackTrace();
 
@@ -78,7 +106,7 @@ namespace Утилиты
 
 			var Метод = Фрейм.GetMethod();
 
-			Отладка.Сообщение(Метод, Сообщение);
+			Журнал.Сообщение(Метод, Сообщение);
 		}
 	}
 }

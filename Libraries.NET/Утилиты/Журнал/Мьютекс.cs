@@ -2,16 +2,28 @@
 using System.Collections.Concurrent;
 using System.Threading;
 
+
+
+
 namespace Утилиты
 {
-	public static partial class Отладка
+	public
+	static
+	partial
+	class
+	Журнал
 	{
 		/// <summary>
 		/// Мьютекс для Сборки
 		/// </summary>
-		private static Mutex Мьютекс(string Сборка)
+		private
+		static
+		Mutex
+		Мьютекс(string Сборка)
 		{
-			string Имя = $"Global-476ED2E7-7AC5-4292-87BB-2D23B6986B8E-{Сборка}";
+			string
+			Имя =
+			$"Global-476ED2E7-7AC5-4292-87BB-2D23B6986B8E-{Сборка}";
 
 
 
@@ -49,9 +61,36 @@ namespace Утилиты
 
 
 
+		private
+		static
+		ConcurrentDictionary<string, Mutex>
+		мьютексы = null;
+
+
+
+
 		/// <summary>
 		/// Словарь, отображающий Имя Мьютекса на Мьютекс
 		/// </summary>
-		private static ConcurrentDictionary<string, Mutex> Мьютексы = new ConcurrentDictionary<string, Mutex>();
+		private
+		static
+		ConcurrentDictionary<string, Mutex>
+		Мьютексы
+		{
+			get
+			{
+				if (мьютексы == null)
+				{
+					мьютексы =
+					new ConcurrentDictionary<string, Mutex>();
+				}
+
+
+
+
+				return
+				мьютексы;
+			}
+		}
 	}
 }

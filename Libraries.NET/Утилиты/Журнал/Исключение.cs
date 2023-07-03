@@ -3,9 +3,16 @@ using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
 
+
+
+
 namespace Утилиты
 {
-	public static partial class Отладка
+	public
+	static
+	partial
+	class
+	Журнал
 	{
 		/// <summary>
 		/// Записывает описание Исключения в Файл Отладки
@@ -17,7 +24,14 @@ namespace Утилиты
 		/// 
 		/// <param name="Префикс">Префикс перед описанием Исключения</param>
 		/// <param name="Исключение">Исключение</param>
-		public static void Исключение(string Префикс, Exception Исключение)
+		public
+		static
+		void
+		Исключение
+		(
+			string Префикс,
+			Exception Исключение
+		)
 		{
 			var Трассировка_Стека = new StackTrace();
 
@@ -85,7 +99,7 @@ namespace Утилиты
 
 			string Сообщение = Строитель_Строки.ToString();
 
-			Отладка.Сообщение(Метод, Сообщение);
+			Журнал.Сообщение(Метод, Сообщение);
 		}
 	}
 }

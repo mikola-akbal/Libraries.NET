@@ -1,15 +1,26 @@
 ﻿using System;
 using System.Reflection;
 using System.Text;
+using System.Threading;
+
+
 
 namespace Утилиты
 {
-	public static partial class Отладка
+	public
+	static
+	partial
+	class
+	Журнал
 	{
 		/// <summary>
 		/// Разделитель
 		/// </summary>
-		private const string Разделитель = "*******************************************************************************************************************************************";
+		private
+		const
+		string
+		Разделитель =
+		"------------------------------------------------------";
 
 
 
@@ -20,7 +31,14 @@ namespace Утилиты
 		/// 
 		/// <param name="Метод">Метод, записывающий отладочное сообщение</param>
 		/// <param name="Сообщение">Сообщение</param>
-		private static string Запись(MethodBase Метод, string Сообщение)
+		private
+		static
+		string
+		Сформировать_Текст_Записи
+		(
+			MethodBase Метод,
+			string Сообщение
+		)
 		{
 			if (Сообщение == null)
 			{
@@ -30,14 +48,23 @@ namespace Утилиты
 
 
 
-			var Строитель_Строки = new StringBuilder(500 + Сообщение.Length + Разделитель.Length);
+			var
+			Строитель_Строки =
+			new StringBuilder(500 + Сообщение.Length + Разделитель.Length);
 
 
 
 
-			var Сейчас = DateTime.Now;
+			var
+			Сейчас =
+			DateTime.Now;
 
 			Строитель_Строки.Append($"{Сейчас.ToString("yyyy.MM.dd HH:mm:ss.fffffff")} - ");
+
+
+
+
+			Строитель_Строки.Append($"ManagedThreadId {Thread.CurrentThread.ManagedThreadId} - ");
 
 
 
@@ -47,7 +74,9 @@ namespace Утилиты
 			// 
 			// Геолокация.Кэш+Обновление_+<Задача_Async>d__2.MoveNext
 
-			string Имя_Метода = $"{Метод.DeclaringType.FullName}.{Метод.Name}";
+			string
+			Имя_Метода =
+			$"{Метод.DeclaringType.FullName}.{Метод.Name}";
 
 			Имя_Метода = Имя_Метода.Replace('+', '.');
 
@@ -70,9 +99,15 @@ namespace Утилиты
 
 
 
-			string Запись = Строитель_Строки.ToString();
+			string
+			Текст_Записи =
+			Строитель_Строки.ToString();
 
-			return Запись;
+
+
+
+			return
+			Текст_Записи;
 		}
 	}
 }
