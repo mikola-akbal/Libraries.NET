@@ -37,27 +37,11 @@ namespace Потоки
 		public
 		Семафор()
 		{
-			// Начальное число свободных "путей" Семафора
-			const
-			int
-			Начальное_Число = 1;
-
-
-
-
-			// Максимальное число "путей" Семафора
-			const
-			int
-			Максимальное_Число = 1;
-
-
-
-
 			SemaphoreSlim =
 			new SemaphoreSlim
 			(
-				initialCount: Начальное_Число,
-				maxCount: Максимальное_Число
+				initialCount:	1, // Начальное число свободных "путей" Семафора
+				maxCount:		1  // Максимальное число "путей" Семафора
 			);
 		}
 
@@ -72,7 +56,8 @@ namespace Потоки
 		Task
 		Занять_Async()
 		{
-			await SemaphoreSlim.WaitAsync();
+			await
+			SemaphoreSlim.WaitAsync();
 		}
 
 
@@ -90,7 +75,9 @@ namespace Потоки
 		Task<bool>
 		Занять_Async(int Таймаут)
 		{
-			return await SemaphoreSlim.WaitAsync(Таймаут);
+			return
+			await
+			SemaphoreSlim.WaitAsync(Таймаут);
 		}
 
 
@@ -135,12 +122,14 @@ namespace Потоки
 				// Для свободного Семафора равно 1, как только один поток входит - занимает Семафор - уменьшается до 0
 				if (SemaphoreSlim.CurrentCount == 1)
 				{
-					return true;
+					return
+					true;
 				}
 				// Иначе - Семафор занят
 				else
 				{
-					return false;
+					return
+					false;
 				}
 			}
 		}
@@ -161,12 +150,14 @@ namespace Потоки
 				// Для свободного Семафора равно 1, как только один поток входит - занимает Семафор - уменьшается до 0
 				if (SemaphoreSlim.CurrentCount == 0)
 				{
-					return true;
+					return
+					true;
 				}
 				// Иначе - Семафор свободен
 				else
 				{
-					return false;
+					return
+					false;
 				}
 			}
 		}

@@ -1,7 +1,7 @@
-﻿using System.Diagnostics;
+﻿using System;
 using System.IO;
-using System.Reflection;
 using System.Text;
+using System.Threading;
 
 
 
@@ -15,98 +15,107 @@ namespace Утилиты
 	Журнал
 	{
 		/// <summary>
-		/// Записывает Сообщение в Файл Отладки - внутренний метод
-		/// </summary>
-		/// 
-		/// <param name="Метод">Метод, записывающий отладочное сообщение</param>
-		/// <param name="Сообщение">Сообщение</param>
-		private
-		static
-		void
-		Сообщение
-		(
-			MethodBase Метод,
-			string Сообщение
-		)
-		{
-			string Запись = Журнал.Сформировать_Текст_Записи(Метод, Сообщение);
-
-			string Сборка = Метод.Module.Assembly.GetName().Name;
-
-			string Файл = Журнал.Файл(Сборка);
-
-			var Мьютекс = Журнал.Мьютекс(Сборка);
-
-			Мьютекс.WaitOne();
-
-			try
-			{
-				using
-				(
-					var
-					Файловый_Поток =
-					new FileStream
-					(
-						path:			Файл,
-						mode:			FileMode.Append,
-						access:			FileAccess.Write,
-						share:			FileShare.Read,
-						bufferSize:		4096
-					)
-				)
-				{
-					// Если файл совсем пустой - вставляем BOM UTF-16 LE
-					if (Файловый_Поток.Length == 0)
-					{
-						byte[]
-						BOM_UTF_16_LE =
-						new byte[2] { 0xFF, 0xFE };
-
-
-
-
-						Файловый_Поток.Записать(BOM_UTF_16_LE);
-					}
-
-
-
-
-					byte[] Байты = Encoding.Unicode.GetBytes(Запись);
-
-					Файловый_Поток.Записать(Байты);
-				}
-			}
-
-			finally
-			{
-				Мьютекс.ReleaseMutex();
-			}
-		}
-
-
-
-
-		/// <summary>
-		/// Записывает Сообщение в Файл Отладки
+		/// Записывает Сообщение в Журнал
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Интерфейсный метод - должен вызываться пользовательским кодом, использует трассировку стека
+		/// Съедает все исключения, возникающие в этом методе
 		/// </remarks>
-		/// 
-		/// <param name="Сообщение">Сообщение</param>
 		public
 		static
 		void
 		Сообщение(string Сообщение)
 		{
-			var Трассировка_Стека = new StackTrace();
+			try
+			{
+				if (Сообщение == null)
+				{
+					Сообщение =
+					String.Empty;
+				}
 
-			var Фрейм = Трассировка_Стека.GetFrame(1); // Вызвавший метод
 
-			var Метод = Фрейм.GetMethod();
 
-			Журнал.Сообщение(Метод, Сообщение);
+
+				var
+				Строитель_Строки =
+				new StringBuilder(500 + Сообщение.Length);
+
+
+
+
+				var
+				Сейчас =
+				DateTime.Now;
+
+				Строитель_Строки.Append($"{Сейчас.ToString("yyyy.MM.dd HH:mm:ss.fff")} - ");
+
+				Строитель_Строки.Append($"ManagedThread {Thread.CurrentThread.ManagedThreadId} - ");
+
+				Строитель_Строки.Append(Сообщение);
+
+				Строитель_Строки.Append("\r\n");
+
+
+
+
+				string
+				Запись =
+				Строитель_Строки.ToString();
+
+
+
+
+				byte[]
+				Байты_Записи =
+				Encoding.UTF8.GetBytes(Запись);
+
+
+
+
+				Семафор.Занять();
+
+				try
+				{
+					Старые_Записи.Если_Файл_Слишком_Большой_Удалить();
+
+
+
+
+					using
+					(
+						var
+						Файловый_Поток =
+						new FileStream
+						(
+							path:			Файл,
+							mode:			FileMode.Append,
+							access:			FileAccess.Write,
+							share:			FileShare.Read,
+							bufferSize:		4096
+						)
+					)
+					{
+						if (Файловый_Поток.Length == 0)
+						{
+							Файловый_Поток.Записать(Маркер_Кодировки_Uni_8);
+						}
+
+
+
+
+						Файловый_Поток.Записать(Байты_Записи);
+					}
+				}
+				finally
+				{
+					Семафор.Освободить();
+				}
+			}
+			catch (Exception)
+			{
+				// Съедаем все исключения
+			}
 		}
 	}
 }
