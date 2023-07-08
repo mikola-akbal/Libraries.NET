@@ -210,7 +210,6 @@
     <Compile Include="Утилиты\Настройки\Типы\UInt32\Сохранить_UInt32.cs" />
     <Compile Include="Утилиты\Настройки\Типы\UInt64\Прочитать_UInt64.cs" />
     <Compile Include="Утилиты\Настройки\Типы\UInt64\Сохранить_UInt64.cs" />
-    <Compile Include="Утилиты\Память\Переместить.cs" />
     <Compile Include="Утилиты\Память\Одинаковая.cs" />
     <Compile Include="Утилиты\Память\Копировать.cs" />
     <Compile Include="Утилиты\Память\Обнулить.cs" />
