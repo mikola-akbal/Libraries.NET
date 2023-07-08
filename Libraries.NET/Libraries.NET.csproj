@@ -46,6 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Криптография\AES256_Random_Delta\Длины.cs" />
+    <Compile Include="Криптография\Хэш_Дешифрованных_Данных_Не_Равен_Подтверждению.cs" />
     <Compile Include="Сжатие\LZMA\LZMA.cs" />
     <Compile Include="Сжатие\LZMA\Lzma1900\Common\CommandLineParser.cs" />
     <Compile Include="Сжатие\LZMA\Lzma1900\Common\CRC.cs" />
@@ -211,7 +212,7 @@
     <Compile Include="Утилиты\Настройки\Типы\UInt64\Прочитать_UInt64.cs" />
     <Compile Include="Утилиты\Настройки\Типы\UInt64\Сохранить_UInt64.cs" />
     <Compile Include="Утилиты\Память\Переместить.cs" />
-    <Compile Include="Утилиты\Память\Одинакова.cs" />
+    <Compile Include="Утилиты\Память\Одинаковая.cs" />
     <Compile Include="Утилиты\Память\Сравнить.cs" />
     <Compile Include="Утилиты\Память\Копировать.cs" />
     <Compile Include="Утилиты\Память\Обнулить.cs" />

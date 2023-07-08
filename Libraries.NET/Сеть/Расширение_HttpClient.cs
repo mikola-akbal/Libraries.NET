@@ -2,12 +2,18 @@
 using System.Threading;
 using System.Threading.Tasks;
 
+
+
+
 namespace Сеть
 {
 	/// <summary>
 	/// Расширение класса HttpClient
 	/// </summary>
-	public static class Расширение_HttpClient
+	public
+	static
+	class
+	Расширение_HttpClient
 	{
 		/// <summary>
 		/// Отправляет HTTP Запрос с таймаутом и возвращает ответ
@@ -26,7 +32,16 @@ namespace Сеть
 		/// 
 		/// <exception cref="TaskCanceledException">В случае таймаута</exception>
 		/// <exception cref="HttpRequestException">Исключение при выполнении HTTP запроса - проблемы с сетью, DNS, сертификатом и т.п.</exception>
-		public static async Task<HttpResponseMessage> Отправить_Async(this HttpClient HttpClient, HttpRequestMessage Http_Запрос, int Таймаут)
+		public
+		static
+		async
+		Task<HttpResponseMessage>
+		Отправить_Async
+		(
+			this HttpClient HttpClient,
+			HttpRequestMessage Http_Запрос,
+			int Таймаут
+		)
 		{
 			if (!Http_Запрос.Headers.Contains("User-Agent"))
 			{
@@ -46,9 +61,16 @@ namespace Сеть
 
 
 
-			var Http_Ответ = await HttpClient.SendAsync(Http_Запрос, CancellationToken);
+			var
+			Http_Ответ =
+			await
+			HttpClient.SendAsync(Http_Запрос, CancellationToken);
 
-			return Http_Ответ;
+
+
+
+			return
+			Http_Ответ;
 		}
 	}
 }

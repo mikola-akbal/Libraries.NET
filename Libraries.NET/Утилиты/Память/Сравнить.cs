@@ -1,9 +1,17 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
+
+
+
 namespace Утилиты
 {
-	unsafe public static partial class Память
+	unsafe
+	public
+	static
+	partial
+	class
+	Память
 	{
 		[DllImport("msvcrt.dll", EntryPoint = "memcmp", CallingConvention = CallingConvention.Cdecl, SetLastError = false)]
 		private static extern int memcmp(void * buffer1, void * buffer2, UInt64 count);

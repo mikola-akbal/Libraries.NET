@@ -1,9 +1,17 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
+
+
+
 namespace Утилиты
 {
-	unsafe public static partial class Память
+	unsafe
+	public
+	static
+	partial
+	class
+	Память
 	{
 		[DllImport("msvcrt.dll", EntryPoint = "memset", CallingConvention = CallingConvention.Cdecl, SetLastError = false)]
 		private static extern void * memset(void * destination, int ch, UInt64 count);

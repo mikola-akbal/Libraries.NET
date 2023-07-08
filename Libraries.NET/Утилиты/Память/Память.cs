@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Память
@@ -9,7 +7,12 @@ namespace Утилиты
 	/// <remarks>
 	/// На основе [DllImport("msvcrt.dll")
 	/// </remarks>
-	unsafe public static partial class Память
+	unsafe
+	public
+	static
+	partial
+	class
+	Память
 	{
 
 	}

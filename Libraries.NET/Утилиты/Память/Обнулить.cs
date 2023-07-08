@@ -1,9 +1,16 @@
 ﻿using System;
-using System.Runtime.InteropServices;
+
+
+
 
 namespace Утилиты
 {
-	unsafe public static partial class Память
+	unsafe
+	public
+	static
+	partial
+	class
+	Память
 	{
 		/// <summary>
 		/// Заполняет указанную область памяти нулями

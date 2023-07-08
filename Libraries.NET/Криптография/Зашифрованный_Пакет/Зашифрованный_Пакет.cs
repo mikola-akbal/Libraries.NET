@@ -11,11 +11,11 @@ namespace Криптография
 	/// </summary>
 	/// 
 	/// <remarks>
-	///	using (var Зашифрованный_Пакет = new Зашифрованный_Пакет("SHA512", Пароль))
+	///	using (var Шифратор_И_Дешифратор = new Зашифрованный_Пакет("SHA512", Пароль))
 	///	{
-	///		byte[] Сообщение_В_Зашифрованном_Пакете = Зашифрованный_Пакет.Зашифровать(Сообщение);
+	///		byte[] Сообщение_В_Зашифрованном_Пакете = Шифратор_И_Дешифратор.Зашифровать(Сообщение);
 	///		
-	///		byte[] Дешифрованное_Сообщение = Зашифрованный_Пакет.Дешифровать(Сообщение_В_Зашифрованном_Пакете);
+	///		byte[] Дешифрованное_Сообщение = Шифратор_И_Дешифратор.Дешифровать(Сообщение_В_Зашифрованном_Пакете);
 	///	}
 	/// </remarks>
 	public
@@ -60,18 +60,24 @@ namespace Криптография
 		{
 			if (Хэш == null)
 			{
-				throw new ArgumentNullException("Хэш == null");
+				throw
+				new
+				ArgumentNullException("Хэш == null");
 			}
 
 			if (Хэш != "SHA256" &&
 				Хэш != "SHA512")
 			{
-				throw new ArgumentException($"Неизвестный Хэш: {Хэш}");
+				throw
+				new
+				ArgumentException($"Неизвестный Хэш: {Хэш}");
 			}
 
 			if (Ключ == null)
 			{
-				throw new ArgumentNullException("Ключ не может быть равен null");
+				throw
+				new
+				ArgumentNullException("Ключ не может быть равен null");
 			}
 
 
@@ -100,18 +106,24 @@ namespace Криптография
 		{
 			if (Хэш == null)
 			{
-				throw new ArgumentNullException("Хэш == null");
+				throw
+				new
+				ArgumentNullException("Хэш == null");
 			}
 
 			if (Хэш != "SHA256" &&
 				Хэш != "SHA512")
 			{
-				throw new ArgumentException($"Неизвестный Хэш: {Хэш}");
+				throw
+				new
+				ArgumentException($"Неизвестный Хэш: {Хэш}");
 			}
 
 			if (Пароль == null)
 			{
-				throw new ArgumentNullException("Пароль == null");
+				throw
+				new
+				ArgumentNullException("Пароль == null");
 			}
 
 

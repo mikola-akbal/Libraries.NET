@@ -1,9 +1,17 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
+
+
+
 namespace Утилиты
 {
-	unsafe public static partial class Память
+	unsafe
+	public
+	static
+	partial
+	class
+	Память
 	{
 		[DllImport("msvcrt.dll", EntryPoint = "memmove", CallingConvention = CallingConvention.Cdecl, SetLastError = false)]
 		private static extern void * memmove(void * destination, void * source, UInt64 count);

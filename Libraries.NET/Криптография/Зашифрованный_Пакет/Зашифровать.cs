@@ -5,7 +5,10 @@
 
 namespace Криптография
 {
-	public partial class Зашифрованный_Пакет
+	public
+	partial
+	class
+	Зашифрованный_Пакет
 	{
 		/// <summary>
 		/// Шифрует Сообщение в Зашифрованный Пакет
@@ -46,7 +49,9 @@ namespace Криптография
 			}
 			else
 			{
-				throw new Exception("Хэш != SHA256 && Хэш != SHA512 - так быть не должно");
+				throw
+				new
+				Exception("Хэш != SHA256 && Хэш != SHA512 - так быть не должно");
 			}
 
 
