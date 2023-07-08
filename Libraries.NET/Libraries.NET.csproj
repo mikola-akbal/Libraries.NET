@@ -181,7 +181,6 @@
     <Compile Include="Сеть\Корректное_Закрытие_Соединения.cs" />
     <Compile Include="Сеть\Расширение_Socket\Расширение_Socket.cs" />
     <Compile Include="Утилиты\Массив_Байтов\В_Строку.cs" />
-    <Compile Include="Утилиты\Массив_Байтов\Сравнить.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Копировать.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Обнулить.cs" />
     <Compile Include="Утилиты\Массив_Байтов\Заполнить.cs" />
@@ -213,14 +212,12 @@
     <Compile Include="Утилиты\Настройки\Типы\UInt64\Сохранить_UInt64.cs" />
     <Compile Include="Утилиты\Память\Переместить.cs" />
     <Compile Include="Утилиты\Память\Одинаковая.cs" />
-    <Compile Include="Утилиты\Память\Сравнить.cs" />
     <Compile Include="Утилиты\Память\Копировать.cs" />
     <Compile Include="Утилиты\Память\Обнулить.cs" />
     <Compile Include="Утилиты\Память\Заполнить.cs" />
     <Compile Include="Утилиты\Преобразователь_Битов.cs" />
     <Compile Include="Утилиты\Процесс\Текущий.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\В_Строку.cs" />
-    <Compile Include="Утилиты\Расширение_ByteArray\Сравнить.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\Копировать.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\Обнулить.cs" />
     <Compile Include="Утилиты\Расширение_ByteArray\Заполнить.cs" />

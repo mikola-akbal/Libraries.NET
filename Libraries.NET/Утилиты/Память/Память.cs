@@ -3,10 +3,6 @@
 	/// <summary>
 	/// Память
 	/// </summary>
-	/// 
-	/// <remarks>
-	/// На основе [DllImport("msvcrt.dll")
-	/// </remarks>
 	unsafe
 	public
 	static
