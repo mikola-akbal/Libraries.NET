@@ -28,7 +28,7 @@ namespace Криптография
 			{
 				throw
 				new
-				ArgumentNullException($"Первый == null");
+				ArgumentNullException("Первый == null");
 			}
 
 			if (Первый.Length != Длина)
@@ -42,7 +42,7 @@ namespace Криптография
 			{
 				throw
 				new
-				ArgumentNullException($"Второй == null");
+				ArgumentNullException("Второй == null");
 			}
 
 			if (Второй.Length != Длина)

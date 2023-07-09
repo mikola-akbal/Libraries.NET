@@ -50,6 +50,7 @@ namespace Криптография
 
 
 			// Дешифруем
+
 			using (var Дешифратор = Aes.CreateDecryptor())
 			{
 				Дешифратор.TransformBlock
