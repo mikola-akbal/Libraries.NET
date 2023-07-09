@@ -1,5 +1,8 @@
 ﻿using System;
 
+
+
+
 namespace Утилиты
 {
 	public
@@ -26,12 +29,16 @@ namespace Утилиты
 		{
 			if (Первый == null)
 			{
-				throw new ArgumentNullException($"Первый == null");
+				throw
+				new
+				ArgumentNullException("Первый == null");
 			}
 
 			if (Второй == null)
 			{
-				throw new ArgumentNullException($"Второй == null");
+				throw
+				new
+				ArgumentNullException("Второй == null");
 			}
 
 
@@ -39,14 +46,27 @@ namespace Утилиты
 
 			if (Первый.Length != Второй.Length)
 			{
-				return false;
+				return
+				false;
 			}
 
-			int Длина = Первый.Length; // Равная длина массивов
+
+
+
+			/// <summary>
+			/// Равная длина массивов
+			/// </summary>
+			int
+			Длина =
+			Первый.Length;
+
+
+
 
 			if (Длина == 0)
 			{
-				return true;
+				return
+				true;
 			}
 
 
@@ -60,9 +80,9 @@ namespace Утилиты
 					return
 					Память.Одинаковая
 					(
-						Первая_Область: Указатель_На_Первый,
-						Вторая_Область: Указатель_На_Второй,
-						Длина: Длина
+						Первая_Область:		Указатель_На_Первый,
+						Вторая_Область:		Указатель_На_Второй,
+						Длина:				Длина
 					);
 				}
 			}

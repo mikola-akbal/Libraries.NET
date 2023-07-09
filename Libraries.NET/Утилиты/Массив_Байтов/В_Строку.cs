@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Text;
 
+
+
+
 namespace Утилиты
 {
 	public
@@ -12,10 +15,6 @@ namespace Утилиты
 		/// <summary>
 		/// Возвращает массив байтов в виде строки
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// 
-		/// </remarks>
 		/// 
 		/// <param name="Регистр">Регистр шестнадцатеричных цифр: true - большие, false - маленькие</param>
 		public
@@ -30,13 +29,16 @@ namespace Утилиты
 		{
 			if (Массив == null)
 			{
-				throw new ArgumentNullException($"Массив == null");
+				throw
+				new
+				ArgumentNullException("Массив == null");
 			}
 
 
 
 
-			string Формат_Байта;
+			string
+			Формат_Байта;
 
 			if (Регистр)
 			{
@@ -50,7 +52,12 @@ namespace Утилиты
 
 
 
-			var Строитель_Строки = new StringBuilder(3 * Массив.Length); // xx.
+			var
+			Строитель_Строки =
+			new StringBuilder(3 * Массив.Length); // xx.
+
+
+
 
 			for (int Индекс = 0; Индекс < Массив.Length; Индекс++)
 			{
@@ -69,7 +76,8 @@ namespace Утилиты
 
 
 
-			return Строитель_Строки.ToString();
+			return
+			Строитель_Строки.ToString();
 		}
 	}
 }
