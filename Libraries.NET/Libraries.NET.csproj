@@ -232,8 +232,6 @@
     <Compile Include="Утилиты\Расширение_String\Содержит.cs" />
     <Compile Include="Утилиты\Расширение_String\Только_Шестнадцатеричные.cs" />
     <Compile Include="Утилиты\Расширение_Version.cs" />
-    <Compile Include="Утилиты\Трассировка\Префикс.cs" />
-    <Compile Include="Утилиты\Трассировка\Трассировка.cs" />
     <Compile Include="Утилиты\Память\Память.cs" />
     <Compile Include="Утилиты\Файл.cs" />
     <Compile Include="Формы\Панель.cs">
