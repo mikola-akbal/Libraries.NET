@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.IO;
 
 
 
@@ -19,6 +18,15 @@ namespace Утилиты
 		class
 		Текущий
 		{
+			private
+			static
+			string
+			путь_исполнимого_файла =
+			null;
+
+
+
+
 			/// <summary>
 			/// Возвращает полный путь к исполнимому файлу Текущего Процесса
 			/// </summary>
@@ -29,10 +37,28 @@ namespace Утилиты
 			{
 				get
 				{
+					if (путь_исполнимого_файла == null)
+					{
+						путь_исполнимого_файла =
+						Process.GetCurrentProcess().MainModule.FileName;
+					}
+
+
+
+
 					return
-					Process.GetCurrentProcess().MainModule.FileName;
+					путь_исполнимого_файла;
 				}
 			}
+
+
+
+
+			private
+			static
+			string
+			папка_исполнимого_файла =
+			null;
 
 
 
@@ -47,10 +73,28 @@ namespace Утилиты
 			{
 				get
 				{
+					if (папка_исполнимого_файла == null)
+					{
+						папка_исполнимого_файла =
+						Path.GetDirectoryName(Путь_Исполнимого_Файла);
+					}
+
+
+
+
 					return
-					Path.GetDirectoryName(Путь_Исполнимого_Файла);
+					папка_исполнимого_файла;
 				}
 			}
+
+
+
+
+			private
+			static
+			string
+			имя_исполнимого_файла =
+			null;
 
 
 
@@ -65,10 +109,28 @@ namespace Утилиты
 			{
 				get
 				{
+					if (имя_исполнимого_файла == null)
+					{
+						имя_исполнимого_файла =
+						Path.GetFileName(Путь_Исполнимого_Файла);
+					}
+
+
+
+
 					return
-					Path.GetFileName(Путь_Исполнимого_Файла);
+					имя_исполнимого_файла;
 				}
 			}
+
+
+
+
+			private
+			static
+			string
+			имя_исполнимого_файла_без_расширения =
+			null;
 
 
 
@@ -83,8 +145,17 @@ namespace Утилиты
 			{
 				get
 				{
+					if (имя_исполнимого_файла_без_расширения == null)
+					{
+						имя_исполнимого_файла_без_расширения =
+						Path.GetFileNameWithoutExtension(Путь_Исполнимого_Файла);
+					}
+
+
+
+
 					return
-					Path.GetFileNameWithoutExtension(Путь_Исполнимого_Файла);
+					имя_исполнимого_файла_без_расширения;
 				}
 			}
 		}

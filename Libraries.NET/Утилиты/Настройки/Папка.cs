@@ -1,10 +1,4 @@
-﻿using System.IO;
-using System.Windows.Forms;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	public
 	static

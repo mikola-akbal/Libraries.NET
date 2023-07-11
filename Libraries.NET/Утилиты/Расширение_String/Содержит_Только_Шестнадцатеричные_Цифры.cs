@@ -1,17 +1,24 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
-	public static partial class Расширение_String
+	public
+	static
+	partial
+	class
+	Расширение_String
 	{
 		/// <summary>
 		/// Отвечает на вопрос: "Содержит ли Строка только шестнадцатеричные цифры?"
 		/// </summary>
-		public static bool Только_Шестнадцатеричные(this String String)
+		public
+		static
+		bool
+		Содержит_Только_Шестнадцатеричные_Цифры(this String String)
 		{
 			foreach (char Символ in String)
 			{
-				bool Шестнадцатеричный = false;
+				bool
+				Шестнадцатеричный =
+				false;
 
 
 
@@ -35,16 +42,18 @@ namespace Утилиты
 
 
 
-				if (!Шестнадцатеричный)
+				if (Шестнадцатеричный == false)
 				{
-					return false;
+					return
+					false;
 				}
 			}
 
 
 
 
-			return true;
+			return
+			true;
 		}
 	}
 }

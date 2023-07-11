@@ -1,11 +1,13 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Расширение String
 	/// </summary>
-	public static partial class Расширение_String
+	public
+	static
+	partial
+	class
+	Расширение_String
 	{
 
 	}

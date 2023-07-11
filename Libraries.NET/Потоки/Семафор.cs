@@ -1,11 +1,4 @@
-﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
-
-
-
-
-namespace Потоки
+﻿namespace Потоки
 {
 	/// <summary>
 	/// Семафор

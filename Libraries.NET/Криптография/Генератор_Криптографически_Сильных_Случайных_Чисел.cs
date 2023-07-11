@@ -1,5 +1,4 @@
-﻿using System;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using Потоки;
 
 
@@ -21,7 +20,9 @@ namespace Криптография
 	{
 		private
 		static
-		Конкурентный_Пул<RandomNumberGenerator> пул = null;
+		Конкурентный_Пул<RandomNumberGenerator>
+		пул =
+		null;
 
 
 
@@ -38,7 +39,8 @@ namespace Криптография
 			{
 				if (пул == null)
 				{
-					пул = new Конкурентный_Пул<RandomNumberGenerator>();
+					пул =
+					new Конкурентный_Пул<RandomNumberGenerator>();
 				}
 
 

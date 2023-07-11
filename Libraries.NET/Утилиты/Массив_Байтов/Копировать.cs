@@ -1,9 +1,4 @@
-﻿using System;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	public
 	static

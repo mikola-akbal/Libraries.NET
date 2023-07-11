@@ -9,7 +9,8 @@
 		private
 		static
 		byte[]
-		маркер_кодировки_uni_8 = null;
+		маркер_кодировки_uni_8 =
+		null;
 
 
 

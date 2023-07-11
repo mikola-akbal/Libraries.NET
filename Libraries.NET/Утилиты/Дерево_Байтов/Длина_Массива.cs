@@ -1,9 +1,4 @@
-﻿using System;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	public
 	partial
@@ -23,22 +18,39 @@ namespace Утилиты
 			{
 				if (Элемент is Дерево_Байтов)
 				{
-					var Узел = Элемент as Дерево_Байтов;
+					var
+					Узел =
+					Элемент as Дерево_Байтов;
+
+
+
 
 					Длина += Узел.Длина_Массива();
 				}
 				else if (Элемент is byte[])
 				{
-					byte[] Лист = Элемент as byte[];
+					byte[]
+					Лист =
+					Элемент as byte[];
+
+
+
 
 					Длина += Лист.Length;
+				}
+				else
+				{
+					throw
+					new
+					Exception($"Элемент может быть объектом класса Дерево_Байтов или byte[], ничем иным. Тип = {Элемент.GetType().FullName}.");
 				}
 			}
 
 
 
 
-			return Длина;
+			return
+			Длина;
 		}
 	}
 }

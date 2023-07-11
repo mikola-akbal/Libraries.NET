@@ -1,9 +1,4 @@
-﻿using System;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	public
 	partial
@@ -21,7 +16,9 @@ namespace Утилиты
 		{
 			if (Лист == null)
 			{
-				throw new ArgumentNullException("Лист == null");
+				throw
+				new
+				ArgumentNullException("Лист == null");
 			}
 
 
@@ -44,7 +41,9 @@ namespace Утилиты
 		{
 			if (Узел == null)
 			{
-				throw new ArgumentNullException("Узел == null");
+				throw
+				new
+				ArgumentNullException("Узел == null");
 			}
 
 

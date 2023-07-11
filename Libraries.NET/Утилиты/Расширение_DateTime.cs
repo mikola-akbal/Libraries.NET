@@ -1,9 +1,4 @@
-﻿using System;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Расширение DateTime
@@ -28,19 +23,38 @@ namespace Утилиты
 
 
 
-		/// <summary>
-		/// Возвращает "Эпоху Unix" - 00:00:00.0000000 UTC, January 1, 1970
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// UTC
-		/// </remarks>
 		private
 		static
-		readonly
+		DateTime?
+		начало_эпохи_unix_utc =
+		null;
+
+
+
+
+		/// <summary>
+		/// Возвращает начало "Эпохи Unix" UTC - 00:00:00.0000000, January 1, 1970
+		/// </summary>
+		private
+		static
 		DateTime
-		Эпоха_Unix =
-		DateTime.Parse("1970-01-01T00:00:00.0000000Z");
+		Начало_Эпохи_Unix_Utc
+		{
+			get
+			{
+				if (начало_эпохи_unix_utc == null)
+				{
+					начало_эпохи_unix_utc =
+					DateTime.Parse("1970-01-01T00:00:00.0000000Z");
+				}
+
+
+
+
+				return
+				(DateTime)начало_эпохи_unix_utc;
+			}
+		}
 
 
 
@@ -53,15 +67,47 @@ namespace Утилиты
 		Int64
 		Во_Время_Unix(this DateTime DateTime)
 		{
-			// Считаем, что DateTimeKind.Unspecified - это UTC
-
-			if (DateTime.Kind == DateTimeKind.Local)
+			switch (DateTime.Kind)
 			{
-				DateTime = DateTime.ToUniversalTime();
-			}
+				case
+				DateTimeKind.Unspecified:
+					{
+						throw
+						new
+						ArgumentException("DateTime.Kind == DateTimeKind.Unspecified");
+					}
 
-			return
-			(Int64)((DateTime - Эпоха_Unix).TotalSeconds);
+				case
+				DateTimeKind.Utc:
+					{
+						return
+						(Int64)
+						Math.Round
+						((DateTime - Начало_Эпохи_Unix_Utc).TotalSeconds);
+					}
+
+				case
+				DateTimeKind.Local:
+					{
+						DateTime =
+						DateTime.ToUniversalTime();
+
+
+
+
+						return
+						(Int64)
+						Math.Round
+						((DateTime - Начало_Эпохи_Unix_Utc).TotalSeconds);
+					}
+
+				default:
+					{
+						throw
+						new
+						ArgumentException($"Неизвестный DateTime.Kind: {DateTime.Kind}");
+					}
+			}
 		}
 
 
@@ -73,10 +119,10 @@ namespace Утилиты
 		public
 		static
 		DateTime
-		Из_Времени_Unix(Int64 Int64)
+		Из_Времени_Unix_В_DateTime_Utc(Int64 Int64)
 		{
 			return
-			Эпоха_Unix.AddSeconds(Int64);
+			Начало_Эпохи_Unix_Utc.AddSeconds(Int64);
 		}
 	}
 }

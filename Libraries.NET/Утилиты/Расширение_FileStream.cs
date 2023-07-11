@@ -1,10 +1,4 @@
-﻿using System.IO;
-using System.Threading.Tasks;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Расширение FileStream

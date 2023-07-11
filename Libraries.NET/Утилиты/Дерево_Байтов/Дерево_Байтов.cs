@@ -1,9 +1,4 @@
-﻿using System.Collections.Generic;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Дерево байтов
@@ -30,23 +25,30 @@ namespace Утилиты
 		/// <remarks>
 		/// object - это или узел - Дерево_Байтов, или лист - byte[]
 		/// </remarks>
-		private readonly List<object> Список;
+		private
+		readonly
+		List<object>
+		Список;
 
 
 
 
-		public Дерево_Байтов()
+		public
+		Дерево_Байтов()
 		{
-			Список = new List<object>();
+			Список =
+			new List<object>();
 		}
 
 
 
 
 		/// <param name="Начальная_Ёмкость">Начальная ёмкость списка узлов и листьев</param>
-		public Дерево_Байтов(int Начальная_Ёмкость)
+		public
+		Дерево_Байтов(int Начальная_Ёмкость)
 		{
-			Список = new List<object>(capacity: Начальная_Ёмкость);
+			Список =
+			new List<object>(capacity: Начальная_Ёмкость);
 		}
 	}
 }

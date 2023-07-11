@@ -1,8 +1,10 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
-	public static partial class Расширение_String
+	public
+	static
+	partial
+	class
+	Расширение_String
 	{
 		/// <summary>
 		/// Возвращает Количество Вхождений Подстроки в Строку
@@ -12,34 +14,62 @@ namespace Утилиты
 		/// Если Подстрока - пустая строка, возвращает количество символов в строке -
 		/// так, словно бы, пустая подстрока найдена в каждой позиции
 		/// </remarks>
-		/// 
-		/// <returns>
-		/// Количество Вхождений Подстроки в Строку
-		/// </returns>
-		public static int Количество_Вхождений(this String String, string Подстрока)
+		public
+		static
+		int
+		Количество_Вхождений
+		(
+			this String String,
+			string Подстрока
+		)
 		{
 			if (Подстрока == null)
 			{
-				throw new ArgumentNullException("Подстрока не может быть равна null");
+				throw
+				new
+				ArgumentNullException("Подстрока == null");
 			}
 
 
 
 
-			int Количество = 0;
+			int
+			Количество =
+			0;
 
-			int Текущий_Индекс = 0;
+
+
+
+			int
+			Текущий_Индекс =
+			0;
 
 
 
 
 			while (true)
 			{
-				int Индекс_Вхождения = String.IndexOf(Подстрока, Текущий_Индекс);
+				int
+				Индекс_Вхождения =
+				String.IndexOf
+				(
+					value:			Подстрока,
+					startIndex:		Текущий_Индекс
+				);
+
+
+
 
 				if (Индекс_Вхождения == -1)
 				{
 					break;
+				}
+
+				if (Индекс_Вхождения < -1)
+				{
+					throw
+					new
+					Exception($"Индекс_Вхождения ({Индекс_Вхождения}) < -1");
 				}
 
 
@@ -58,7 +88,8 @@ namespace Утилиты
 
 
 
-			return Количество;
+			return
+			Количество;
 		}
 	}
 }
