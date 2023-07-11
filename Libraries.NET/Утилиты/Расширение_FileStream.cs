@@ -55,7 +55,7 @@ namespace Утилиты
 		{
 			FileStream.Write
 			(
-				array:		Буфер,
+				buffer:		Буфер,
 				offset:		0,
 				count:		Буфер.Length
 			);
@@ -107,7 +107,7 @@ namespace Утилиты
 			return
 			FileStream.Read
 			(
-				array:		Буфер,
+				buffer:		Буфер,
 				offset:		0,
 				count:		Буфер.Length
 			);
