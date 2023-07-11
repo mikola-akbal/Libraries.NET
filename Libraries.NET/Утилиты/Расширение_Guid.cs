@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Расширение Guid

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
-
-
-
-
-namespace Сеть
+﻿namespace Сеть
 {
 	public
 	partial

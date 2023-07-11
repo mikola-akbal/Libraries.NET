@@ -1,14 +1,18 @@
-﻿using System;
-
-namespace Потоки
+﻿namespace Потоки
 {
-	public static class Interlocked
+	public
+	static
+	class
+	Interlocked
 	{
 		/// <summary>
 		/// Если Location > Comparand, помещает Value в Location.
 		/// Возвращает изначальное значение Location.
 		/// </summary>
-		public static int CompareExchangeGreater(ref int Location, int Value, int Comparand)
+		public
+		static
+		int
+		CompareExchangeGreater(ref int Location, int Value, int Comparand)
 		{
 			/* Цикл с небольшим количеством итераций
 			 * 
@@ -56,11 +60,17 @@ namespace Потоки
 			return Local;
 		}
 
+
+
+
 		/// <summary>
 		/// Если Location > Comparand, помещает Value в Location.
 		/// Возвращает изначальное значение Location.
 		/// </summary>
-		public static Int64 CompareExchangeGreater(ref Int64 Location, Int64 Value, Int64 Comparand)
+		public
+		static
+		Int64
+		CompareExchangeGreater(ref Int64 Location, Int64 Value, Int64 Comparand)
 		{
 			/* Цикл с небольшим количеством итераций
 			 * 
@@ -108,11 +118,17 @@ namespace Потоки
 			return Local;
 		}
 
+
+
+
 		/// <summary>
 		/// Если Location > Comparand, помещает Value в Location.
 		/// Возвращает изначальное значение Location.
 		/// </summary>
-		public static float CompareExchangeGreater(ref float Location, float Value, float Comparand)
+		public
+		static
+		float
+		CompareExchangeGreater(ref float Location, float Value, float Comparand)
 		{
 			/* Цикл с небольшим количеством итераций
 			 * 
@@ -159,6 +175,9 @@ namespace Потоки
 			*/
 			return Local;
 		}
+
+
+
 
 		/// <summary>
 		/// Если Location > Comparand, помещает Value в Location.

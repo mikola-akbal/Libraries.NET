@@ -1,9 +1,4 @@
-﻿using System.IO;
-
-
-
-
-namespace Утилиты
+﻿namespace Утилиты
 {
 	/// <summary>
 	/// Файл

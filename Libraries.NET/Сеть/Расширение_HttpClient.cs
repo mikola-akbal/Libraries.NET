@@ -1,11 +1,4 @@
-﻿using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
-
-
-
-
-namespace Сеть
+﻿namespace Сеть
 {
 	/// <summary>
 	/// Расширение класса HttpClient

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
-
-
-
-
-namespace Криптография
+﻿namespace Криптография
 {
 	public
 	partial
