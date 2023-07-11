@@ -3,15 +3,18 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.32126.317
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libraries.NET", "Libraries.NET\Libraries.NET.csproj", "{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libraries.NET", "Libraries.NET\Libraries.NET.csproj", "{0F414D4C-05F0-4C5A-ABA3-E95467BD77EE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A9D1464B-315F-4C89-B3B5-79ABF6A529BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F414D4C-05F0-4C5A-ABA3-E95467BD77EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F414D4C-05F0-4C5A-ABA3-E95467BD77EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F414D4C-05F0-4C5A-ABA3-E95467BD77EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F414D4C-05F0-4C5A-ABA3-E95467BD77EE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
