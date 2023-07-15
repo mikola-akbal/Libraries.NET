@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Файл
 	/// </summary>
-	public static class Файл
+	public
+	static
+	class
+	Файл
 	{
 		/// <summary>
 		/// Удаляет Файл, если он существует
@@ -22,7 +25,6 @@
 					File.Delete(Файл);
 				}
 			}
-
 			catch (DirectoryNotFoundException) { }
 			catch (FileNotFoundException) { }
 		}
