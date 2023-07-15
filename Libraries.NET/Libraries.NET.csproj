@@ -17,10 +17,17 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Management" Version="7.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Тест\Тесты\Получить_Данные_Материнской_Платы.cs">
+      <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
 
