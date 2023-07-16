@@ -43,11 +43,36 @@ namespace Libraries.NET
 
 
 
-						foreach (var Объект in Коллекция)
-						{ 
-							foreach (var Свойство in Объект.Properties)
+						Строитель_Строки.Append($"Коллекция.Count = {Коллекция.Count}\r\n\r\n"); // Коллекция.Count = 1
+
+
+
+
+						foreach (var Строка in Коллекция)
+						{
+							Строитель_Строки.Append($"Строка.ClassPath = {Строка.ClassPath}\r\n"); // 
+							Строитель_Строки.Append($"Строка.Properties.Count = {Строка.Properties.Count}\r\n"); // 
+							Строитель_Строки.Append($"Строка.Properties = {Строка.Properties}\r\n"); // 
+							Строитель_Строки.Append($"Строка.Qualifiers.Count = {Строка.Qualifiers.Count}\r\n"); // 
+							Строитель_Строки.Append($"Строка.Qualifiers = {Строка.Qualifiers}\r\n"); // 
+							Строитель_Строки.Append($"Строка.SystemProperties.Count = {Строка.SystemProperties.Count}\r\n"); // 
+							Строитель_Строки.Append($"Строка.SystemProperties = {Строка.SystemProperties}\r\n"); // 
+
+
+
+
+							foreach (var Свойство in Строка.Properties)
 							{
-								Строитель_Строки.Append($"{Свойство.Name} = {Свойство.Value}\r\n");
+								Строитель_Строки.Append($"-----------------------------------\r\n");
+								Строитель_Строки.Append($"Свойство.Name = {Свойство.Name}\r\n");
+								Строитель_Строки.Append($"Свойство.IsArray = {Свойство.IsArray}\r\n");
+								Строитель_Строки.Append($"Свойство.IsLocal = {Свойство.IsLocal}\r\n");
+								Строитель_Строки.Append($"Свойство.Origin = {Свойство.Origin}\r\n");
+								Строитель_Строки.Append($"Свойство.Qualifiers.Count = {Свойство.Qualifiers.Count}\r\n");
+								Строитель_Строки.Append($"Свойство.Qualifiers = {Свойство.Qualifiers}\r\n");
+								Строитель_Строки.Append($"Свойство.Type = {Свойство.Type}\r\n");
+								Строитель_Строки.Append($"Свойство.Value = {Свойство.Value}\r\n");
+								Строитель_Строки.Append($"-----------------------------------\r\n");
 							}
 						}
 
@@ -65,7 +90,8 @@ namespace Libraries.NET
 			}
 			catch (Exception Исключение)
 			{
-				TextBox_Сообщения.Text += $"Исключение:\r\nТип = {Исключение.GetType().FullName}\r\nСообщение = {Исключение.Message}\r\n";
+				TextBox_Сообщения.Text +=
+				$"Исключение:\r\nТип = {Исключение.GetType().FullName}\r\nСообщение = {Исключение.Message}\r\n";
 			}
 		}
 	}

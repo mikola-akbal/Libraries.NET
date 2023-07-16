@@ -1,5 +1,4 @@
 ﻿using System.Management;
-using System.Text;
 
 
 
@@ -150,7 +149,7 @@ namespace Утилиты
 
 
 		/// <summary>
-		/// Получает данные материнское платы
+		/// Получает данные материнской платы
 		/// </summary>
 		private
 		static
@@ -171,30 +170,128 @@ namespace Утилиты
 					Искатель.Get()
 				)
 				{
-					var
-					Строитель_Строки =
-					new StringBuilder();
-
-
-
-
-					foreach (var Объект in Коллекция)
+					if (Коллекция.Count != 1)
 					{
-						foreach (var Свойство in Объект.Properties)
-						{
-							Строитель_Строки.Append($"{Свойство.Name} = {Свойство.Value}\r\n");
-						}
+						throw
+						new
+						Exception($"Должна быть только одна строка - материнская плата только одна. Коллекция.Count = {Коллекция.Count}.");
 					}
 
 
 
 
-					Строитель_Строки.Append("\r\nГотово!\r\n");
+					using (var Перечислитель = Коллекция.GetEnumerator())
+					{
+						if (Перечислитель.MoveNext() == false)
+						{
+							throw
+							new
+							Exception("Перечислитель.MoveNext() == false");
+						}
 
 
 
 
-					TextBox_Сообщения.Text += Строитель_Строки.ToString();
+						var
+						Строка =
+						Перечислитель.Current;
+
+
+
+
+						object
+						Manufacturer =
+						Строка.GetPropertyValue("Manufacturer");
+
+
+
+
+						if (Manufacturer != null)
+						{
+							if ((Manufacturer is String) == false)
+							{
+								throw
+								new
+								Exception("(Manufacturer is String) == false");
+							}
+
+
+
+
+							производитель =
+							Manufacturer as String;
+						}
+						// Manufacturer == null
+						else
+						{
+							производитель =
+							String.Empty;
+						}
+
+
+
+
+						object
+						Product =
+						Строка.GetPropertyValue("Product");
+
+
+
+
+						if (Product != null)
+						{
+							if ((Product is String) == false)
+							{
+								throw
+								new
+								Exception("(Product is String) == false");
+							}
+
+
+
+
+							продукт =
+							Product as String;
+						}
+						// Product == null
+						else
+						{
+							продукт =
+							String.Empty;
+						}
+
+
+
+
+						object
+						SerialNumber =
+						Строка.GetPropertyValue("SerialNumber");
+
+
+
+
+						if (SerialNumber != null)
+						{
+							if ((SerialNumber is String) == false)
+							{
+								throw
+								new
+								Exception("(SerialNumber is String) == false");
+							}
+
+
+
+
+							серийный_номер =
+							SerialNumber as String;
+						}
+						// SerialNumber == null
+						else
+						{
+							серийный_номер =
+							String.Empty;
+						}
+					}
 				}
 			}
 		}

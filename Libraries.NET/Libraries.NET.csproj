@@ -26,6 +26,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Update="Тест\Тесты\Проверить_Класс_Материнская_Плата.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Тест\Тесты\Получить_Данные_Материнской_Платы.cs">
       <SubType>Form</SubType>
     </Compile>
