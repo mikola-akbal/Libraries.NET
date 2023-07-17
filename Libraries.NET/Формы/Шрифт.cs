@@ -35,8 +35,7 @@
 						familyName:		"Courier New",
 						emSize:			11.25F,
 						style:			FontStyle.Bold,
-						unit:			GraphicsUnit.Point,
-						gdiCharSet:		((byte)(204))
+						unit:			GraphicsUnit.Point
 					);
 				}
 
