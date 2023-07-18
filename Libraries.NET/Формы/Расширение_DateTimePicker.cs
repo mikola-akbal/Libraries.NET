@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Расширение DateTimePicker
 	/// </summary>
-	public static class Расширение_DateTimePicker
+	public
+	static
+	class
+	Расширение_DateTimePicker
 	{
 		/// <summary>
 		/// Возвращает значение DateTimePicker
@@ -12,15 +15,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static DateTime Значение(this DateTimePicker DateTimePicker)
+		public
+		static
+		DateTime
+		Значение(this DateTimePicker DateTimePicker)
 		{
 			if (DateTimePicker.InvokeRequired)
 			{
-				return (DateTime)DateTimePicker.Invoke(new Func<DateTime>(() => DateTimePicker.Value));
+				return
+				(DateTime)DateTimePicker.Invoke(new Func<DateTime>(() => DateTimePicker.Value));
 			}
 			else
 			{
-				return DateTimePicker.Value;
+				return
+				DateTimePicker.Value;
 			}
 		}
 
@@ -34,7 +42,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Значение(this DateTimePicker DateTimePicker, DateTime Значение)
+		public
+		static
+		void
+		Значение
+		(
+			this DateTimePicker DateTimePicker,
+			DateTime Значение
+		)
 		{
 			if (DateTimePicker.InvokeRequired)
 			{

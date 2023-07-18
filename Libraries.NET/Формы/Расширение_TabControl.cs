@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Расширение TabControl
 	/// </summary>
-	public static class Расширение_TabControl
+	public
+	static
+	class
+	Расширение_TabControl
 	{
 		/// <summary>
 		/// Возвращает текущую выбранную Закладку
@@ -12,15 +15,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static TabPage Выбранная_Закладка(this TabControl TabControl)
+		public
+		static
+		TabPage
+		Выбранная_Закладка(this TabControl TabControl)
 		{
 			if (TabControl.InvokeRequired)
 			{
-				return (TabPage)TabControl.Invoke(new Func<TabPage>(() => TabControl.SelectedTab));
+				return
+				(TabPage)TabControl.Invoke(new Func<TabPage>(() => TabControl.SelectedTab));
 			}
 			else
 			{
-				return TabControl.SelectedTab;
+				return
+				TabControl.SelectedTab;
 			}
 		}
 
@@ -34,7 +42,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Выбранная_Закладка(this TabControl TabControl, TabPage Закладка)
+		public
+		static
+		void
+		Выбранная_Закладка
+		(
+			this TabControl TabControl,
+			TabPage Закладка
+		)
 		{
 			if (TabControl.InvokeRequired)
 			{
@@ -56,7 +71,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Удалить(this TabControl TabControl, TabPage Закладка)
+		public
+		static
+		void
+		Удалить
+		(
+			this TabControl TabControl,
+			TabPage Закладка
+		)
 		{
 			if (TabControl.InvokeRequired)
 			{
@@ -78,7 +100,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Добавить(this TabControl TabControl, TabPage Закладка)
+		public
+		static
+		void
+		Добавить
+		(
+			this TabControl TabControl,
+			TabPage Закладка
+		)
 		{
 			if (TabControl.InvokeRequired)
 			{

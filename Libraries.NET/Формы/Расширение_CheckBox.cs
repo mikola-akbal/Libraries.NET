@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Расширение CheckBox
 	/// </summary>
-	public static class Расширение_CheckBox
+	public
+	static
+	class
+	Расширение_CheckBox
 	{
 		/// <summary>
 		/// Возвращает значение, указывающее установлен ли CheckBox
@@ -19,11 +22,13 @@
 		{
 			if (CheckBox.InvokeRequired)
 			{
-				return (bool)CheckBox.Invoke(new Func<bool>(() => CheckBox.Checked));
+				return
+				(bool)CheckBox.Invoke(new Func<bool>(() => CheckBox.Checked));
 			}
 			else
 			{
-				return CheckBox.Checked;
+				return
+				CheckBox.Checked;
 			}
 		}
 

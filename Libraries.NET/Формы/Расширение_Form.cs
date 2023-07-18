@@ -3,12 +3,18 @@
 	/// <summary>
 	/// Расширение Form
 	/// </summary>
-	public static class Расширение_Form
+	public
+	static
+	class
+	Расширение_Form
 	{
 		/// <summary>
 		/// Создаёт Окно Windows Текущим Потоком
 		/// </summary>
-		public static void Создать_Окно_Windows(this Form Form)
+		public
+		static
+		void
+		Создать_Окно_Windows(this Form Form)
 		{
 			// Это обращение к Handle создаёт окно Windows в текущем потоке и возвращает его дескриптор
 			// 
@@ -33,7 +39,10 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Закрыть(this Form Form)
+		public
+		static
+		void
+		Закрыть(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
@@ -55,15 +64,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static DialogResult Отобразить_Диалог(this Form Form)
+		public
+		static
+		DialogResult
+		Отобразить_Диалог(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
-				return (DialogResult)Form.Invoke(new Func<DialogResult>(() => Form.ShowDialog()));
+				return
+				(DialogResult)Form.Invoke(new Func<DialogResult>(() => Form.ShowDialog()));
 			}
 			else
 			{
-				return Form.ShowDialog();
+				return
+				Form.ShowDialog();
 			}
 		}
 
@@ -77,15 +91,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static FormWindowState Состояние_Окна(this Form Form)
+		public
+		static
+		FormWindowState
+		Состояние_Окна(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
-				return (FormWindowState)Form.Invoke(new Func<FormWindowState>(() => Form.WindowState));
+				return
+				(FormWindowState)Form.Invoke(new Func<FormWindowState>(() => Form.WindowState));
 			}
 			else
 			{
-				return Form.WindowState;
+				return
+				Form.WindowState;
 			}
 		}
 
@@ -99,7 +118,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Состояние_Окна(this Form Form, FormWindowState Состояние)
+		public
+		static
+		void
+		Состояние_Окна
+		(
+			this Form Form,
+			FormWindowState Состояние
+		)
 		{
 			if (Form.InvokeRequired)
 			{

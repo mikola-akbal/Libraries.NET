@@ -8,7 +8,10 @@ namespace Формы
 	/// <summary>
 	/// Расширение Control
 	/// </summary>
-	public static class Расширение_Control
+	public
+	static
+	class
+	Расширение_Control
 	{
 		/// <summary>
 		/// Отображает Элемент Управления
@@ -17,7 +20,10 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Отобразить(this Control Control)
+		public
+		static
+		void
+		Отобразить(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -39,7 +45,10 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Поместить_На_Передний_План(this Control Control)
+		public
+		static
+		void
+		Поместить_На_Передний_План(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -61,15 +70,20 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static string Текст(this Control Control)
+		public
+		static
+		string
+		Текст(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				return (string)Control.Invoke(new Func<string>(() => Control.Text));
+				return
+				(string)Control.Invoke(new Func<string>(() => Control.Text));
 			}
 			else
 			{
-				return Control.Text;
+				return
+				Control.Text;
 			}
 		}
 
@@ -83,7 +97,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Текст(this Control Control, string Текст)
+		public
+		static
+		void
+		Текст
+		(
+			this Control Control,
+			string Текст
+		)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -105,15 +126,20 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static bool Доступность(this Control Control)
+		public
+		static
+		bool
+		Доступность(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				return (bool)Control.Invoke(new Func<bool>(() => Control.Enabled));
+				return
+				(bool)Control.Invoke(new Func<bool>(() => Control.Enabled));
 			}
 			else
 			{
-				return Control.Enabled;
+				return
+				Control.Enabled;
 			}
 		}
 
@@ -127,7 +153,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Доступность(this Control Control, bool Доступность)
+		public
+		static
+		void
+		Доступность
+		(
+			this Control Control,
+			bool Доступность
+		)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -149,15 +182,20 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static bool Видимость(this Control Control)
+		public
+		static
+		bool
+		Видимость(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				return (bool)Control.Invoke(new Func<bool>(() => Control.Visible));
+				return
+				(bool)Control.Invoke(new Func<bool>(() => Control.Visible));
 			}
 			else
 			{
-				return Control.Visible;
+				return
+				Control.Visible;
 			}
 		}
 
@@ -171,7 +209,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Видимость(this Control Control, bool Видимость)
+		public
+		static
+		void
+		Видимость
+		(
+			this Control Control,
+			bool Видимость
+		)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -193,15 +238,20 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static Image Фоновое_Изображение(this Control Control)
+		public
+		static
+		Image
+		Фоновое_Изображение(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				return (Image)Control.Invoke(new Func<Image>(() => Control.BackgroundImage));
+				return
+				(Image)Control.Invoke(new Func<Image>(() => Control.BackgroundImage));
 			}
 			else
 			{
-				return Control.BackgroundImage;
+				return
+				Control.BackgroundImage;
 			}
 		}
 
@@ -215,7 +265,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Фоновое_Изображение(this Control Control, Image Фоновое_Изображение)
+		public
+		static
+		void
+		Фоновое_Изображение
+		(
+			this Control Control,
+			Image Фоновое_Изображение
+		)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -234,12 +291,19 @@ namespace Формы
 		/// Создаёт из байтового массива изображение.
 		/// Если Байтовый_Массив равен null, возвращает null.
 		/// </summary>
-		private static Image Создать_Изображение_Из_Байтового_Массива(byte[] Байтовый_Массив)
+		private
+		static
+		Image
+		Создать_Изображение_Из_Байтового_Массива(byte[] Байтовый_Массив)
 		{
 			if (Байтовый_Массив == null)
 			{
-				return null;
+				return
+				null;
 			}
+
+
+
 
 			/// Внимание! У этого потока нельзя вызывать Dispose()
 			/// Ссылка на этот поток содержится в создаваемом изображении
@@ -247,7 +311,11 @@ namespace Формы
 			/// ExternalException: В GDI+ возникла ошибка общего вида.
 			var Поток_В_Памяти = new MemoryStream(Байтовый_Массив);
 
-			return Image.FromStream(Поток_В_Памяти);
+
+
+
+			return
+			Image.FromStream(Поток_В_Памяти);
 		}
 
 
@@ -260,9 +328,21 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Фоновое_Изображение(this Control Control, byte[] Фоновое_Изображение)
+		public
+		static
+		void
+		Фоновое_Изображение
+		(
+			this Control Control,
+			byte[] Фоновое_Изображение
+		)
 		{
-			Image Изображение = Создать_Изображение_Из_Байтового_Массива(Фоновое_Изображение);
+			Image
+			Изображение =
+			Создать_Изображение_Из_Байтового_Массива(Фоновое_Изображение);
+
+
+
 
 			if (Control.InvokeRequired)
 			{
@@ -284,15 +364,20 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static bool Установить_Фокус(this Control Control)
+		public
+		static
+		bool
+		Установить_Фокус(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				return (bool)Control.Invoke(new Func<bool>(() => Control.Focus()));
+				return
+				(bool)Control.Invoke(new Func<bool>(() => Control.Focus()));
 			}
 			else
 			{
-				return Control.Focus();
+				return
+				Control.Focus();
 			}
 		}
 
@@ -302,7 +387,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов потоком, которому принадлежит Элемент Управления
 		/// </remarks>
-		private static void установить_подсказку(Control Control, string Подсказка)
+		private
+		static
+		void
+		установить_подсказку
+		(
+			Control Control,
+			string Подсказка
+		)
 		{
 			var Tool_Tip = new ToolTip();
 
@@ -317,6 +409,9 @@ namespace Формы
 			Tool_Tip.SetToolTip(Control, Подсказка);
 		}
 
+
+
+
 		/// <summary>
 		/// Устанавливает Подсказку
 		/// </summary>
@@ -324,7 +419,14 @@ namespace Формы
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Установить_Подсказку(this Control Control, string Подсказка)
+		public
+		static
+		void
+		Установить_Подсказку
+		(
+			this Control Control,
+			string Подсказка
+		)
 		{
 			if (Control.InvokeRequired)
 			{

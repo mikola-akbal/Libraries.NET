@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Расширение RadioButton
 	/// </summary>
-	public static class Расширение_RadioButton
+	public
+	static
+	class
+	Расширение_RadioButton
 	{
 		/// <summary>
 		/// Возвращает значение, указывающее выбран ли RadioButton
@@ -12,15 +15,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static bool Выбранность(this RadioButton RadioButton)
+		public
+		static
+		bool
+		Выбранность(this RadioButton RadioButton)
 		{
 			if (RadioButton.InvokeRequired)
 			{
-				return (bool)RadioButton.Invoke(new Func<bool>(() => RadioButton.Checked));
+				return
+				(bool)RadioButton.Invoke(new Func<bool>(() => RadioButton.Checked));
 			}
 			else
 			{
-				return RadioButton.Checked;
+				return
+				RadioButton.Checked;
 			}
 		}
 
@@ -34,7 +42,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Выбранность(this RadioButton RadioButton, bool Выбранность)
+		public
+		static
+		void
+		Выбранность
+		(
+			this RadioButton RadioButton,
+			bool Выбранность
+		)
 		{
 			if (RadioButton.InvokeRequired)
 			{

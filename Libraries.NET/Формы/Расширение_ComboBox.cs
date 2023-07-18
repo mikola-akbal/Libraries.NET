@@ -3,7 +3,10 @@
 	/// <summary>
 	/// Расширение ComboBox
 	/// </summary>
-	public static class Расширение_ComboBox
+	public
+	static
+	class
+	Расширение_ComboBox
 	{
 		/// <summary>
 		/// Возвращает выбранный элемент ComboBox-а
@@ -12,15 +15,20 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static object Выбранный_Элемент(this ComboBox ComboBox)
+		public
+		static
+		object
+		Выбранный_Элемент(this ComboBox ComboBox)
 		{
 			if (ComboBox.InvokeRequired)
 			{
-				return ComboBox.Invoke(new Func<object>(() => ComboBox.SelectedItem));
+				return
+				ComboBox.Invoke(new Func<object>(() => ComboBox.SelectedItem));
 			}
 			else
 			{
-				return ComboBox.SelectedItem;
+				return
+				ComboBox.SelectedItem;
 			}
 		}
 
@@ -34,7 +42,14 @@
 		/// <remarks>
 		/// Вызов любым потоком
 		/// </remarks>
-		public static void Выбранный_Элемент(this ComboBox ComboBox, object Элемент)
+		public
+		static
+		void
+		Выбранный_Элемент
+		(
+			this ComboBox ComboBox,
+			object Элемент
+		)
 		{
 			if (ComboBox.InvokeRequired)
 			{
