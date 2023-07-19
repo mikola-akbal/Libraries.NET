@@ -1,5 +1,4 @@
 ﻿using System.Security.Cryptography;
-using Утилиты;
 
 
 
@@ -182,19 +181,71 @@ namespace Криптография
 
 
 		/// <summary>
+		/// Возвращает хэш-функцию, которая формирует хэш с указанной длиной
+		/// </summary>
+		private
+		static
+		HashAlgorithmName
+		Хэш_Функция(int Длина_Хэша_В_Байтах)
+		{
+			switch(Длина_Хэша_В_Байтах)
+			{
+				// MD5 - 128 бит - 16 байт
+				case 16:
+					{
+						return
+						HashAlgorithmName.MD5;
+					}
+
+				// SHA1 - 160 бит - 20 байт
+				case 20:
+					{
+						return
+						HashAlgorithmName.SHA1;
+					}
+
+				// SHA256 - 256 бит - 32 байта
+				case 32:
+					{
+						return
+						HashAlgorithmName.SHA256;
+					}
+
+				// SHA384 - 384 бита - 48 байт
+				case 48:
+					{
+						return
+						HashAlgorithmName.SHA384;
+					}
+
+				// SHA512 - 512 бит - 64 байта
+				case 64:
+					{
+						return
+						HashAlgorithmName.SHA512;
+					}
+
+				default:
+					{
+						throw
+						new
+						Exception($"Неизвестная длина хэша. Длина_Хэша_В_Байтах = {Длина_Хэша_В_Байтах}.");
+					}
+			}
+		}
+
+
+
+
+		/// <summary>
 		/// Подписывает хэш с помощью закрытого ключа.
 		/// Возвращает подпись.
 		/// </summary>
 		/// 
 		/// <param name="Хэш">Хэш</param>
-		/// <param name="Хэш_Функция">Хэш-функция, которая использовалась для создания хэша</param>
 		public
 		byte[]
-		Подписать_Хэш
-		(
-			byte[] Хэш,
-			HashAlgorithmName Хэш_Функция
-		)
+		Подписать_Хэш(byte[] Хэш)
 		{
 			if (Хэш == null)
 			{
@@ -202,6 +253,13 @@ namespace Криптография
 				new
 				ArgumentNullException("Хэш == null");
 			}
+
+
+
+
+			var
+			Хэш_Функция =
+			RSA.Хэш_Функция(Хэш.Length);
 
 
 
@@ -224,14 +282,12 @@ namespace Криптография
 		/// </summary>
 		/// 
 		/// <param name="Хэш">Хэш</param>
-		/// <param name="Хэш_Функция">Хэш-функция, которая использовалась для создания хэша</param>
 		/// <param name="Подпись">Подпись</param>
 		public
 		bool
 		Проверить_Подпись_Хэша
 		(
 			byte[] Хэш,
-			HashAlgorithmName Хэш_Функция,
 			byte[] Подпись
 		)
 		{
@@ -248,6 +304,13 @@ namespace Криптография
 				new
 				ArgumentNullException("Подпись == null");
 			}
+
+
+
+
+			var
+			Хэш_Функция =
+			RSA.Хэш_Функция(Хэш.Length);
 
 
 
