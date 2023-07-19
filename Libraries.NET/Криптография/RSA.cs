@@ -1,4 +1,5 @@
 ﻿using System.Security.Cryptography;
+using Утилиты;
 
 
 
@@ -112,7 +113,7 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Зашифровать данные.
+		/// Шифрует данные с помощью открытого ключа.
 		/// Возвращает зашифрованные данные.
 		/// </summary>
 		/// 
@@ -121,6 +122,13 @@ namespace Криптография
 		byte[]
 		Зашифровать(byte[] Данные)
 		{
+			if (Данные == null)
+			{
+				throw
+				new
+				ArgumentNullException("Данные == null");
+			}
+
 			if (Данные.Length > Максимальная_Длина_Шифруемых_Данных)
 			{
 				throw
@@ -143,7 +151,7 @@ namespace Криптография
 
 
 		/// <summary>
-		/// Дешифровать данные.
+		/// Дешифрует данные с помощью закрытого ключа.
 		/// Возвращает дешифрованные данные.
 		/// </summary>
 		/// 
@@ -152,11 +160,105 @@ namespace Криптография
 		byte[]
 		Дешифровать(byte[] Данные)
 		{
+			if (Данные == null)
+			{
+				throw
+				new
+				ArgumentNullException("Данные == null");
+			}
+
+
+
+
 			return
 			Системный_RSA.Decrypt
 			(
 				data:		Данные,
 				padding:	RSAEncryptionPadding.OaepSHA256
+			);
+		}
+
+
+
+
+		/// <summary>
+		/// Подписывает хэш с помощью закрытого ключа.
+		/// Возвращает подпись.
+		/// </summary>
+		/// 
+		/// <param name="Хэш">Хэш</param>
+		/// <param name="Хэш_Функция">Хэш-функция, которая использовалась для создания хэша</param>
+		public
+		byte[]
+		Подписать_Хэш
+		(
+			byte[] Хэш,
+			HashAlgorithmName Хэш_Функция
+		)
+		{
+			if (Хэш == null)
+			{
+				throw
+				new
+				ArgumentNullException("Хэш == null");
+			}
+
+
+
+
+			return
+			Системный_RSA.SignHash
+			(
+				hash:				Хэш,
+				hashAlgorithm:		Хэш_Функция,
+				padding:			RSASignaturePadding.Pss
+			);
+		}
+
+
+
+
+		/// <summary>
+		/// Проверяет подпись хэша с помощью открытого ключа.
+		/// Возвращает bool - действительна ли подпись.
+		/// </summary>
+		/// 
+		/// <param name="Хэш">Хэш</param>
+		/// <param name="Хэш_Функция">Хэш-функция, которая использовалась для создания хэша</param>
+		/// <param name="Подпись">Подпись</param>
+		public
+		bool
+		Проверить_Подпись_Хэша
+		(
+			byte[] Хэш,
+			HashAlgorithmName Хэш_Функция,
+			byte[] Подпись
+		)
+		{
+			if (Хэш == null)
+			{
+				throw
+				new
+				ArgumentNullException("Хэш == null");
+			}
+
+			if (Подпись == null)
+			{
+				throw
+				new
+				ArgumentNullException("Подпись == null");
+			}
+
+
+
+
+			return
+			Системный_RSA.VerifyHash
+			(
+				hash:				Хэш,
+				signature:			Подпись,
+				hashAlgorithm:		Хэш_Функция,
+				padding:			RSASignaturePadding.Pss
 			);
 		}
 
