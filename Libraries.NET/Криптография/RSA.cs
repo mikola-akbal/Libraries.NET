@@ -56,7 +56,8 @@ namespace Криптография
 		{
 			get
 			{
-				return Системный_RSA.KeySize / 8 - (2 + 2 * 32);
+				return
+				Системный_RSA.KeySize / 8 - (2 + 2 * 32);
 			}
 		}
 
@@ -71,7 +72,8 @@ namespace Криптография
 		public
 		RSA(int Длина_Модуля_В_Битах)
 		{
-			Системный_RSA = System.Security.Cryptography.RSA.Create(Длина_Модуля_В_Битах);
+			Системный_RSA =
+			System.Security.Cryptography.RSA.Create(Длина_Модуля_В_Битах);
 		}
 
 
@@ -85,7 +87,8 @@ namespace Криптография
 		public
 		RSA(RSAParameters RSA_Ключи)
 		{
-			Системный_RSA = System.Security.Cryptography.RSA.Create(RSA_Ключи);
+			Системный_RSA =
+			System.Security.Cryptography.RSA.Create(RSA_Ключи);
 		}
 
 
@@ -101,7 +104,8 @@ namespace Криптография
 		RSAParameters
 		Экспортировать_Ключи(bool Включая_Секретные_Ключи)
 		{
-			return Системный_RSA.ExportParameters(Включая_Секретные_Ключи);
+			return
+			Системный_RSA.ExportParameters(Включая_Секретные_Ключи);
 		}
 
 
@@ -119,10 +123,20 @@ namespace Криптография
 		{
 			if (Данные.Length > Максимальная_Длина_Шифруемых_Данных)
 			{
-				throw new CryptographicException($"Длина данных ({Данные.Length}) превышает максимально допустимую ({Максимальная_Длина_Шифруемых_Данных}) при выбранной схеме шифрования");
+				throw
+				new
+				CryptographicException($"Длина данных ({Данные.Length}) превышает максимально допустимую ({Максимальная_Длина_Шифруемых_Данных}) при выбранной схеме шифрования");
 			}
 
-			return Системный_RSA.Encrypt(Данные, RSAEncryptionPadding.OaepSHA256);
+
+
+
+			return
+			Системный_RSA.Encrypt
+			(
+				data:		Данные,
+				padding:	RSAEncryptionPadding.OaepSHA256
+			);
 		}
 
 
@@ -138,7 +152,12 @@ namespace Криптография
 		byte[]
 		Дешифровать(byte[] Данные)
 		{
-			return Системный_RSA.Decrypt(Данные, RSAEncryptionPadding.OaepSHA256);
+			return
+			Системный_RSA.Decrypt
+			(
+				data:		Данные,
+				padding:	RSAEncryptionPadding.OaepSHA256
+			);
 		}
 
 
