@@ -1,10 +1,8 @@
 ﻿namespace Утилиты
 {
-	/// <summary>
-	/// Файл
-	/// </summary>
 	public
 	static
+	partial
 	class
 	Файл
 	{
@@ -12,7 +10,7 @@
 		/// Удаляет файл, если он существует
 		/// </summary>
 		/// 
-		/// <param name="Путь">Путь к Файлу</param>
+		/// <param name="Путь">Путь к файлу</param>
 		public
 		static
 		void
