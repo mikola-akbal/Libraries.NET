@@ -9,21 +9,18 @@
 	Файл
 	{
 		/// <summary>
-		/// Удаляет Файл, если он существует
+		/// Удаляет файл, если он существует
 		/// </summary>
 		/// 
-		/// <param name="Файл">Путь к Файлу</param>
+		/// <param name="Путь">Путь к Файлу</param>
 		public
 		static
 		void
-		Удалить_Если_Существует(string Файл)
+		Удалить_Если_Существует(string Путь)
 		{
 			try
 			{
-				if (File.Exists(Файл))
-				{
-					File.Delete(Файл);
-				}
+				File.Delete(Путь);
 			}
 			catch (DirectoryNotFoundException) { }
 			catch (FileNotFoundException) { }
