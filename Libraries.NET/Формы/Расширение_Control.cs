@@ -1,9 +1,4 @@
-﻿using System.Drawing;
-
-
-
-
-namespace Формы
+﻿namespace Формы
 {
 	/// <summary>
 	/// Расширение Control
@@ -14,20 +9,24 @@ namespace Формы
 	Расширение_Control
 	{
 		/// <summary>
-		/// Отображает Элемент Управления
+		/// Вызывает Show() из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Отобразить(this Control Control)
+		Show_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.Show()));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.Show()
+					)
+				);
 			}
 			else
 			{
@@ -39,20 +38,24 @@ namespace Формы
 
 
 		/// <summary>
-		/// Помещает Элемент Управления в начало Z-порядка
+		/// Вызывает BringToFront() из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Поместить_На_Передний_План(this Control Control)
+		BringToFront_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.BringToFront()));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.BringToFront()
+					)
+				);
 			}
 			else
 			{
@@ -64,21 +67,26 @@ namespace Формы
 
 
 		/// <summary>
-		/// Возвращает Текст, связанный с Элементом Управления
+		/// Получает свойство Text из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		string
-		Текст(this Control Control)
+		Получить_Text_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
 				return
-				(string)Control.Invoke(new Func<string>(() => Control.Text));
+				(string)
+				Control.Invoke
+				(
+					new Func<string>
+					(
+						()
+						=>
+						Control.Text
+					)
+				);
 			}
 			else
 			{
@@ -91,16 +99,12 @@ namespace Формы
 
 
 		/// <summary>
-		/// Задаёт Текст, связанный с Элементом Управления
+		/// Устанавливает свойство Text из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Текст
+		Установить_Text_Любой_Поток
 		(
 			this Control Control,
 			string Текст
@@ -108,11 +112,21 @@ namespace Формы
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.Text = Текст));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.Text =
+						Текст
+					)
+				);
 			}
 			else
 			{
-				Control.Text = Текст;
+				Control.Text =
+				Текст;
 			}
 		}
 
@@ -120,21 +134,26 @@ namespace Формы
 
 
 		/// <summary>
-		/// Возвращает значение, указывающее может ли Элемент Управления отвечать на действия пользователя
+		/// Получает свойство Enabled из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		bool
-		Доступность(this Control Control)
+		Получить_Enabled_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
 				return
-				(bool)Control.Invoke(new Func<bool>(() => Control.Enabled));
+				(bool)
+				Control.Invoke
+				(
+					new Func<bool>
+					(
+						()
+						=>
+						Control.Enabled
+					)
+				);
 			}
 			else
 			{
@@ -147,16 +166,12 @@ namespace Формы
 
 
 		/// <summary>
-		/// Задаёт значение, указывающее может ли Элемент Управления отвечать на действия пользователя
+		/// Устанавливает свойство Enabled из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Доступность
+		Установить_Enabled_Любой_Поток
 		(
 			this Control Control,
 			bool Доступность
@@ -164,11 +179,21 @@ namespace Формы
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.Enabled = Доступность));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.Enabled =
+						Доступность
+					)
+				);
 			}
 			else
 			{
-				Control.Enabled = Доступность;
+				Control.Enabled =
+				Доступность;
 			}
 		}
 
@@ -176,21 +201,26 @@ namespace Формы
 
 
 		/// <summary>
-		/// Возвращает значение, указывающее отображается ли Элемент Управления и все его дочерние элементы
+		/// Получает свойство Visible из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		bool
-		Видимость(this Control Control)
+		Получить_Visible_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
 				return
-				(bool)Control.Invoke(new Func<bool>(() => Control.Visible));
+				(bool)
+				Control.Invoke
+				(
+					new Func<bool>
+					(
+						()
+						=>
+						Control.Visible
+					)
+				);
 			}
 			else
 			{
@@ -203,16 +233,12 @@ namespace Формы
 
 
 		/// <summary>
-		/// Задаёт значение, указывающее отображается ли Элемент Управления и все его дочерние элементы
+		/// Устанавливает свойство Visible из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Видимость
+		Установить_Visible_Любой_Поток
 		(
 			this Control Control,
 			bool Видимость
@@ -220,11 +246,21 @@ namespace Формы
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.Visible = Видимость));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.Visible =
+						Видимость
+					)
+				);
 			}
 			else
 			{
-				Control.Visible = Видимость;
+				Control.Visible =
+				Видимость;
 			}
 		}
 
@@ -232,21 +268,26 @@ namespace Формы
 
 
 		/// <summary>
-		/// Возвращает Фоновое Изображение, отображаемое на Элементе Управления
+		/// Получает свойство BackgroundImage из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		Image
-		Фоновое_Изображение(this Control Control)
+		Получить_BackgroundImage_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
 				return
-				(Image)Control.Invoke(new Func<Image>(() => Control.BackgroundImage));
+				(Image)
+				Control.Invoke
+				(
+					new Func<Image>
+					(
+						()
+						=>
+						Control.BackgroundImage
+					)
+				);
 			}
 			else
 			{
@@ -259,16 +300,12 @@ namespace Формы
 
 
 		/// <summary>
-		/// Задаёт Фоновое Изображение, отображаемое на Элементе Управления
+		/// Устанавливает свойство BackgroundImage из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Фоновое_Изображение
+		Установить_BackgroundImage_Любой_Поток
 		(
 			this Control Control,
 			Image Фоновое_Изображение
@@ -276,11 +313,21 @@ namespace Формы
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.BackgroundImage = Фоновое_Изображение));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.BackgroundImage =
+						Фоновое_Изображение
+					)
+				);
 			}
 			else
 			{
-				Control.BackgroundImage = Фоновое_Изображение;
+				Control.BackgroundImage =
+				Фоновое_Изображение;
 			}
 		}
 
@@ -309,7 +356,9 @@ namespace Формы
 			/// Ссылка на этот поток содержится в создаваемом изображении
 			/// Если вызвать Dispose(), а впоследствии будет вызываться Image.Save(), будут возникать исключения:
 			/// ExternalException: В GDI+ возникла ошибка общего вида.
-			var Поток_В_Памяти = new MemoryStream(Байтовый_Массив);
+			var
+			Поток_В_Памяти =
+			new MemoryStream(Байтовый_Массив);
 
 
 
@@ -322,16 +371,13 @@ namespace Формы
 
 
 		/// <summary>
-		/// Задаёт Фоновое Изображение, отображаемое на Элементе Управления
+		/// Создаёт из байтового массива изображение и
+		/// устанавливает свойство BackgroundImage из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Фоновое_Изображение
+		Установить_BackgroundImage_Любой_Поток
 		(
 			this Control Control,
 			byte[] Фоновое_Изображение
@@ -346,11 +392,21 @@ namespace Формы
 
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => Control.BackgroundImage = Изображение));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Control.BackgroundImage =
+						Изображение
+					)
+				);
 			}
 			else
 			{
-				Control.BackgroundImage = Изображение;
+				Control.BackgroundImage =
+				Изображение;
 			}
 		}
 
@@ -358,21 +414,26 @@ namespace Формы
 
 
 		/// <summary>
-		/// Устанавливает фокус ввода на Элемент Управления
+		/// Вызывает Focus() из любого потока
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		bool
-		Установить_Фокус(this Control Control)
+		Focus_Любой_Поток(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
 				return
-				(bool)Control.Invoke(new Func<bool>(() => Control.Focus()));
+				(bool)
+				Control.Invoke
+				(
+					new Func<bool>
+					(
+						()
+						=>
+						Control.Focus()
+					)
+				);
 			}
 			else
 			{
@@ -413,16 +474,16 @@ namespace Формы
 
 
 		/// <summary>
-		/// Устанавливает Подсказку
+		/// Устанавливает подсказку из любого потока
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Вызов любым потоком
+		/// Вероятно, следует доделать
 		/// </remarks>
 		public
 		static
 		void
-		Установить_Подсказку
+		Установить_Подсказку_Любой_Поток
 		(
 			this Control Control,
 			string Подсказка
@@ -430,7 +491,15 @@ namespace Формы
 		{
 			if (Control.InvokeRequired)
 			{
-				Control.Invoke(new Action(() => установить_подсказку(Control, Подсказка)));
+				Control.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						установить_подсказку(Control, Подсказка)
+					)
+				);
 			}
 			else
 			{
