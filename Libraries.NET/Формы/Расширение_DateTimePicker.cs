@@ -9,21 +9,26 @@
 	Расширение_DateTimePicker
 	{
 		/// <summary>
-		/// Возвращает значение DateTimePicker
+		/// Получает свойство Value потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		DateTime
-		Значение(this DateTimePicker DateTimePicker)
+		Получить_Свойство_Value_Потоком_Которому_Принадлежит_Элемент_Управления(this DateTimePicker DateTimePicker)
 		{
 			if (DateTimePicker.InvokeRequired)
 			{
 				return
-				(DateTime)DateTimePicker.Invoke(new Func<DateTime>(() => DateTimePicker.Value));
+				(DateTime)
+				DateTimePicker.Invoke
+				(
+					new Func<DateTime>
+					(
+						()
+						=>
+						DateTimePicker.Value
+					)
+				);
 			}
 			else
 			{
@@ -36,16 +41,12 @@
 
 
 		/// <summary>
-		/// Задаёт значение DateTimePicker
+		/// Устанавливает свойство Value потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Значение
+		Установить_Свойство_Value_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this DateTimePicker DateTimePicker,
 			DateTime Значение
@@ -53,11 +54,21 @@
 		{
 			if (DateTimePicker.InvokeRequired)
 			{
-				DateTimePicker.Invoke(new Action(() => DateTimePicker.Value = Значение));
+				DateTimePicker.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						DateTimePicker.Value =
+						Значение
+					)
+				);
 			}
 			else
 			{
-				DateTimePicker.Value = Значение;
+				DateTimePicker.Value =
+				Значение;
 			}
 		}
 	}

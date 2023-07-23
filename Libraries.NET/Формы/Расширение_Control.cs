@@ -9,12 +9,12 @@
 	Расширение_Control
 	{
 		/// <summary>
-		/// Вызывает Show() из любого потока
+		/// Вызывает Show() потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Show_Любой_Поток(this Control Control)
+		Вызвать_Show_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -38,12 +38,12 @@
 
 
 		/// <summary>
-		/// Вызывает BringToFront() из любого потока
+		/// Вызывает BringToFront() потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		BringToFront_Любой_Поток(this Control Control)
+		Вызвать_BringToFront_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -67,12 +67,12 @@
 
 
 		/// <summary>
-		/// Получает свойство Text из любого потока
+		/// Получает свойство Text потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		string
-		Получить_Text_Любой_Поток(this Control Control)
+		Получить_Свойство_Text_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -99,12 +99,12 @@
 
 
 		/// <summary>
-		/// Устанавливает свойство Text из любого потока
+		/// Устанавливает свойство Text потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Установить_Text_Любой_Поток
+		Установить_Свойство_Text_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			string Текст
@@ -134,12 +134,12 @@
 
 
 		/// <summary>
-		/// Получает свойство Enabled из любого потока
+		/// Получает свойство Enabled потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		bool
-		Получить_Enabled_Любой_Поток(this Control Control)
+		Получить_Свойство_Enabled_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -166,12 +166,12 @@
 
 
 		/// <summary>
-		/// Устанавливает свойство Enabled из любого потока
+		/// Устанавливает свойство Enabled потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Установить_Enabled_Любой_Поток
+		Установить_Свойство_Enabled_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			bool Доступность
@@ -201,12 +201,12 @@
 
 
 		/// <summary>
-		/// Получает свойство Visible из любого потока
+		/// Получает свойство Visible потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		bool
-		Получить_Visible_Любой_Поток(this Control Control)
+		Получить_Свойство_Visible_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -233,12 +233,12 @@
 
 
 		/// <summary>
-		/// Устанавливает свойство Visible из любого потока
+		/// Устанавливает свойство Visible потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Установить_Visible_Любой_Поток
+		Установить_Свойство_Visible_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			bool Видимость
@@ -268,12 +268,12 @@
 
 
 		/// <summary>
-		/// Получает свойство BackgroundImage из любого потока
+		/// Получает свойство BackgroundImage потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		Image
-		Получить_BackgroundImage_Любой_Поток(this Control Control)
+		Получить_Свойство_BackgroundImage_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -300,12 +300,12 @@
 
 
 		/// <summary>
-		/// Устанавливает свойство BackgroundImage из любого потока
+		/// Устанавливает свойство BackgroundImage потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Установить_BackgroundImage_Любой_Поток
+		Установить_Свойство_BackgroundImage_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			Image Фоновое_Изображение
@@ -372,12 +372,12 @@
 
 		/// <summary>
 		/// Создаёт из байтового массива изображение и
-		/// устанавливает свойство BackgroundImage из любого потока
+		/// устанавливает свойство BackgroundImage потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		void
-		Установить_BackgroundImage_Любой_Поток
+		Установить_Свойство_BackgroundImage_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			byte[] Фоновое_Изображение
@@ -414,12 +414,12 @@
 
 
 		/// <summary>
-		/// Вызывает Focus() из любого потока
+		/// Вызывает Focus() потоком, которому принадлежит элемент управления
 		/// </summary>
 		public
 		static
 		bool
-		Focus_Любой_Поток(this Control Control)
+		Вызвать_Focus_Потоком_Которому_Принадлежит_Элемент_Управления(this Control Control)
 		{
 			if (Control.InvokeRequired)
 			{
@@ -474,7 +474,7 @@
 
 
 		/// <summary>
-		/// Устанавливает подсказку из любого потока
+		/// Устанавливает подсказку потоком, которому принадлежит элемент управления
 		/// </summary>
 		/// 
 		/// <remarks>
@@ -483,7 +483,7 @@
 		public
 		static
 		void
-		Установить_Подсказку_Любой_Поток
+		Установить_Подсказку_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Control Control,
 			string Подсказка
@@ -497,13 +497,21 @@
 					(
 						()
 						=>
-						установить_подсказку(Control, Подсказка)
+						установить_подсказку
+						(
+							Control,
+							Подсказка
+						)
 					)
 				);
 			}
 			else
 			{
-				установить_подсказку(Control, Подсказка);
+				установить_подсказку
+				(
+					Control,
+					Подсказка
+				);
 			}
 		}
 	}

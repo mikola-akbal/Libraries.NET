@@ -14,7 +14,7 @@
 		public
 		static
 		void
-		Создать_Окно_Windows(this Form Form)
+		Создать_Окно_Windows_Текущим_Потоком(this Form Form)
 		{
 			// Это обращение к Handle создаёт окно Windows в текущем потоке и возвращает его дескриптор
 			// 
@@ -33,20 +33,24 @@
 
 
 		/// <summary>
-		/// Закрывает Форму
+		/// Вызывает Close() потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Закрыть(this Form Form)
+		Вызвать_Close_Потоком_Которому_Принадлежит_Элемент_Управления(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
-				Form.Invoke(new Action(() => Form.Close()));
+				Form.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Form.Close()
+					)
+				);
 			}
 			else
 			{
@@ -58,21 +62,26 @@
 
 
 		/// <summary>
-		/// Показывает Форму как модальное диалоговое окно
+		/// Вызывает ShowDialog() потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		DialogResult
-		Отобразить_Диалог(this Form Form)
+		Вызвать_ShowDialog_Потоком_Которому_Принадлежит_Элемент_Управления(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
 				return
-				(DialogResult)Form.Invoke(new Func<DialogResult>(() => Form.ShowDialog()));
+				(DialogResult)
+				Form.Invoke
+				(
+					new Func<DialogResult>
+					(
+						()
+						=>
+						Form.ShowDialog()
+					)
+				);
 			}
 			else
 			{
@@ -85,21 +94,26 @@
 
 
 		/// <summary>
-		/// Возвращает значение, указывающее, находится ли Форма в свёрнутом, развёрнутом или обычном состоянии
+		/// Получает свойство WindowState потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		FormWindowState
-		Состояние_Окна(this Form Form)
+		Получить_Свойство_WindowState_Потоком_Которому_Принадлежит_Элемент_Управления(this Form Form)
 		{
 			if (Form.InvokeRequired)
 			{
 				return
-				(FormWindowState)Form.Invoke(new Func<FormWindowState>(() => Form.WindowState));
+				(FormWindowState)
+				Form.Invoke
+				(
+					new Func<FormWindowState>
+					(
+						()
+						=>
+						Form.WindowState
+					)
+				);
 			}
 			else
 			{
@@ -112,16 +126,12 @@
 
 
 		/// <summary>
-		/// Задаёт значение, указывающее, находится ли Форма в свёрнутом, развёрнутом или обычном состоянии
+		/// Устанавливает свойство WindowState потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Состояние_Окна
+		Установить_Свойство_WindowState_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this Form Form,
 			FormWindowState Состояние
@@ -129,11 +139,21 @@
 		{
 			if (Form.InvokeRequired)
 			{
-				Form.Invoke(new Action(() => Form.WindowState = Состояние));
+				Form.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						Form.WindowState =
+						Состояние
+					)
+				);
 			}
 			else
 			{
-				Form.WindowState = Состояние;
+				Form.WindowState =
+				Состояние;
 			}
 		}
 	}

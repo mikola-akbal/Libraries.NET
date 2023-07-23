@@ -9,21 +9,26 @@
 	Расширение_CheckBox
 	{
 		/// <summary>
-		/// Возвращает значение, указывающее установлен ли CheckBox
+		/// Получает свойство Checked потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		bool
-		Установленность(this CheckBox CheckBox)
+		Получить_Свойство_Checked_Потоком_Которому_Принадлежит_Элемент_Управления(this CheckBox CheckBox)
 		{
 			if (CheckBox.InvokeRequired)
 			{
 				return
-				(bool)CheckBox.Invoke(new Func<bool>(() => CheckBox.Checked));
+				(bool)
+				CheckBox.Invoke
+				(
+					new Func<bool>
+					(
+						()
+						=>
+						CheckBox.Checked
+					)
+				);
 			}
 			else
 			{
@@ -36,16 +41,12 @@
 
 
 		/// <summary>
-		/// Задаёт значение, указывающее установлен ли CheckBox
+		/// Устанавливает свойство Checked потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Установленность
+		Установить_Свойство_Checked_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this CheckBox CheckBox,
 			bool Установленность
@@ -53,11 +54,21 @@
 		{
 			if (CheckBox.InvokeRequired)
 			{
-				CheckBox.Invoke(new Action(() => CheckBox.Checked = Установленность));
+				CheckBox.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						CheckBox.Checked =
+						Установленность
+					)
+				);
 			}
 			else
 			{
-				CheckBox.Checked = Установленность;
+				CheckBox.Checked =
+				Установленность;
 			}
 		}
 	}

@@ -9,21 +9,26 @@
 	Расширение_TabControl
 	{
 		/// <summary>
-		/// Возвращает текущую выбранную Закладку
+		/// Получает свойство SelectedTab потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		TabPage
-		Выбранная_Закладка(this TabControl TabControl)
+		Получить_Свойство_SelectedTab_Потоком_Которому_Принадлежит_Элемент_Управления(this TabControl TabControl)
 		{
 			if (TabControl.InvokeRequired)
 			{
 				return
-				(TabPage)TabControl.Invoke(new Func<TabPage>(() => TabControl.SelectedTab));
+				(TabPage)
+				TabControl.Invoke
+				(
+					new Func<TabPage>
+					(
+						()
+						=>
+						TabControl.SelectedTab
+					)
+				);
 			}
 			else
 			{
@@ -36,16 +41,12 @@
 
 
 		/// <summary>
-		/// Задаёт текущую выбранную Закладку
+		/// Устанавливает свойство SelectedTab потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Выбранная_Закладка
+		Установить_Свойство_SelectedTab_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this TabControl TabControl,
 			TabPage Закладка
@@ -53,11 +54,21 @@
 		{
 			if (TabControl.InvokeRequired)
 			{
-				TabControl.Invoke(new Action(() => TabControl.SelectedTab = Закладка));
+				TabControl.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						TabControl.SelectedTab =
+						Закладка
+					)
+				);
 			}
 			else
 			{
-				TabControl.SelectedTab = Закладка;
+				TabControl.SelectedTab =
+				Закладка;
 			}
 		}
 
@@ -65,16 +76,12 @@
 
 
 		/// <summary>
-		/// Удаляет Закладку из коллекции
+		/// Вызывает Add() потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Удалить
+		Вызвать_Add_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this TabControl TabControl,
 			TabPage Закладка
@@ -82,40 +89,52 @@
 		{
 			if (TabControl.InvokeRequired)
 			{
-				TabControl.Invoke(new Action(() => TabControl.TabPages.Remove(Закладка)));
-			}
-			else
-			{
-				TabControl.TabPages.Remove(Закладка);
-			}
-		}
-
-
-
-
-		/// <summary>
-		/// Добавляет Закладку в коллекцию
-		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
-		public
-		static
-		void
-		Добавить
-		(
-			this TabControl TabControl,
-			TabPage Закладка
-		)
-		{
-			if (TabControl.InvokeRequired)
-			{
-				TabControl.Invoke(new Action(() => TabControl.TabPages.Add(Закладка)));
+				TabControl.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						TabControl.TabPages.Add(Закладка)
+					)
+				);
 			}
 			else
 			{
 				TabControl.TabPages.Add(Закладка);
+			}
+		}
+
+
+
+
+		/// <summary>
+		/// Вызывает Remove() потоком, которому принадлежит элемент управления
+		/// </summary>
+		public
+		static
+		void
+		Вызвать_Remove_Потоком_Которому_Принадлежит_Элемент_Управления
+		(
+			this TabControl TabControl,
+			TabPage Закладка
+		)
+		{
+			if (TabControl.InvokeRequired)
+			{
+				TabControl.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						TabControl.TabPages.Remove(Закладка)
+					)
+				);
+			}
+			else
+			{
+				TabControl.TabPages.Remove(Закладка);
 			}
 		}
 	}

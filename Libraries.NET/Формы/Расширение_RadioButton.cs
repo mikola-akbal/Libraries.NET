@@ -9,21 +9,26 @@
 	Расширение_RadioButton
 	{
 		/// <summary>
-		/// Возвращает значение, указывающее выбран ли RadioButton
+		/// Получает свойство Checked потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		bool
-		Выбранность(this RadioButton RadioButton)
+		Получить_Свойство_Checked_Потоком_Которому_Принадлежит_Элемент_Управления(this RadioButton RadioButton)
 		{
 			if (RadioButton.InvokeRequired)
 			{
 				return
-				(bool)RadioButton.Invoke(new Func<bool>(() => RadioButton.Checked));
+				(bool)
+				RadioButton.Invoke
+				(
+					new Func<bool>
+					(
+						()
+						=>
+						RadioButton.Checked
+					)
+				);
 			}
 			else
 			{
@@ -36,16 +41,12 @@
 
 
 		/// <summary>
-		/// Задаёт значение, указывающее выбран ли RadioButton
+		/// Устанавливает свойство Checked потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Выбранность
+		Установить_Свойство_Checked_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this RadioButton RadioButton,
 			bool Выбранность
@@ -53,11 +54,21 @@
 		{
 			if (RadioButton.InvokeRequired)
 			{
-				RadioButton.Invoke(new Action(() => RadioButton.Checked = Выбранность));
+				RadioButton.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						RadioButton.Checked =
+						Выбранность
+					)
+				);
 			}
 			else
 			{
-				RadioButton.Checked = Выбранность;
+				RadioButton.Checked =
+				Выбранность;
 			}
 		}
 	}

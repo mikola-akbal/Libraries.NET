@@ -9,21 +9,25 @@
 	Расширение_ComboBox
 	{
 		/// <summary>
-		/// Возвращает выбранный элемент ComboBox-а
+		/// Получает свойство SelectedItem потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		object
-		Выбранный_Элемент(this ComboBox ComboBox)
+		Получить_Свойство_SelectedItem_Потоком_Которому_Принадлежит_Элемент_Управления(this ComboBox ComboBox)
 		{
 			if (ComboBox.InvokeRequired)
 			{
 				return
-				ComboBox.Invoke(new Func<object>(() => ComboBox.SelectedItem));
+				ComboBox.Invoke
+				(
+					new Func<object>
+					(
+						()
+						=>
+						ComboBox.SelectedItem
+					)
+				);
 			}
 			else
 			{
@@ -36,16 +40,12 @@
 
 
 		/// <summary>
-		/// Задаёт выбранный элемент ComboBox-а
+		/// Устанавливает свойство SelectedItem потоком, которому принадлежит элемент управления
 		/// </summary>
-		/// 
-		/// <remarks>
-		/// Вызов любым потоком
-		/// </remarks>
 		public
 		static
 		void
-		Выбранный_Элемент
+		Установить_Свойство_SelectedItem_Потоком_Которому_Принадлежит_Элемент_Управления
 		(
 			this ComboBox ComboBox,
 			object Элемент
@@ -53,11 +53,21 @@
 		{
 			if (ComboBox.InvokeRequired)
 			{
-				ComboBox.Invoke(new Action(() => ComboBox.SelectedItem = Элемент));
+				ComboBox.Invoke
+				(
+					new Action
+					(
+						()
+						=>
+						ComboBox.SelectedItem =
+						Элемент
+					)
+				);
 			}
 			else
 			{
-				ComboBox.SelectedItem = Элемент;
+				ComboBox.SelectedItem =
+				Элемент;
 			}
 		}
 	}
