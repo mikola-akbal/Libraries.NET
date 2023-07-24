@@ -1,10 +1,8 @@
 ﻿namespace Формы
 {
-	/// <summary>
-	/// Расширение TabControl
-	/// </summary>
 	public
 	static
+	partial
 	class
 	Расширение_TabControl
 	{
@@ -69,72 +67,6 @@
 			{
 				TabControl.SelectedTab =
 				Закладка;
-			}
-		}
-
-
-
-
-		/// <summary>
-		/// Вызывает Add() потоком, которому принадлежит элемент управления
-		/// </summary>
-		public
-		static
-		void
-		Вызвать_Add_Потоком_Которому_Принадлежит_Элемент_Управления
-		(
-			this TabControl TabControl,
-			TabPage Закладка
-		)
-		{
-			if (TabControl.InvokeRequired)
-			{
-				TabControl.Invoke
-				(
-					new Action
-					(
-						()
-						=>
-						TabControl.TabPages.Add(Закладка)
-					)
-				);
-			}
-			else
-			{
-				TabControl.TabPages.Add(Закладка);
-			}
-		}
-
-
-
-
-		/// <summary>
-		/// Вызывает Remove() потоком, которому принадлежит элемент управления
-		/// </summary>
-		public
-		static
-		void
-		Вызвать_Remove_Потоком_Которому_Принадлежит_Элемент_Управления
-		(
-			this TabControl TabControl,
-			TabPage Закладка
-		)
-		{
-			if (TabControl.InvokeRequired)
-			{
-				TabControl.Invoke
-				(
-					new Action
-					(
-						()
-						=>
-						TabControl.TabPages.Remove(Закладка)
-					)
-				);
-			}
-			else
-			{
-				TabControl.TabPages.Remove(Закладка);
 			}
 		}
 	}
