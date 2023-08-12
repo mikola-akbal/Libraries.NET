@@ -24,7 +24,7 @@
 			public
 			static
 			byte[]
-			В_Массив_Байтов(DateTime DateTime_UTC)
+			В_Массив_Байтов(System.DateTime DateTime_UTC)
 			{
 				if (DateTime_UTC.Kind != DateTimeKind.Utc)
 				{

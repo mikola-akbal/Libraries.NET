@@ -22,7 +22,7 @@
 			/// </remarks>
 			public
 			static
-			DateTime
+			System.DateTime
 			Прочитать
 			(
 				byte[] Массив_Байтов,
@@ -47,7 +47,7 @@
 
 				var
 				DateTime_UTC =
-				new DateTime
+				new System.DateTime
 				(
 					ticks:		Тики,
 					kind:		DateTimeKind.Utc
