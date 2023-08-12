@@ -7,13 +7,13 @@
 	Сериализация
 	{
 		/// <summary>
-		/// Сериализация Строки
+		/// Сериализация String
 		/// </summary>
 		public
 		static
 		partial
 		class
-		Строка
+		String
 		{
 
 		}
