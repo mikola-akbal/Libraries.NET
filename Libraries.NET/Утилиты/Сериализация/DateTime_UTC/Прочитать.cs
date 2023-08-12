@@ -26,10 +26,10 @@
 			Прочитать
 			(
 				byte[] Массив_Байтов,
-				ref Int32 Смещение
+				ref System.Int32 Смещение
 			)
 			{
-				Int64
+				System.Int64
 				Тики =
 				BitConverter.ToInt64
 				(
@@ -40,7 +40,7 @@
 
 
 
-				Смещение += sizeof(Int64);
+				Смещение += sizeof(System.Int64);
 
 
 

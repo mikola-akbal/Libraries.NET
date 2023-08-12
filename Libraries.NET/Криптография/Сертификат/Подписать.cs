@@ -38,7 +38,8 @@ namespace Криптография
 
 
 
-
+			return
+			null;
 		}
 	}
 }

@@ -38,7 +38,7 @@
 
 				byte[]
 				Байты_Тиков =
-				BitConverter.GetBytes((Int64)DateTime_UTC.Ticks);
+				BitConverter.GetBytes((System.Int64)DateTime_UTC.Ticks);
 
 
 
