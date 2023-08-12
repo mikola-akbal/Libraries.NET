@@ -11,7 +11,7 @@
 		class
 		Сериализация
 		{
-			public
+			private
 			static
 			partial
 			class

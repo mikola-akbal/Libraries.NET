@@ -14,7 +14,7 @@
 			/// <summary>
 			/// Сериализация Атрибута
 			/// </summary>
-			public
+			private
 			static
 			partial
 			class
