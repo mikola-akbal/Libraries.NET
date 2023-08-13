@@ -11,7 +11,7 @@
 		public
 		partial
 		class
-		Открытые_Ключи
+		Открытые_Ключи_
 		{
 			/// <summary>
 			/// Exponent
