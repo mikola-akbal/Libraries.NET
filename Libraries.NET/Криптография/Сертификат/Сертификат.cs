@@ -52,9 +52,9 @@
 		/// Всегда не равна null
 		/// </remarks>
 		public
-		byte[]
+		Подпись_
 		Подпись
 		{ get; set; } =
-		new byte[0];
+		new Подпись_();
 	}
 }
