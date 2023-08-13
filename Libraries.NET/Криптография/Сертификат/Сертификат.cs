@@ -1,9 +1,4 @@
-﻿using System.Security.Cryptography;
-
-
-
-
-namespace Криптография
+﻿namespace Криптография
 {
 	/// <summary>
 	/// Сертификат
@@ -22,33 +17,29 @@ namespace Криптография
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Открытые ключи (Exponent, Modulus) всегда не равны null
+		/// Всегда не равны null
 		/// </remarks>
 		public
-		RSAParameters
 		Открытые_Ключи
+		Открытые_Ключи_
 		{ get; set; } =
-		new RSAParameters()
-		{
-			Exponent = new byte[0],
-			Modulus = new byte[0]
-		};
+		new Открытые_Ключи();
 
 
 
 
 		/// <summary>
-		/// Словарь Атрибутов, входящих в Сертификат: "Имя Атрибута -> Значение Атрибута"
+		/// Атрибуты
 		/// </summary>
 		/// 
 		/// <remarks>
-		/// Всегда не равен null
+		/// Всегда не равны null
 		/// </remarks>
 		public
-		Dictionary<string, object>
 		Атрибуты
+		Атрибуты_
 		{ get; set; } =
-		new Dictionary<string, object>(capacity: 0);
+		new Атрибуты(Начальная_Ёмкость: 0);
 
 
 

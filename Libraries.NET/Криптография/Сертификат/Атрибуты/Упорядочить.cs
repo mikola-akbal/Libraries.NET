@@ -10,9 +10,11 @@
 		class
 		Атрибуты
 		{
+			private
+			void
 			Упорядочить()
 			{
-
+				атрибуты.Sort(Порядок_Атрибутов);
 			}
 
 
@@ -23,15 +25,15 @@
 			int
 			Порядок_Атрибутов
 			(
-				string Первое,
-				string Второе
+				Атрибут Первый,
+				Атрибут Второй
 			)
 			{
 				return
 				string.Compare
 				(
-					strA:				Первое,
-					strB:				Второе,
+					strA:				Первый.Имя,
+					strB:				Второй.Имя,
 					comparisonType:		StringComparison.InvariantCulture
 				);
 			}
