@@ -7,7 +7,7 @@
 	Настройки
 	{
 		/// <summary>
-		/// Синхронно сохраняет настройку Float
+		/// Синхронно сохраняет настройку Single
 		/// </summary>
 		/// 
 		/// <param name="Относительный_Путь">
@@ -20,10 +20,10 @@
 		public
 		static
 		void
-		Сохранить_Float
+		Сохранить_Single
 		(
 			string Относительный_Путь,
-			float Значение
+			Single Значение
 		)
 		{
 			if (string.IsNullOrWhiteSpace(Относительный_Путь))
@@ -93,7 +93,7 @@
 
 
 		/// <summary>
-		/// Асинхронно сохраняет настройку Float
+		/// Асинхронно сохраняет настройку Single
 		/// </summary>
 		/// 
 		/// <param name="Относительный_Путь">
@@ -107,10 +107,10 @@
 		static
 		async
 		Task
-		Сохранить_Float_Async
+		Сохранить_Single_Async
 		(
 			string Относительный_Путь,
-			float Значение
+			Single Значение
 		)
 		{
 			if (string.IsNullOrWhiteSpace(Относительный_Путь))
