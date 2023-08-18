@@ -32,7 +32,7 @@
 			{
 				throw
 				new
-				ArgumentNullException($"Буфер == null");
+				ArgumentNullException("Буфер == null");
 			}
 
 			if (Длина < 0)
@@ -93,7 +93,7 @@
 			{
 				throw
 				new
-				ArgumentNullException($"Буфер == null");
+				ArgumentNullException("Буфер == null");
 			}
 
 

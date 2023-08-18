@@ -25,7 +25,9 @@
 		{
 			if (Буфер == null)
 			{
-				throw new ArgumentNullException($"Буфер == null");
+				throw
+				new
+				ArgumentNullException("Буфер == null");
 			}
 
 
@@ -95,7 +97,9 @@
 		{
 			if (Буфер == null)
 			{
-				throw new ArgumentNullException($"Буфер == null");
+				throw
+				new
+				ArgumentNullException("Буфер == null");
 			}
 
 

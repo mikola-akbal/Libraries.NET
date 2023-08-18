@@ -24,13 +24,17 @@
 		{
 			if (Буфер == null)
 			{
-				throw new ArgumentNullException($"Буфер == null");
+				throw
+				new
+				ArgumentNullException("Буфер == null");
 			}
 
 			// Если некорректная длина Сообщения
 			if (Длина < 0)
 			{
-				throw new ArgumentOutOfRangeException($"Некорректное значение длины Сообщения ({Длина})");
+				throw
+				new
+				ArgumentOutOfRangeException($"Некорректное значение длины Сообщения ({Длина})");
 			}
 
 
@@ -86,7 +90,9 @@
 		{
 			if (Сообщение == null)
 			{
-				throw new ArgumentNullException($"Сообщение == null");
+				throw
+				new
+				ArgumentNullException("Сообщение == null");
 			}
 
 

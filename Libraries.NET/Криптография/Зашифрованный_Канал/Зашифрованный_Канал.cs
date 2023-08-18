@@ -51,12 +51,16 @@ namespace Криптография
 		{
 			if (Канал_Сообщений == null)
 			{
-				throw new ArgumentNullException($"Канал_Сообщений == null");
+				throw
+				new
+				ArgumentNullException("Канал_Сообщений == null");
 			}
 
 			if (Ключ == null)
 			{
-				throw new ArgumentNullException($"Ключ == null");
+				throw
+				new
+				ArgumentNullException("Ключ == null");
 			}
 
 
