@@ -73,19 +73,13 @@ namespace Утилиты
 						Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) > Int32.MaxValue ({Int32.MaxValue})");
 					}
 
-					if (Файловый_Поток.Length < sizeof(byte))
-					{
-						throw
-						new
-						Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) < sizeof(byte) ({sizeof(byte)})");
-					}
-
 
 
 
 					byte[]
 					Содержимое_Файла =
-					new byte[Файловый_Поток.Length];
+					new
+					byte[Файловый_Поток.Length];
 
 
 
@@ -96,98 +90,35 @@ namespace Утилиты
 
 
 					Int32
-					Смещение = 0;
+					Смещение =
+					0;
 
 
 
 
-					byte
-					Строка_Не_Равна_Null =
-					Содержимое_Файла[Смещение];
-
-					Смещение += sizeof(byte);
-
-
-
-
-					if (Строка_Не_Равна_Null == 1)
-					{
-						if (Содержимое_Файла.Length < sizeof(byte) + sizeof(Int32))
-						{
-							throw
-							new
-							Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) < sizeof(byte) + sizeof(Int32) ({sizeof(byte) + sizeof(Int32)})");
-						}
+					string
+					Значение =
+					Сериализация.String.Прочитать
+					(
+						Массив_Байтов:		Содержимое_Файла,
+						Смещение:			ref Смещение
+					);
 
 
 
 
-						Int32
-						Длина =
-						BitConverter.ToInt32
-						(
-							value:			Содержимое_Файла,
-							startIndex:		Смещение
-						);
-
-						Смещение += sizeof(Int32);
-
-
-
-
-						if (Длина < 0)
-						{
-							throw
-							new
-							Exception($"Длина ({Длина}) < 0");
-						}
-
-
-
-
-						if (Содержимое_Файла.Length != sizeof(byte) + sizeof(Int32) + Длина)
-						{
-							throw
-							new
-							Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(byte) + sizeof(Int32) + Длина ({sizeof(byte) + sizeof(Int32) + Длина}). Длина = {Длина}.");
-						}
-
-						if (Длина % 2 != 0)
-						{
-							throw
-							new
-							Exception($"Длина ({Длина}) % 2 != 0");
-						}
-
-
-
-
-						string
-						Значение =
-						Encoding.Unicode.GetString
-						(
-							bytes:		Содержимое_Файла,
-							index:		Смещение,
-							count:		Длина
-						);
-
-
-
-
-						return
-						Значение;
-					}
-					else if (Строка_Не_Равна_Null == 0)
-					{
-						return
-						null;
-					}
-					else
+					if (Смещение != Содержимое_Файла.Length)
 					{
 						throw
 						new
-						Exception($"Неизвестное значение Строка_Не_Равна_Null. Строка_Не_Равна_Null = {Строка_Не_Равна_Null}.");
+						Exception($"Смещение ({Смещение}) != Содержимое_Файла.Length ({Содержимое_Файла.Length})");
 					}
+
+
+
+
+					return
+					Значение;
 				}
 			}
 			catch (DirectoryNotFoundException)
@@ -268,19 +199,13 @@ namespace Утилиты
 						Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) > Int32.MaxValue ({Int32.MaxValue})");
 					}
 
-					if (Файловый_Поток.Length < sizeof(byte))
-					{
-						throw
-						new
-						Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) < sizeof(byte) ({sizeof(byte)})");
-					}
-
 
 
 
 					byte[]
 					Содержимое_Файла =
-					new byte[Файловый_Поток.Length];
+					new
+					byte[Файловый_Поток.Length];
 
 
 
@@ -292,98 +217,35 @@ namespace Утилиты
 
 
 					Int32
-					Смещение = 0;
+					Смещение =
+					0;
 
 
 
 
-					byte
-					Строка_Не_Равна_Null =
-					Содержимое_Файла[Смещение];
-
-					Смещение += sizeof(byte);
-
-
-
-
-					if (Строка_Не_Равна_Null == 1)
-					{
-						if (Содержимое_Файла.Length < sizeof(byte) + sizeof(Int32))
-						{
-							throw
-							new
-							Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) < sizeof(byte) + sizeof(Int32) ({sizeof(byte) + sizeof(Int32)})");
-						}
+					string
+					Значение =
+					Сериализация.String.Прочитать
+					(
+						Массив_Байтов:		Содержимое_Файла,
+						Смещение:			ref Смещение
+					);
 
 
 
 
-						Int32
-						Длина =
-						BitConverter.ToInt32
-						(
-							value:			Содержимое_Файла,
-							startIndex:		Смещение
-						);
-
-						Смещение += sizeof(Int32);
-
-
-
-
-						if (Длина < 0)
-						{
-							throw
-							new
-							Exception($"Длина ({Длина}) < 0");
-						}
-
-
-
-
-						if (Содержимое_Файла.Length != sizeof(byte) + sizeof(Int32) + Длина)
-						{
-							throw
-							new
-							Exception($"Файловый_Поток.Length ({Файловый_Поток.Length}) != sizeof(byte) + sizeof(Int32) + Длина ({sizeof(byte) + sizeof(Int32) + Длина}). Длина = {Длина}.");
-						}
-
-						if (Длина % 2 != 0)
-						{
-							throw
-							new
-							Exception($"Длина ({Длина}) % 2 != 0");
-						}
-
-
-
-
-						string
-						Значение =
-						Encoding.Unicode.GetString
-						(
-							bytes:		Содержимое_Файла,
-							index:		Смещение,
-							count:		Длина
-						);
-
-
-
-
-						return
-						Значение;
-					}
-					else if (Строка_Не_Равна_Null == 0)
-					{
-						return
-						null;
-					}
-					else
+					if (Смещение != Содержимое_Файла.Length)
 					{
 						throw
 						new
-						Exception($"Неизвестное значение Строка_Не_Равна_Null. Строка_Не_Равна_Null = {Строка_Не_Равна_Null}.");
+						Exception($"Смещение ({Смещение}) != Содержимое_Файла.Length ({Содержимое_Файла.Length})");
 					}
+
+
+
+
+					return
+					Значение;
 				}
 			}
 			catch (DirectoryNotFoundException)
