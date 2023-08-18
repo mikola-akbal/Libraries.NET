@@ -69,7 +69,8 @@
 
 					byte[]
 					Байты_Значения =
-					new byte[sizeof(UInt16)];
+					new
+					byte[sizeof(UInt16)];
 
 
 

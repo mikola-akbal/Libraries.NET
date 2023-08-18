@@ -69,7 +69,8 @@
 
 					byte[]
 					Байты_Значения =
-					new byte[sizeof(Byte)];
+					new
+					byte[sizeof(Byte)];
 
 
 
