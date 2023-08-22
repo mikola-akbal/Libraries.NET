@@ -4,7 +4,8 @@ using System.Collections.Concurrent;
 
 
 
-namespace Потоки
+namespace
+Потоки
 {
 	/// <summary>
 	/// Конкурентное множество с высокопроизводительными потокобезопасными методами на основе хэш-функций

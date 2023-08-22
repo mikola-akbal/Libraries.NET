@@ -3,7 +3,8 @@
 
 
 
-namespace Криптография
+namespace
+Криптография
 {
 	/// <summary>
 	/// Шифрование AES256 Random Delta.

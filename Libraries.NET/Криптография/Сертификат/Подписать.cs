@@ -4,7 +4,8 @@ using Утилиты;
 
 
 
-namespace Криптография
+namespace
+Криптография
 {
 	public
 	partial

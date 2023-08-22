@@ -4,7 +4,8 @@ using SevenZip;
 
 
 
-namespace Сжатие
+namespace
+Сжатие
 {
 	/// <summary>
 	/// LZMA

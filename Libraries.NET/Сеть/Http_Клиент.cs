@@ -1,4 +1,5 @@
-﻿namespace Сеть
+﻿namespace
+Сеть
 {
 	/// <summary>
 	/// HTTP Клиент

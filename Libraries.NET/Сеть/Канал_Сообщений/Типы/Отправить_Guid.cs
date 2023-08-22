@@ -1,4 +1,5 @@
-﻿namespace Сеть
+﻿namespace
+Сеть
 {
 	public
 	partial

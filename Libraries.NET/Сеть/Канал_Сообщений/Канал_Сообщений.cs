@@ -3,7 +3,8 @@
 
 
 
-namespace Сеть
+namespace
+Сеть
 {
 	/// <summary>
 	/// Канал Сообщений

@@ -1,4 +1,5 @@
-﻿namespace Libraries.NET
+﻿namespace
+Libraries.NET
 {
 	partial class Form_Тест
 	{

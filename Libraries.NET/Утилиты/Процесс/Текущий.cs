@@ -3,7 +3,8 @@
 
 
 
-namespace Утилиты
+namespace
+Утилиты
 {
 	/// <summary>
 	/// Процесс

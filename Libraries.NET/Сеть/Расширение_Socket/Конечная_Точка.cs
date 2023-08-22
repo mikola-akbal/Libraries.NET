@@ -4,7 +4,8 @@ using System.Net.Sockets;
 
 
 
-namespace Сеть
+namespace
+Сеть
 {
 	public
 	static

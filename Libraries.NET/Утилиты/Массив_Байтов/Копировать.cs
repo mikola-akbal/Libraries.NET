@@ -1,4 +1,5 @@
-﻿namespace Утилиты
+﻿namespace
+Утилиты
 {
 	public
 	static

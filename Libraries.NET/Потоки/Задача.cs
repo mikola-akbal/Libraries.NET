@@ -3,7 +3,8 @@
 
 
 
-namespace Потоки
+namespace
+Потоки
 {
 	/// <summary>
 	/// Задача

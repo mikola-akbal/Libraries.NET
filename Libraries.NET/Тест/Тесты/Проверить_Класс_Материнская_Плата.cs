@@ -3,7 +3,8 @@
 
 
 
-namespace Libraries.NET
+namespace
+Libraries.NET
 {
 	public
 	partial

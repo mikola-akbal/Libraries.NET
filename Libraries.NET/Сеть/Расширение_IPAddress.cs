@@ -5,7 +5,8 @@ using Утилиты;
 
 
 
-namespace Сеть
+namespace
+Сеть
 {
 	/// <summary>
 	/// Расширение IPAddress

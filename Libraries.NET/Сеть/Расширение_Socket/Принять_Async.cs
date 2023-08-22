@@ -3,7 +3,8 @@
 
 
 
-namespace Сеть
+namespace
+Сеть
 {
 	public
 	static

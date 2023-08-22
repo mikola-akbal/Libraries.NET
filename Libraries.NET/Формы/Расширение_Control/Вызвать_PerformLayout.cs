@@ -1,4 +1,5 @@
-﻿namespace Формы
+﻿namespace
+Формы
 {
 	public
 	static

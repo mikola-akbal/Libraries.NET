@@ -1,4 +1,5 @@
-﻿namespace Формы
+﻿namespace
+Формы
 {
 	/// <summary>
 	/// Расширение DateTimePicker

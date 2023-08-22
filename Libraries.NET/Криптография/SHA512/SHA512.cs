@@ -1,4 +1,5 @@
-﻿namespace Криптография
+﻿namespace
+Криптография
 {
 	/// <summary>
 	/// Хэш SHA512.

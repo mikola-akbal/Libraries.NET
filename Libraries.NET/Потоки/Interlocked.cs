@@ -1,4 +1,5 @@
-﻿namespace Потоки
+﻿namespace
+Потоки
 {
 	public
 	static

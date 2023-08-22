@@ -3,7 +3,8 @@
 
 
 
-namespace Криптография
+namespace
+Криптография
 {
 	public
 	partial

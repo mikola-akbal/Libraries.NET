@@ -4,7 +4,8 @@ using System.Text;
 
 
 
-namespace Утилиты
+namespace
+Утилиты
 {
 	public
 	static
