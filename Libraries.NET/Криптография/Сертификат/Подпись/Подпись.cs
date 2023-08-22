@@ -25,7 +25,8 @@
 			byte[]
 			Тело
 			{ get; set; } =
-			new byte[0];
+			new
+			byte[0];
 		}
 	}
 }
